@@ -1846,6 +1846,16 @@
           "paid_plan_users": {
             "type": "integer",
             "title": "Paid Plan Users"
+          },
+          "host": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HostStatusResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -1856,10 +1866,11 @@
           "exports_today",
           "visits_by_day",
           "actions_by_day",
-          "paid_plan_users"
+          "paid_plan_users",
+          "host"
         ],
         "title": "AdminStatsResponse",
-        "description": "Daily visitors, product actions, and people on Plus or Team."
+        "description": "Daily visitors, product actions, and the current host snapshot."
       },
       "BatchItemResponse": {
         "properties": {
@@ -2895,6 +2906,159 @@
           "original_retention_days"
         ],
         "title": "HistoryListResponse"
+      },
+      "HostDiskStatus": {
+        "properties": {
+          "label": {
+            "type": "string",
+            "enum": [
+              "batch",
+              "history"
+            ],
+            "title": "Label"
+          },
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "total_bytes": {
+            "type": "integer",
+            "title": "Total Bytes"
+          },
+          "free_bytes": {
+            "type": "integer",
+            "title": "Free Bytes"
+          },
+          "used_bytes": {
+            "type": "integer",
+            "title": "Used Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "path",
+          "total_bytes",
+          "free_bytes",
+          "used_bytes"
+        ],
+        "title": "HostDiskStatus",
+        "description": "Free space on one filesystem that stores invoice files."
+      },
+      "HostLoadStatus": {
+        "properties": {
+          "load_1m": {
+            "type": "number",
+            "title": "Load 1M"
+          },
+          "load_5m": {
+            "type": "number",
+            "title": "Load 5M"
+          },
+          "load_15m": {
+            "type": "number",
+            "title": "Load 15M"
+          }
+        },
+        "type": "object",
+        "required": [
+          "load_1m",
+          "load_5m",
+          "load_15m"
+        ],
+        "title": "HostLoadStatus",
+        "description": "Linux load averages. Null when /proc/loadavg cannot be read."
+      },
+      "HostMemoryStatus": {
+        "properties": {
+          "total_bytes": {
+            "type": "integer",
+            "title": "Total Bytes"
+          },
+          "available_bytes": {
+            "type": "integer",
+            "title": "Available Bytes"
+          },
+          "used_bytes": {
+            "type": "integer",
+            "title": "Used Bytes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_bytes",
+          "available_bytes",
+          "used_bytes"
+        ],
+        "title": "HostMemoryStatus",
+        "description": "Linux MemAvailable snapshot. Null when /proc/meminfo cannot be read."
+      },
+      "HostStatusResponse": {
+        "properties": {
+          "disks": {
+            "items": {
+              "$ref": "#/components/schemas/HostDiskStatus"
+            },
+            "type": "array",
+            "title": "Disks"
+          },
+          "memory": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HostMemoryStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "load": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/HostLoadStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "cpu_count": {
+            "type": "integer",
+            "title": "Cpu Count"
+          },
+          "host_uptime_seconds": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Host Uptime Seconds"
+          },
+          "process_uptime_seconds": {
+            "type": "number",
+            "title": "Process Uptime Seconds"
+          },
+          "collected_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Collected At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "disks",
+          "memory",
+          "load",
+          "cpu_count",
+          "host_uptime_seconds",
+          "process_uptime_seconds",
+          "collected_at"
+        ],
+        "title": "HostStatusResponse",
+        "description": "Point-in-time host resources for an administrator. No history."
       },
       "InvoiceParseResponse-Input": {
         "properties": {

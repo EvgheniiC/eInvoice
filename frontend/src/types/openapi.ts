@@ -29,6 +29,7 @@ export interface components {
       visits_by_day: components["schemas"]["VisitDayStat"][];
       actions_by_day: components["schemas"]["ActionDayStat"][];
       paid_plan_users: number;
+      host: components["schemas"]["HostStatusResponse"] | null;
     };
     BatchItemResponse: {
       id: string;
@@ -201,6 +202,32 @@ export interface components {
       history_enabled: boolean;
       store_originals_enabled: boolean;
       original_retention_days: number;
+    };
+    HostDiskStatus: {
+      label: "batch" | "history";
+      path: string;
+      total_bytes: number;
+      free_bytes: number;
+      used_bytes: number;
+    };
+    HostLoadStatus: {
+      load_1m: number;
+      load_5m: number;
+      load_15m: number;
+    };
+    HostMemoryStatus: {
+      total_bytes: number;
+      available_bytes: number;
+      used_bytes: number;
+    };
+    HostStatusResponse: {
+      disks: components["schemas"]["HostDiskStatus"][];
+      memory: components["schemas"]["HostMemoryStatus"] | null;
+      load: components["schemas"]["HostLoadStatus"] | null;
+      cpu_count: number;
+      host_uptime_seconds: number | null;
+      process_uptime_seconds: number;
+      collected_at: string;
     };
     "InvoiceParseResponse-Input": {
       status: components["schemas"]["ParseStatus"];

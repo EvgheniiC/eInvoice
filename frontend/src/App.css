@@ -173,6 +173,22 @@
   letter-spacing: -0.03em;
 }
 
+.stats-card__hint {
+  margin: 0.35rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.stats-card dd.stats-card__value--compact {
+  font-size: 1.35rem;
+  letter-spacing: 0;
+}
+
+.stats-card--warn {
+  border-color: var(--color-danger);
+}
+
 .account-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));

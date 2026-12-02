@@ -8,6 +8,7 @@ from app.db.models import Organization, Plan
 from app.schemas.auth import OrgResponse, PlanInfo, SetPlanByEmailRequest, SetPlanRequest
 from app.schemas.stats import AdminStatsResponse
 from app.services.auth_service import AuthError, OrgContext, set_plan, set_plan_for_email
+from app.services.host_status_service import safe_host_status
 from app.services.quota_service import build_plan_info_for_org
 from app.services.site_stats_service import load_admin_stats
 
@@ -19,7 +20,8 @@ def admin_stats(
     db: Session = Depends(get_db),
     _context: OrgContext = Depends(require_admin_user),
 ) -> AdminStatsResponse:
-    return load_admin_stats(db)
+    stats: AdminStatsResponse = load_admin_stats(db)
+    return stats.model_copy(update={"host": safe_host_status()})
 
 
 def _response(db: Session, organization: Organization, role: str = "inhaber") -> OrgResponse:
