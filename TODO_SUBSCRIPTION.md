@@ -213,7 +213,7 @@ developer-API против [rechnungsapi.de](https://www.rechnungsapi.de).
   - [x] юридическое имя / ФИО Betreiber: Svetlana Costina (Einzelunternehmen).
   - [x] полный почтовый адрес: Elbinger Straße 70, 27755 Delmenhorst.
   - [x] контактный email: svetlana.costina@gmx.de.
-  - [ ] `TODO — WRITE LATER:` Steuernummer / USt-IdNr. (ждём письмо Finanzamt).
+  - [x] USt-IdNr. указана в Impressum (2 декабря 2026). Steuernummer на сайте не публикуется.
   - [x] IBAN фирмы активирован. В Impressum номер не публикуется.
   - [x] hosting-провайдер: Hetzner Online GmbH, Rechenzentrum Nürnberg.
   - [x] AVV с хостером: заключён в Hetzner-Kundenkonto (Art. 28 DSGVO).

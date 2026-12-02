@@ -17,11 +17,10 @@ export type LegalDocument = {
 export const IMPRESSUM: LegalDocument = {
   id: 'impressum',
   title: 'Impressum',
-  updatedLabel: 'Stand: 2. September 2026',
+  updatedLabel: 'Stand: 2. Dezember 2026',
   intro:
     'Dieses Impressum erfüllt die Struktur nach § 5 DDG. Diensteanbieterin ist ' +
-    'Svetlana Costina (Einzelunternehmen). Steuernummer und USt-IdNr. werden nach ' +
-    'Mitteilung des Finanzamts ergänzt.',
+    'Svetlana Costina (Einzelunternehmen).',
   sections: [
     {
       heading: 'Diensteanbieter',
@@ -34,14 +33,13 @@ export const IMPRESSUM: LegalDocument = {
         'Anschrift: Elbinger Straße 70, 27755 Delmenhorst, Deutschland',
         'Vertretungsberechtigte Person: Svetlana Costina',
         `Kontakt (E-Mail): ${SUPPORT_EMAIL}`,
+        'USt-IdNr.: DE466062719',
       ],
     },
     {
       heading: 'Weitere Angaben (falls zutreffend)',
       paragraphs: [
-        'Ein Handelsregistereintrag ist für dieses Einzelunternehmen nicht vorgesehen. ' +
-          'Steuernummer und USt-IdNr. liegen noch nicht vor und werden nach Mitteilung ' +
-          'des Finanzamts hier ergänzt.',
+        'Ein Handelsregistereintrag ist für dieses Einzelunternehmen nicht vorgesehen.',
       ],
     },
     {

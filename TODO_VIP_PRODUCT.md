@@ -275,7 +275,7 @@
 3. **Trust/legal слой частично готов:** Impressum заполнен (Svetlana Costina,
    Elbinger Straße 70, 27755 Delmenhorst, svetlana.costina@gmx.de); хостер —
    Hetzner Online GmbH, Rechenzentrum Nürnberg, AVV в Kundenkonto заключён.
-   Ждут Steuernummer/USt-IdNr. от Finanzamt.
+   USt-IdNr. указана в Impressum. Steuernummer на сайте не публикуется.
 4. **Production security baseline в репозитории:** заголовки, rate limit, timeout,
    XML/PDF-защита и nginx/systemd-сниппеты есть. Внешний отчёт работу с клиентами не блокирует.
 5. **Пилот ещё не начат:** funnel/KPI/FAQ в коде есть; реальные Handwerk- и
