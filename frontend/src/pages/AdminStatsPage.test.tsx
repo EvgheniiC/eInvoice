@@ -88,7 +88,7 @@ describe('AdminStatsPage', (): void => {
     expect(screen.getByText('Arbeitsspeicher frei').parentElement).toHaveTextContent('1,0 GB')
     expect(screen.getByText('Last').parentElement).toHaveTextContent('0,42 · 0,38 · 0,31')
     expect(screen.getByText('Last').parentElement).toHaveTextContent('2 Kerne')
-    expect(screen.getByText('Laufzeit Server').parentElement).toHaveTextContent('1 T 1 Std')
+    expect(screen.getByText('Laufzeit Server').parentElement).toHaveTextContent('1 Tag 1 Std')
     expect(screen.getByText('Laufzeit Prozess').parentElement).toHaveTextContent('2 Min')
     expect(screen.getByRole('columnheader', { name: 'Paket' })).toBeInTheDocument()
     expect(screen.getByRole('cell', { name: '06.10.2026' })).toBeInTheDocument()

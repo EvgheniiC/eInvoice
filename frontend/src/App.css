@@ -167,9 +167,10 @@
 
 .stats-card dd {
   margin: 0.35rem 0 0;
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 2rem;
   font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
   letter-spacing: -0.03em;
 }
 

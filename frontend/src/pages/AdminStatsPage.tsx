@@ -62,6 +62,10 @@ function formatLoad(load: HostLoadStatus): string {
   return `${numberFormat.format(load.load_1m)} · ${numberFormat.format(load.load_5m)} · ${numberFormat.format(load.load_15m)}`
 }
 
+function dayLabel(days: number): string {
+  return days === 1 ? 'Tag' : 'Tage'
+}
+
 function formatUptime(seconds: number): string {
   const total: number = Math.max(0, Math.floor(seconds))
   if (total < SECONDS_PER_MINUTE) {
@@ -70,13 +74,17 @@ function formatUptime(seconds: number): string {
   const days: number = Math.floor(total / SECONDS_PER_DAY)
   const hours: number = Math.floor((total % SECONDS_PER_DAY) / SECONDS_PER_HOUR)
   const minutes: number = Math.floor((total % SECONDS_PER_HOUR) / SECONDS_PER_MINUTE)
+  const parts: string[] = []
   if (days > 0) {
-    return `${days} T ${hours} Std`
+    parts.push(`${days} ${dayLabel(days)}`)
   }
   if (hours > 0) {
-    return `${hours} Std ${minutes} Min`
+    parts.push(`${hours} Std`)
   }
-  return `${minutes} Min`
+  if (minutes > 0 && days === 0) {
+    parts.push(`${minutes} Min`)
+  }
+  return parts.join(' ')
 }
 
 function formatCollectedAt(value: string): string {
