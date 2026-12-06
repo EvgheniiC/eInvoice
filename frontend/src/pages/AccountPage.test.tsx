@@ -88,6 +88,10 @@ describe('AccountPage', (): void => {
       'href',
       '/erechnung-validation',
     )
+    expect(screen.getByRole('link', { name: 'KoSIT Validierung' })).toHaveAttribute(
+      'href',
+      '/kosit-validierung',
+    )
     expect(screen.getByRole('link', { name: 'E-Rechnung aus PDF' })).toHaveAttribute('href', '/erstellen')
     expect(screen.queryByRole('heading', { name: 'Verlauf' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Statistik' })).not.toBeInTheDocument()

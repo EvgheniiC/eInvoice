@@ -44,6 +44,13 @@ describe('seoForPath', (): void => {
       canonicalPath: '/erechnung-validation',
       robots: 'index,follow',
     })
+    expect(seoForPath('/kosit-validierung')).toEqual({
+      title: 'KoSIT Validierung | eInvoice',
+      description:
+        'Rechnung mit dem offiziellen KoSIT-Validator prüfen: Schema und Schematron für XRechnung und ZUGFeRD.',
+      canonicalPath: '/kosit-validierung',
+      robots: 'index,follow',
+    })
     expect(seoForPath('/erstellen')).toEqual({
       title: 'E-Rechnung erstellen | eInvoice',
       description:

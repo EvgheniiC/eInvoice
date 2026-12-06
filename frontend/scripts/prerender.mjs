@@ -30,6 +30,7 @@ function navHtml() {
   const links = [
     ['/erstellen', 'E-Rechnung erstellen'],
     ['/erechnung-validation', 'Validierung'],
+    ['/kosit-validierung', 'KoSIT Validierung'],
     ['/upload', 'Rechnung hochladen'],
     ['/tarife', 'Tarife'],
     ['/hilfe', 'Hilfe'],

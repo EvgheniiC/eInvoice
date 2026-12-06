@@ -60,6 +60,9 @@ export function PageNav({
       <AppLink href="/erechnung-validation" className="page-nav__link">
         Validierung
       </AppLink>
+      <AppLink href="/kosit-validierung" className="page-nav__link">
+        KoSIT Validierung
+      </AppLink>
       <AppLink href="/upload" className="page-nav__link">
         Rechnung hochladen
       </AppLink>

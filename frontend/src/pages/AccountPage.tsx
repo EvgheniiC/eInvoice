@@ -38,6 +38,12 @@ const ACCOUNT_ACTIONS: readonly AccountAction[] = [
     cta: 'Validierung öffnen',
   },
   {
+    href: '/kosit-validierung',
+    title: 'KoSIT',
+    text: 'Die Rechnung mit dem offiziellen KoSIT-Validator gegen Schema und Schematron prüfen.',
+    cta: 'KoSIT Validierung',
+  },
+  {
     href: '/erstellen',
     title: 'E-Rechnung erstellen',
     text: 'Aus einer normalen PDF einen Entwurf erzeugen. Eigene Angaben kommen aus dem Firmenprofil.',

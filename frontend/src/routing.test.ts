@@ -23,6 +23,7 @@ describe('pathToRoute', (): void => {
     expect(pathToRoute('/statistik')).toBe('stats')
     expect(pathToRoute('/erstellen')).toBe('issue')
     expect(pathToRoute('/erechnung-validation')).toBe('validate')
+    expect(pathToRoute('/kosit-validierung')).toBe('kosit')
   })
 
   it('maps unknown paths to landing', (): void => {
@@ -35,6 +36,7 @@ describe('routeToPath', (): void => {
   it('returns canonical paths', (): void => {
     expect(routeToPath('upload')).toBe('/upload')
     expect(routeToPath('validate')).toBe('/erechnung-validation')
+    expect(routeToPath('kosit')).toBe('/kosit-validierung')
     expect(routeToPath('legal')).toBe('/impressum')
     expect(routeToPath('help')).toBe('/hilfe')
     expect(routeToPath('login')).toBe('/anmelden')

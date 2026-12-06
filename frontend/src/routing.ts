@@ -4,6 +4,7 @@ export type AppRoute =
   | 'landing'
   | 'upload'
   | 'validate'
+  | 'kosit'
   | 'legal'
   | 'help'
   | 'topic'
@@ -27,6 +28,9 @@ function normalizePath(pathname: string): string {
 export function pathToRoute(pathname: string): AppRoute {
   if (pathname === '/erechnung-validation' || pathname.startsWith('/erechnung-validation/')) {
     return 'validate'
+  }
+  if (pathname === '/kosit-validierung' || pathname.startsWith('/kosit-validierung/')) {
+    return 'kosit'
   }
   if (publicPageByPath(normalizePath(pathname))?.kind === 'topic') {
     return 'topic'
@@ -92,6 +96,9 @@ export function routeToPath(route: AppRoute): string {
   }
   if (route === 'validate') {
     return '/erechnung-validation'
+  }
+  if (route === 'kosit') {
+    return '/kosit-validierung'
   }
   if (route === 'legal') {
     return '/impressum'

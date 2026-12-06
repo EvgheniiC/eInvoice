@@ -15,6 +15,7 @@ import { RegisterPage, type RegisterSuccess } from './pages/RegisterPage'
 import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { TopicPage } from './pages/TopicPage'
 import { UploadPage } from './pages/UploadPage'
+import { KositValidationPage } from './pages/KositValidationPage'
 import { ValidationPage } from './pages/ValidationPage'
 import { IssuePage } from './pages/IssuePage'
 import { FollowPathProvider } from './navigation'
@@ -160,6 +161,14 @@ function App(): JSX.Element {
         />
       ) : route === 'validate' ? (
         <ValidationPage
+          onNavigate={navigate}
+          session={session}
+          onLogout={() => {
+            void handleLogout()
+          }}
+        />
+      ) : route === 'kosit' ? (
+        <KositValidationPage
           onNavigate={navigate}
           session={session}
           onLogout={() => {

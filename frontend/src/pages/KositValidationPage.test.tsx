@@ -1,0 +1,120 @@
+import { render, screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
+import type { UserEvent } from '@testing-library/user-event'
+import { describe, expect, it, vi } from 'vitest'
+import { parseInvoice } from '../api/client'
+import { buildInvoice } from '../test/fixtures'
+import type { InvoiceParseResponse, ValidationIssue } from '../types/invoice'
+import { KositValidationPage } from './KositValidationPage'
+
+const KOSIT_OK: ValidationIssue = {
+  level: 'info',
+  category: 'schema',
+  code: 'KOSIT_OK',
+  message: 'KoSIT-Validator: Rechnung akzeptiert (Schematron/Schema).',
+  explanation: null,
+  bt_code: null,
+  field: null,
+}
+
+vi.mock('../api/client', (): { parseInvoice: ReturnType<typeof vi.fn> } => ({
+  parseInvoice: vi.fn(),
+}))
+
+describe('KositValidationPage', (): void => {
+  it('reports a file that KoSIT accepts', async (): Promise<void> => {
+    const user: UserEvent = userEvent.setup()
+    const invoice: InvoiceParseResponse = buildInvoice({
+      filename: 'sample.xml',
+      validation_issues: [KOSIT_OK],
+    })
+    vi.mocked(parseInvoice).mockResolvedValue(invoice)
+
+    render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+
+    expect(screen.getByRole('heading', { name: 'KoSIT Validierung' })).toBeInTheDocument()
+    const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
+    const file: File = new File(['<Invoice/>'], 'sample.xml', { type: 'text/xml' })
+    await user.upload(input, file)
+
+    expect(await screen.findByText('KoSIT: Die Rechnung entspricht.')).toBeInTheDocument()
+    expect(screen.getByText('Offizielle Prüfung abgeschlossen')).toBeInTheDocument()
+    expect(screen.getByText('Entspricht')).toBeInTheDocument()
+    expect(screen.getByText('Validator 1.5.0 · XRechnung 3.0')).toBeInTheDocument()
+    expect(
+      screen.queryByText('KoSIT-Validator: Rechnung akzeptiert (Schematron/Schema).'),
+    ).not.toBeInTheDocument()
+    expect(parseInvoice).toHaveBeenCalledTimes(1)
+  })
+
+  it('reports an e-invoice that fails KoSIT', async (): Promise<void> => {
+    const user: UserEvent = userEvent.setup()
+    const invoice: InvoiceParseResponse = buildInvoice({
+      status: 'partial',
+      message: 'Rechnung gelesen, aber Validierung meldet Fehler.',
+      validation_status: 'invalid',
+      validation_issues: [
+        {
+          level: 'error',
+          category: 'schema',
+          code: 'KOSIT_FAILED',
+          message: 'KoSIT-Validator: Rechnung entspricht nicht den Prüfregeln.',
+          explanation: null,
+          bt_code: null,
+          field: null,
+        },
+      ],
+    })
+    vi.mocked(parseInvoice).mockResolvedValue(invoice)
+
+    render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+    const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
+    await user.upload(input, new File(['<Invoice/>'], 'bad.xml', { type: 'text/xml' }))
+
+    expect(await screen.findByText('KoSIT: Die Rechnung entspricht nicht.')).toBeInTheDocument()
+    expect(screen.getByText('Entspricht nicht')).toBeInTheDocument()
+    expect(
+      screen.getByText('KoSIT-Validator: Rechnung entspricht nicht den Prüfregeln.'),
+    ).toBeInTheDocument()
+  })
+
+  it('does not run KoSIT on a plain PDF', async (): Promise<void> => {
+    const user: UserEvent = userEvent.setup()
+    const invoice: InvoiceParseResponse = buildInvoice({
+      status: 'error',
+      message: 'PDF ohne eingebettetes ZUGFeRD/Factur-X XML.',
+      filename: 'scan.pdf',
+      file_type: 'pdf_unknown',
+      validation_status: 'invalid',
+      validation_meta: {
+        standard_version: null,
+        profile: null,
+        profile_id: null,
+        engine: 'business_rules',
+        engine_version: null,
+        scenarios_version: null,
+        full_check_completed: false,
+      },
+      validation_issues: [
+        {
+          level: 'error',
+          category: 'schema',
+          code: 'NOT_ZUGFERD',
+          message: 'Die PDF enthält kein erkennbares eingebettetes Rechnungs-XML.',
+          explanation: null,
+          bt_code: null,
+          field: null,
+        },
+      ],
+    })
+    vi.mocked(parseInvoice).mockResolvedValue(invoice)
+
+    render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+    const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
+    await user.upload(input, new File(['%PDF'], 'scan.pdf', { type: 'application/pdf' }))
+
+    expect(await screen.findByText('KoSIT prüft nur E-Rechnungen.')).toBeInTheDocument()
+    expect(screen.getByText('Nicht geprüft')).toBeInTheDocument()
+    expect(screen.getByText(invoice.message)).toBeInTheDocument()
+  })
+})

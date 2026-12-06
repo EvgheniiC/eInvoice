@@ -118,8 +118,24 @@
         "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht."
       ],
       "links": [
+        { "href": "/kosit-validierung", "label": "KoSIT Validierung" },
         { "href": "/upload", "label": "Rechnung vollständig öffnen" },
         { "href": "/xrechnung-zugferd-pruefen", "label": "XRechnung und ZUGFeRD prüfen" }
+      ]
+    },
+    {
+      "path": "/kosit-validierung",
+      "kind": "topic",
+      "h1": "KoSIT Validierung",
+      "title": "KoSIT Validierung | eInvoice",
+      "description": "Rechnung mit dem offiziellen KoSIT-Validator prüfen: Schema und Schematron für XRechnung und ZUGFeRD.",
+      "paragraphs": [
+        "Der KoSIT-Validator prüft XRechnung und ZUGFeRD gegen Schema und Schematron. Eine Rechnung gilt hier nur als gültig, wenn KoSIT die Prüfung abschließt und sie akzeptiert.",
+        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht."
+      ],
+      "links": [
+        { "href": "/erechnung-validation", "label": "Validierung" },
+        { "href": "/upload", "label": "Rechnung vollständig öffnen" }
       ]
     },
     {

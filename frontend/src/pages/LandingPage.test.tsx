@@ -29,6 +29,7 @@ describe('LandingPage', (): void => {
 
     const uploadButton: HTMLElement = heroButton('Rechnung hochladen')
     const validationButton: HTMLElement = heroButton('Validierung')
+    const kositButton: HTMLElement = heroButton('KoSIT Validierung')
     const createButton: HTMLElement = heroButton('E-Rechnung aus PDF')
     const actions: HTMLElement | null = uploadButton.parentElement
 
@@ -36,6 +37,8 @@ describe('LandingPage', (): void => {
     expect(createButton).toHaveAttribute('href', '/erstellen')
     expect(actions).toHaveClass('landing-hero__cta')
     expect(validationButton.parentElement).toBe(actions)
+    expect(kositButton.parentElement).toBe(actions)
+    expect(kositButton).toHaveAttribute('href', '/kosit-validierung')
     expect(createButton.parentElement).toBe(actions)
     expect(
       screen.queryByRole('heading', { name: 'Was die Registrierung bringt' }),
