@@ -172,11 +172,11 @@ def record_history_for_organization(
         processed_at=utc_now(),
         filename=filename[:255],
         file_hash=hash_file_bytes(content),
-        seller_name=_clip(response.seller.name if response.seller is not None else None, 255),
-        invoice_number=_clip(response.invoice_number, 128),
-        issue_date=_clip(response.issue_date, 32),
+        seller_name=clip_text(response.seller.name if response.seller is not None else None, 255),
+        invoice_number=clip_text(response.invoice_number, 128),
+        issue_date=clip_text(response.issue_date, 32),
         gross_amount=_gross_amount(response),
-        currency=_clip(response.totals.currency if response.totals is not None else None, 8),
+        currency=clip_text(response.totals.currency if response.totals is not None else None, 8),
         status=_history_status(response),
         source=source,
         batch_job_id=batch_job_id,
@@ -400,7 +400,8 @@ def _gross_amount(response: InvoiceParseResponse) -> Optional[str]:
     return str(response.totals.gross)[:32]
 
 
-def _clip(value: Optional[str], max_length: int) -> Optional[str]:
+def clip_text(value: Optional[str], max_length: int) -> Optional[str]:
+    """Fit invoice metadata into a VARCHAR summary column."""
     if value is None:
         return None
     stripped: str = value.strip()
@@ -455,9 +456,9 @@ def _latest_content_match(
     organization_id: UUID,
     response: InvoiceParseResponse,
 ) -> Optional[InvoiceHistory]:
-    invoice_number: Optional[str] = _clip(response.invoice_number, 128)
-    issue_date: Optional[str] = _clip(response.issue_date, 32)
-    seller_name: Optional[str] = _clip(
+    invoice_number: Optional[str] = clip_text(response.invoice_number, 128)
+    issue_date: Optional[str] = clip_text(response.issue_date, 32)
+    seller_name: Optional[str] = clip_text(
         response.seller.name if response.seller is not None else None,
         255,
     )

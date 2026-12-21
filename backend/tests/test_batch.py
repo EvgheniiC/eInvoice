@@ -336,6 +336,54 @@ class TestBatchQueue(unittest.TestCase):
         self.assertEqual(second.status_code, 200)
         self.assertEqual(second.headers["content-type"], "image/png")
 
+    def test_long_summary_fields_are_clipped(self) -> None:
+        self._register_plus("clip-batch@example.com")
+        created = self.client.post(
+            "/api/invoices/batch",
+            files=[("files", ("long.xml", b"<Invoice/>", "application/xml"))],
+        )
+        self.assertEqual(created.status_code, 202)
+        job_id: str = str(created.json()["id"])
+        long_invoice_number: str = "N" * 200
+        long_seller_name: str = "S" * 300
+        long_currency: str = "EUROOOOO"
+        long_gross: str = "9" * 40
+
+        def _long_invoice(
+            filename: str,
+            content: bytes,
+            request_id: Optional[str] = None,
+        ) -> InvoiceParseResponse:
+            return InvoiceParseResponse(
+                status=ParseStatus.SUCCESS,
+                message="ok",
+                filename=filename,
+                file_type="xrechnung_xml",
+                invoice_number=long_invoice_number,
+                seller=PartyInfo(name=long_seller_name),
+                totals=InvoiceTotals(gross=long_gross, currency=long_currency),
+            )
+
+        with patch(
+            "app.services.batch_service._invoice_service.parse_upload",
+            side_effect=_long_invoice,
+        ):
+            self.assertEqual(drain_queue(), 1)
+
+        listed = self.client.get(f"/api/invoices/batch/{job_id}")
+        self.assertEqual(listed.status_code, 200)
+        item: dict[str, object] = listed.json()["items"][0]
+        self.assertEqual(item["invoice_number"], long_invoice_number[:128])
+        self.assertEqual(item["seller_name"], long_seller_name[:255])
+        self.assertEqual(item["currency"], long_currency[:8])
+        self.assertEqual(item["gross_amount"], long_gross[:32])
+        invoice: dict[str, object] = item["invoice"]  # type: ignore[assignment]
+        seller: dict[str, object] = invoice["seller"]  # type: ignore[assignment]
+        totals: dict[str, object] = invoice["totals"]  # type: ignore[assignment]
+        self.assertEqual(invoice["invoice_number"], long_invoice_number)
+        self.assertEqual(seller["name"], long_seller_name)
+        self.assertEqual(totals["currency"], long_currency)
+
     def test_incomplete_job_rejects_package(self) -> None:
         self._register_plus("queued-pack@example.com")
         created = self.client.post(

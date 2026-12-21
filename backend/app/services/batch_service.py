@@ -44,6 +44,7 @@ from app.services.embedded_documents import (
     embedded_documents_from_upload,
     without_embedded_content,
 )
+from app.services.history_service import clip_text
 from app.services.invoice_service import InvoiceService
 from app.services.plan_limits import PlanLimits
 from app.services.quota_service import (
@@ -612,11 +613,13 @@ def _record_history_after_item(
 
 def _apply_parse_result(item: BatchItem, response: InvoiceParseResponse) -> None:
     item.status = _summary_status(response)
-    item.invoice_number = response.invoice_number
-    item.seller_name = response.seller.name if response.seller is not None else None
+    # Summary columns are VARCHAR; the full parse stays in result_json.
+    item.invoice_number = clip_text(response.invoice_number, 128)
+    seller_name: Optional[str] = response.seller.name if response.seller is not None else None
+    item.seller_name = clip_text(seller_name, 255)
     if response.totals is not None and response.totals.gross is not None:
-        item.gross_amount = str(response.totals.gross)
-        item.currency = response.totals.currency
+        item.gross_amount = str(response.totals.gross)[:32]
+        item.currency = clip_text(response.totals.currency, 8)
     item.message = response.message
     item.result_json = without_embedded_content(response).model_dump(mode="json")
     item.finished_at = utc_now()
