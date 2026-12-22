@@ -817,10 +817,14 @@
   padding-left: 1.2rem;
 }
 
+.kosit-faq {
+  margin-top: 3.25rem;
+}
+
 .faq-item {
   margin: 0 0 0.65rem;
   border: 1px solid #d5dcd7;
-  border-radius: 12px;
+  border-radius: 22px;
   background: rgba(255, 255, 255, 0.78);
   overflow: hidden;
   transition: border-color 0.22s ease, box-shadow 0.22s ease;
@@ -893,7 +897,7 @@
 
 .faq-item__panel p {
   margin: 0;
-  padding: 0 1.05rem 1rem;
+  padding: 1.05rem 1.05rem 1.2rem;
   color: var(--color-muted);
 }
 

@@ -144,7 +144,7 @@ export function KositValidationPage({
       {result !== null ? <KositResult invoice={result} feedbackRef={feedbackRef} /> : null}
 
       {page?.faq && page.faq.length > 0 ? (
-        <section className="legal-section" aria-labelledby="kosit-faq-heading">
+        <section className="legal-section kosit-faq" aria-labelledby="kosit-faq-heading">
           <h2 id="kosit-faq-heading">Häufige Fragen zum KoSIT Validator</h2>
           {page.faq.map((item: PublicPageFaq, index: number) => (
             <KositFaqItem key={item.question} item={item} index={index} />
