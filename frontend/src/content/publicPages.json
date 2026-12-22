@@ -188,6 +188,11 @@
         "eInvoice prüft die hochgeladene Datei und zeigt den Status der Rechnung.",
         "Wenn bei ZUGFeRD das sichtbare PDF und das eingebettete XML bei Nummer, Summe, Steuer oder IBAN abweichen, erscheint eine Warnung.",
         "Die Entscheidung über Zahlung und Vorsteuer bleibt bei Ihnen bzw. Ihrem Steuerberater."
+      ],
+      "links": [
+        { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
+        { "href": "/erechnung-validation", "label": "Validierung" },
+        { "href": "/upload", "label": "Rechnung vollständig öffnen" }
       ]
     },
     {

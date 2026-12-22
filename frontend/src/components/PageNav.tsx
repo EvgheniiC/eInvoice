@@ -61,7 +61,7 @@ export function PageNav({
         Validierung
       </AppLink>
       <AppLink href="/kosit-validierung" className="page-nav__link">
-        KoSIT Validierung
+        KoSIT Validator online
       </AppLink>
       <AppLink href="/upload" className="page-nav__link">
         Rechnung hochladen

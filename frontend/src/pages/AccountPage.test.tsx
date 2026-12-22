@@ -88,10 +88,13 @@ describe('AccountPage', (): void => {
       'href',
       '/erechnung-validation',
     )
-    expect(screen.getByRole('link', { name: 'KoSIT Validierung' })).toHaveAttribute(
-      'href',
-      '/kosit-validierung',
-    )
+    const kositLinks: HTMLElement[] = screen.getAllByRole('link', {
+      name: 'KoSIT Validator online',
+    })
+    expect(kositLinks.length).toBeGreaterThan(0)
+    for (const link of kositLinks) {
+      expect(link).toHaveAttribute('href', '/kosit-validierung')
+    }
     expect(screen.getByRole('link', { name: 'E-Rechnung aus PDF' })).toHaveAttribute('href', '/erstellen')
     expect(screen.queryByRole('heading', { name: 'Verlauf' })).not.toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Statistik' })).not.toBeInTheDocument()

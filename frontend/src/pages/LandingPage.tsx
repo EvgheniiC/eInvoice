@@ -61,7 +61,7 @@ export function LandingPage({
               Validierung
             </AppLink>
             <AppLink href="/kosit-validierung" className="btn btn--secondary">
-              KoSIT Validierung
+              KoSIT Validator online
             </AppLink>
             <AppLink href="/erstellen" className="btn btn--secondary">
               E-Rechnung aus PDF

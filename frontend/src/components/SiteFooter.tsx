@@ -15,6 +15,9 @@ export function SiteFooter({ pageLinks = true }: SiteFooterProps): JSX.Element {
             <AppLink href="/tarife" className="site-footer__link">
               Tarife
             </AppLink>
+            <AppLink href="/kosit-validierung" className="site-footer__link">
+              KoSIT Validator online
+            </AppLink>
             <AppLink href="/hilfe" className="site-footer__link">
               Hilfe &amp; FAQ
             </AppLink>

@@ -44,6 +44,20 @@ function navHtml() {
   return `<nav aria-label="Seiten">${anchors}</nav>`
 }
 
+function footerHtml() {
+  const links = [
+    ['/tarife', 'Tarife'],
+    ['/kosit-validierung', 'KoSIT Validator online'],
+    ['/hilfe', 'Hilfe & FAQ'],
+    ['/impressum', 'Impressum'],
+    ['/datenschutz', 'Datenschutz'],
+  ]
+  const anchors = links
+    .map(([href, label]) => `<a href="${href}">${escapeHtml(label)}</a>`)
+    .join('')
+  return `<footer><nav aria-label="Fußzeile">${anchors}</nav></footer>`
+}
+
 function paragraphHtml(page) {
   const paragraphs = page.paragraphs
     .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
@@ -206,6 +220,7 @@ function renderPage(template, page) {
     page.path === '/hilfe' ? faqIndexHtml() : '',
     pageFaqHtml(page),
     extraHtml(page),
+    footerHtml(),
     '</main>',
     '</div>',
   ].join('')

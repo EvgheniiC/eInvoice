@@ -29,7 +29,7 @@ describe('LandingPage', (): void => {
 
     const uploadButton: HTMLElement = heroButton('Rechnung hochladen')
     const validationButton: HTMLElement = heroButton('Validierung')
-    const kositButton: HTMLElement = heroButton('KoSIT Validierung')
+    const kositButton: HTMLElement = heroButton('KoSIT Validator online')
     const createButton: HTMLElement = heroButton('E-Rechnung aus PDF')
     const actions: HTMLElement | null = uploadButton.parentElement
 
@@ -63,5 +63,15 @@ describe('LandingPage', (): void => {
     for (const link of validationLinks) {
       expect(link).toHaveAttribute('href', '/erechnung-validation')
     }
+    const kositLinks: HTMLElement[] = screen.getAllByRole('link', {
+      name: 'KoSIT Validator online',
+    })
+    expect(kositLinks.length).toBeGreaterThan(0)
+    for (const link of kositLinks) {
+      expect(link).toHaveAttribute('href', '/kosit-validierung')
+    }
+    expect(
+      kositLinks.some((link: HTMLElement): boolean => link.classList.contains('site-footer__link')),
+    ).toBe(true)
   })
 })
