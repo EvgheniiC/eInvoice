@@ -7,7 +7,8 @@ const distDir = path.join(root, 'dist')
 const pagesPath = path.join(root, 'src', 'content', 'publicPages.json')
 const origin = 'https://erechnung-smart.de'
 
-/** @typedef {{ path: string, kind: string, h1: string, title: string, description: string, paragraphs: string[], listItems?: string[], links?: { href: string, label: string }[] }} Page */
+/** @typedef {{ question: string, answer: string }} FaqItem */
+/** @typedef {{ path: string, kind: string, h1: string, title: string, description: string, paragraphs: string[], listItems?: string[], faq?: FaqItem[], links?: { href: string, label: string }[] }} Page */
 
 const pages = /** @type {Page[]} */ (JSON.parse(fs.readFileSync(pagesPath, 'utf8')).pages)
 
@@ -30,7 +31,7 @@ function navHtml() {
   const links = [
     ['/erstellen', 'E-Rechnung erstellen'],
     ['/erechnung-validation', 'Validierung'],
-    ['/kosit-validierung', 'KoSIT Validierung'],
+    ['/kosit-validierung', 'KoSIT Validator online'],
     ['/upload', 'Rechnung hochladen'],
     ['/tarife', 'Tarife'],
     ['/hilfe', 'Hilfe'],
@@ -50,7 +51,11 @@ function paragraphHtml(page) {
   const items = (page.listItems ?? [])
     .map((item) => `<li>${escapeHtml(item)}</li>`)
     .join('')
-  const list = items === '' ? '' : `<ul>${items}</ul>`
+  const listHeading =
+    page.path === '/kosit-validierung' && items !== ''
+      ? '<h2>Was der KoSIT Validator prüft</h2>'
+      : ''
+  const list = items === '' ? '' : `${listHeading}<ul>${items}</ul>`
   const related = (page.links ?? [])
     .map((link) => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`)
     .join('')
@@ -72,6 +77,20 @@ function extraHtml(page) {
   return ''
 }
 
+function pageFaqHtml(page) {
+  const items = page.faq ?? []
+  if (items.length === 0) {
+    return ''
+  }
+  const sections = items
+    .map(
+      (item) =>
+        `<section><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></section>`,
+    )
+    .join('')
+  return `<section><h2>Häufige Fragen zum KoSIT Validator</h2>${sections}</section>`
+}
+
 function faqIndexHtml() {
   return pages
     .filter((item) => item.kind === 'faq')
@@ -83,6 +102,21 @@ function faqIndexHtml() {
 }
 
 function jsonLd(page) {
+  if (page.faq && page.faq.length > 0) {
+    return JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      url: `${origin}${page.path}`,
+      mainEntity: page.faq.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: item.answer,
+        },
+      })),
+    })
+  }
   if (page.path === '/hilfe') {
     return JSON.stringify({
       '@context': 'https://schema.org',
@@ -170,6 +204,7 @@ function renderPage(template, page) {
     `<h1>${escapeHtml(page.h1)}</h1>`,
     paragraphHtml(page),
     page.path === '/hilfe' ? faqIndexHtml() : '',
+    pageFaqHtml(page),
     extraHtml(page),
     '</main>',
     '</div>',

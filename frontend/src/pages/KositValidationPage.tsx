@@ -3,7 +3,13 @@ import { parseInvoice } from '../api/client'
 import { FileUpload } from '../components/FileUpload'
 import { PageNav } from '../components/PageNav'
 import { SiteFooter } from '../components/SiteFooter'
-import { publicPageByPath, type PublicPage, type PublicPageLink } from '../content/publicPages'
+import {
+  publicPageByPath,
+  publicPageFaqJsonLd,
+  type PublicPage,
+  type PublicPageFaq,
+  type PublicPageLink,
+} from '../content/publicPages'
 import {
   classifyEInvoice,
   classifyKosit,
@@ -12,6 +18,7 @@ import {
 } from '../einvoiceCheck'
 import { AppLink } from '../navigation'
 import type { AppRoute } from '../routing'
+import { SITE_ORIGIN } from '../seo'
 import type { InvoiceParseResponse, MeResponse, ValidationIssue } from '../types/invoice'
 
 const NETWORK_ERROR_MESSAGE: string =
@@ -34,6 +41,8 @@ export function KositValidationPage({
   onLogout,
 }: KositValidationPageProps): JSX.Element {
   const page: PublicPage | null = publicPageByPath(PAGE_PATH)
+  const faqJsonLd: string | null =
+    page === null ? null : publicPageFaqJsonLd(page, `${SITE_ORIGIN}${PAGE_PATH}`)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<InvoiceParseResponse | null>(null)
@@ -69,6 +78,9 @@ export function KositValidationPage({
 
   return (
     <main id="main-content" className="page" tabIndex={-1} aria-busy={loading}>
+      {faqJsonLd !== null ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
+      ) : null}
       <header className="page__header">
         <div className="page__header-row">
           <AppLink href="/" className="page__home">
@@ -76,16 +88,27 @@ export function KositValidationPage({
           </AppLink>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>{page?.h1 ?? 'KoSIT Validierung'}</h1>
+        <h1 tabIndex={-1}>{page?.h1 ?? 'KoSIT Validator online'}</h1>
         <p className="page__lead">
           {page?.description ??
-            'Rechnung mit dem offiziellen KoSIT-Validator prüfen: Schema und Schematron für XRechnung und ZUGFeRD.'}
+            'XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.'}
         </p>
       </header>
 
       {page?.paragraphs.map((paragraph: string, index: number) => (
         <p key={`${PAGE_PATH}-p-${index}`}>{paragraph}</p>
       ))}
+
+      {page?.listItems && page.listItems.length > 0 ? (
+        <section className="legal-section" aria-labelledby="kosit-checks-heading">
+          <h2 id="kosit-checks-heading">Was der KoSIT Validator prüft</h2>
+          <ul>
+            {page.listItems.map((item: string) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
 
       <FileUpload
         onFileSelected={(file: File) => {
@@ -119,6 +142,18 @@ export function KositValidationPage({
       ) : null}
 
       {result !== null ? <KositResult invoice={result} feedbackRef={feedbackRef} /> : null}
+
+      {page?.faq && page.faq.length > 0 ? (
+        <section className="legal-section" aria-labelledby="kosit-faq-heading">
+          <h2 id="kosit-faq-heading">Häufige Fragen zum KoSIT Validator</h2>
+          {page.faq.map((item: PublicPageFaq) => (
+            <section key={item.question} className="legal-section">
+              <h3>{item.question}</h3>
+              <p>{item.answer}</p>
+            </section>
+          ))}
+        </section>
+      ) : null}
 
       {page?.links && page.links.length > 0 ? (
         <ul>

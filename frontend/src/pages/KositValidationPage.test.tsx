@@ -32,7 +32,12 @@ describe('KositValidationPage', (): void => {
 
     render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
-    expect(screen.getByRole('heading', { name: 'KoSIT Validierung' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'KoSIT Validator online' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was der KoSIT Validator prüft' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Häufige Fragen zum KoSIT Validator' }),
+    ).toBeInTheDocument()
+    expect(screen.getByText('Was ist der KoSIT Validator?')).toBeInTheDocument()
     const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
     const file: File = new File(['<Invoice/>'], 'sample.xml', { type: 'text/xml' })
     await user.upload(input, file)

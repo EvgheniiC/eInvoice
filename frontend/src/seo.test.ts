@@ -45,9 +45,9 @@ describe('seoForPath', (): void => {
       robots: 'index,follow',
     })
     expect(seoForPath('/kosit-validierung')).toEqual({
-      title: 'KoSIT Validierung | eInvoice',
+      title: 'KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice',
       description:
-        'Rechnung mit dem offiziellen KoSIT-Validator prüfen: Schema und Schematron für XRechnung und ZUGFeRD.',
+        'XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.',
       canonicalPath: '/kosit-validierung',
       robots: 'index,follow',
     })

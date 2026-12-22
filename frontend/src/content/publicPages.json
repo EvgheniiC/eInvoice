@@ -118,7 +118,7 @@
         "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht."
       ],
       "links": [
-        { "href": "/kosit-validierung", "label": "KoSIT Validierung" },
+        { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
         { "href": "/upload", "label": "Rechnung vollständig öffnen" },
         { "href": "/xrechnung-zugferd-pruefen", "label": "XRechnung und ZUGFeRD prüfen" }
       ]
@@ -126,16 +126,56 @@
     {
       "path": "/kosit-validierung",
       "kind": "topic",
-      "h1": "KoSIT Validierung",
-      "title": "KoSIT Validierung | eInvoice",
-      "description": "Rechnung mit dem offiziellen KoSIT-Validator prüfen: Schema und Schematron für XRechnung und ZUGFeRD.",
+      "h1": "KoSIT Validator online",
+      "title": "KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice",
+      "description": "XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.",
       "paragraphs": [
-        "Der KoSIT-Validator prüft XRechnung und ZUGFeRD gegen Schema und Schematron. Eine Rechnung gilt hier nur als gültig, wenn KoSIT die Prüfung abschließt und sie akzeptiert.",
-        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht."
+        "Mit dem KoSIT Validator online prüfen Sie eine XRechnung oder ZUGFeRD-PDF im Browser. eInvoice startet das offizielle Prüfprogramm der KoSIT gegen Schema und Schematron. Eine Rechnung gilt hier nur als gültig, wenn diese Prüfung abgeschlossen ist und KoSIT sie akzeptiert.",
+        "Unterstützt werden XRechnung als UBL Invoice, UBL CreditNote oder UN/CEFACT CII sowie ZUGFeRD und Factur-X als PDF mit eingebettetem XML. Geprüft wird gegen EN 16931 und XRechnung 3.0.2.",
+        "Aktuell läuft die Prüfung mit dem KoSIT-Validator 1.6.3 und der XRechnung-Konfiguration 3.0.2 vom 31.01.2026. Die verwendete Version steht nach der Prüfung unter Prüfengine.",
+        "Bei ZUGFeRD liest eInvoice das eingebettete XML und übergibt es an den KoSIT-Validator. Ein normales PDF ohne dieses XML ist keine E-Rechnung und wird nicht als gültig gewertet.",
+        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung und bestätigt weder Zahlung noch Vorsteuerabzug."
+      ],
+      "listItems": [
+        "XML-Schema: Aufbau von UBL Invoice, UBL CreditNote und UN/CEFACT CII",
+        "EN 16931: europäische Geschäftsregeln der Norm",
+        "XRechnung: deutsche Zusatzregeln, darunter BR-DE",
+        "Schematron: Regelkennung und Meldung zu jedem Befund"
+      ],
+      "faq": [
+        {
+          "question": "Was ist der KoSIT Validator?",
+          "answer": "Der KoSIT Validator ist das Prüfprogramm der Koordinierungsstelle für IT-Standards. Er prüft XML-Rechnungen gegen Schema und Schematron. Die fachlichen Regeln für XRechnung kommen aus der zugehörigen Prüfkonfiguration."
+        },
+        {
+          "question": "Kann ich den KoSIT Validator online nutzen?",
+          "answer": "Ja. Auf dieser Seite laden Sie die Datei im Browser hoch. Sie müssen Java und den Validator nicht selbst installieren. eInvoice führt die Prüfung auf dem Server aus und zeigt das Ergebnis an."
+        },
+        {
+          "question": "Welche Dateien kann ich prüfen?",
+          "answer": "XRechnung als XML in UBL oder CII sowie ZUGFeRD- und Factur-X-PDFs mit eingebettetem Rechnungs-XML. Ein Scan, ein Foto oder ein normales PDF ohne XML ist keine E-Rechnung und wird nicht als gültig gewertet."
+        },
+        {
+          "question": "Was ist der Unterschied zwischen XRechnung und ZUGFeRD bei der Prüfung?",
+          "answer": "Eine XRechnung ist eine XML-Datei. ZUGFeRD und Factur-X sind PDFs mit derselben Art von XML im Inneren. Maßgeblich für den KoSIT Validator ist das XML. Bei einem PDF prüft eInvoice deshalb das eingebettete XML."
+        },
+        {
+          "question": "Was bedeuten Schematron-Fehler?",
+          "answer": "Ein Schema-Fehler betrifft den Aufbau der XML-Datei. Ein Schematron-Fehler bedeutet, dass die Datei lesbar ist, aber eine Geschäftsregel verletzt, zum Beispiel eine Summe, ein Pflichtfeld oder eine BR-DE-Regel der XRechnung."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Ohne Registrierung bleibt die Prüfung auf einzelne Dateien begrenzt."
+        },
+        {
+          "question": "Ersetzt die Prüfung eine Steuerberatung?",
+          "answer": "Nein. Der KoSIT Validator prüft Format und Regeln. Er entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
       ],
       "links": [
         { "href": "/erechnung-validation", "label": "Validierung" },
-        { "href": "/upload", "label": "Rechnung vollständig öffnen" }
+        { "href": "/upload", "label": "Rechnung vollständig öffnen" },
+        { "href": "/xrechnung-zugferd-pruefen", "label": "XRechnung und ZUGFeRD prüfen" }
       ]
     },
     {
