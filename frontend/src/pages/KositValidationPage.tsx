@@ -146,11 +146,8 @@ export function KositValidationPage({
       {page?.faq && page.faq.length > 0 ? (
         <section className="legal-section" aria-labelledby="kosit-faq-heading">
           <h2 id="kosit-faq-heading">Häufige Fragen zum KoSIT Validator</h2>
-          {page.faq.map((item: PublicPageFaq) => (
-            <details key={item.question} className="faq-item">
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
-            </details>
+          {page.faq.map((item: PublicPageFaq, index: number) => (
+            <KositFaqItem key={item.question} item={item} index={index} />
           ))}
         </section>
       ) : null}
@@ -167,6 +164,48 @@ export function KositValidationPage({
 
       <SiteFooter />
     </main>
+  )
+}
+
+type KositFaqItemProps = {
+  item: PublicPageFaq
+  index: number
+}
+
+function KositFaqItem({ item, index }: KositFaqItemProps): JSX.Element {
+  const [open, setOpen] = useState<boolean>(false)
+  const buttonId: string = `kosit-faq-question-${index}`
+  const panelId: string = `kosit-faq-answer-${index}`
+
+  return (
+    <div className={open ? 'faq-item faq-item--open' : 'faq-item'}>
+      <h3 className="faq-item__heading">
+        <button
+          type="button"
+          id={buttonId}
+          className="faq-item__question"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => {
+            setOpen((current: boolean): boolean => !current)
+          }}
+        >
+          <span>{item.question}</span>
+          <span className="faq-item__chevron" aria-hidden="true" />
+        </button>
+      </h3>
+      <div
+        id={panelId}
+        className="faq-item__panel"
+        role="region"
+        aria-labelledby={buttonId}
+        aria-hidden={!open}
+      >
+        <div className="faq-item__panel-inner">
+          <p>{item.answer}</p>
+        </div>
+      </div>
+    </div>
   )
 }
 
