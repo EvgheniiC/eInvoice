@@ -817,6 +817,11 @@
   padding-left: 1.2rem;
 }
 
+.page.page--kosit {
+  padding-left: clamp(0.6rem, 1.2vw, 1rem);
+  padding-right: clamp(0.6rem, 1.2vw, 1rem);
+}
+
 .page--kosit .page__header h1 {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.15rem);
@@ -899,8 +904,12 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
+  width: calc(100vw - 1.2rem);
+  max-width: none;
   min-height: 12.5rem;
   margin-top: 1.5rem;
+  margin-left: calc(50% - 50vw + 0.6rem);
+  margin-right: calc(50% - 50vw + 0.6rem);
   padding: 3.25rem 2rem;
   border-radius: 22px;
 }
@@ -942,6 +951,9 @@
   }
 
   .page--kosit .upload-zone {
+    width: calc(100vw - 0.8rem);
+    margin-left: calc(50% - 50vw + 0.4rem);
+    margin-right: calc(50% - 50vw + 0.4rem);
     min-height: 10rem;
     padding: 2.25rem 1.15rem;
   }
@@ -2105,6 +2117,11 @@
     padding: 1.5rem 1rem 3rem;
   }
 
+  .page.page--kosit {
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
   .landing-hero {
     padding-top: 1.25rem;
     min-height: 0;
@@ -2153,6 +2170,11 @@
 @media (min-width: 640px) and (max-width: 959px) {
   .page {
     padding: 2.25rem 1.25rem 3.5rem;
+  }
+
+  .page.page--kosit {
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
   }
 
   .landing-hero {
