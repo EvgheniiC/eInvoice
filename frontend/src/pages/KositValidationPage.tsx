@@ -89,22 +89,28 @@ export function KositValidationPage({
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
         <h1 tabIndex={-1}>{page?.h1 ?? 'KoSIT Validator online'}</h1>
-        <p className="page__lead">
-          {page?.description ??
-            'XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.'}
-        </p>
+        <div className="page__lead kosit-lead">
+          {splitSentences(
+            page?.description ??
+              'XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.',
+          ).map((sentence: string, index: number) => (
+            <p key={`${PAGE_PATH}-lead-${index}`}>{sentence}</p>
+          ))}
+        </div>
       </header>
 
       {page?.paragraphs && page.paragraphs.length > 0 ? (
         <div className="kosit-copy">
-          {page.paragraphs.map((paragraph: string, index: number) => (
-            <p
-              key={`${PAGE_PATH}-p-${index}`}
-              className={index === 0 ? undefined : 'kosit-copy__note'}
-            >
-              {paragraph}
-            </p>
-          ))}
+          {page.paragraphs.flatMap((paragraph: string, paragraphIndex: number) =>
+            splitSentences(paragraph).map((sentence: string, sentenceIndex: number) => (
+              <p
+                key={`${PAGE_PATH}-p-${paragraphIndex}-${sentenceIndex}`}
+                className={paragraphIndex === 0 ? undefined : 'kosit-copy__note'}
+              >
+                {sentence}
+              </p>
+            )),
+          )}
         </div>
       ) : null}
 
@@ -180,6 +186,13 @@ export function KositValidationPage({
       <SiteFooter />
     </main>
   )
+}
+
+function splitSentences(text: string): string[] {
+  return text
+    .split(/(?<=\.)\s+/)
+    .map((part: string): string => part.trim())
+    .filter((part: string): boolean => part.length > 0)
 }
 
 type KositCheckCopy = {

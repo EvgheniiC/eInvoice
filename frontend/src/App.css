@@ -825,22 +825,27 @@
 }
 
 .page--kosit .page__lead {
-  max-width: 40rem;
+  max-width: none;
   font-size: 1.05rem;
 }
 
+.kosit-lead p,
+.kosit-copy p {
+  margin: 0 0 0.35rem;
+}
+
+.kosit-lead p:last-child,
+.kosit-copy p:last-child {
+  margin-bottom: 0;
+}
+
 .kosit-copy {
-  max-width: 42rem;
+  max-width: none;
   margin: 1rem 0 0;
 }
 
 .kosit-copy p {
-  margin: 0 0 0.7rem;
   color: var(--color-muted);
-}
-
-.kosit-copy p:last-child {
-  margin-bottom: 0;
 }
 
 .kosit-copy__note {
@@ -891,7 +896,12 @@
 }
 
 .page--kosit .upload-zone {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 12.5rem;
   margin-top: 1.5rem;
+  padding: 3.25rem 2rem;
   border-radius: 22px;
 }
 
@@ -929,6 +939,11 @@
 @media (max-width: 639px) {
   .legal-section .kosit-checks {
     grid-template-columns: 1fr;
+  }
+
+  .page--kosit .upload-zone {
+    min-height: 10rem;
+    padding: 2.25rem 1.15rem;
   }
 }
 
