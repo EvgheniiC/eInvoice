@@ -77,7 +77,7 @@ export function KositValidationPage({
   }
 
   return (
-    <main id="main-content" className="page" tabIndex={-1} aria-busy={loading}>
+    <main id="main-content" className="page page--kosit" tabIndex={-1} aria-busy={loading}>
       {faqJsonLd !== null ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       ) : null}
@@ -95,17 +95,32 @@ export function KositValidationPage({
         </p>
       </header>
 
-      {page?.paragraphs.map((paragraph: string, index: number) => (
-        <p key={`${PAGE_PATH}-p-${index}`}>{paragraph}</p>
-      ))}
+      {page?.paragraphs && page.paragraphs.length > 0 ? (
+        <div className="kosit-copy">
+          {page.paragraphs.map((paragraph: string, index: number) => (
+            <p
+              key={`${PAGE_PATH}-p-${index}`}
+              className={index === 0 ? undefined : 'kosit-copy__note'}
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      ) : null}
 
       {page?.listItems && page.listItems.length > 0 ? (
-        <section className="legal-section" aria-labelledby="kosit-checks-heading">
+        <section className="legal-section kosit-checks-section" aria-labelledby="kosit-checks-heading">
           <h2 id="kosit-checks-heading">Was der KoSIT Validator prüft</h2>
-          <ul>
-            {page.listItems.map((item: string) => (
-              <li key={item}>{item}</li>
-            ))}
+          <ul className="kosit-checks">
+            {page.listItems.map((item: string) => {
+              const copy: KositCheckCopy = kositCheckCopy(item)
+              return (
+                <li key={item} className="kosit-check">
+                  <strong>{copy.title}</strong>
+                  {copy.detail !== '' ? <span>{copy.detail}</span> : null}
+                </li>
+              )
+            })}
           </ul>
         </section>
       ) : null}
@@ -165,6 +180,23 @@ export function KositValidationPage({
       <SiteFooter />
     </main>
   )
+}
+
+type KositCheckCopy = {
+  title: string
+  detail: string
+}
+
+function kositCheckCopy(item: string): KositCheckCopy {
+  const separator: string = ': '
+  const separatorIndex: number = item.indexOf(separator)
+  if (separatorIndex === -1) {
+    return { title: item, detail: '' }
+  }
+  return {
+    title: item.slice(0, separatorIndex),
+    detail: item.slice(separatorIndex + separator.length),
+  }
 }
 
 type KositFaqItemProps = {

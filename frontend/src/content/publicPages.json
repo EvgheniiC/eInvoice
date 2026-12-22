@@ -130,17 +130,15 @@
       "title": "KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice",
       "description": "XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.",
       "paragraphs": [
-        "Mit dem KoSIT Validator online prüfen Sie eine XRechnung oder ZUGFeRD-PDF im Browser. eInvoice startet das offizielle Prüfprogramm der KoSIT gegen Schema und Schematron. Eine Rechnung gilt hier nur als gültig, wenn diese Prüfung abgeschlossen ist und KoSIT sie akzeptiert.",
-        "Unterstützt werden XRechnung als UBL Invoice, UBL CreditNote oder UN/CEFACT CII sowie ZUGFeRD und Factur-X als PDF mit eingebettetem XML. Geprüft wird gegen EN 16931 und XRechnung 3.0.2.",
+        "eInvoice startet das offizielle Prüfprogramm der KoSIT. Eine Rechnung gilt hier nur als gültig, wenn KoSIT sie akzeptiert.",
         "Aktuell läuft die Prüfung mit dem KoSIT-Validator 1.6.3 und der XRechnung-Konfiguration 3.0.2 vom 31.08.2026. Die verwendete Version steht nach der Prüfung unter Prüfengine.",
-        "Bei ZUGFeRD liest eInvoice das eingebettete XML und übergibt es an den KoSIT-Validator. Ein normales PDF ohne dieses XML ist keine E-Rechnung und wird nicht als gültig gewertet.",
         "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung und bestätigt weder Zahlung noch Vorsteuerabzug."
       ],
       "listItems": [
-        "XML-Schema: Aufbau von UBL Invoice, UBL CreditNote und UN/CEFACT CII",
-        "EN 16931: europäische Geschäftsregeln der Norm",
+        "XML-Schema: Aufbau der Rechnungsdatei",
+        "EN 16931: europäische Geschäftsregeln",
         "XRechnung: deutsche Zusatzregeln, darunter BR-DE",
-        "Schematron: Regelkennung und Meldung zu jedem Befund"
+        "Schematron: Regelkennung und Meldung"
       ],
       "faq": [
         {
