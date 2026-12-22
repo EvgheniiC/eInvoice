@@ -147,10 +147,10 @@ export function KositValidationPage({
         <section className="legal-section" aria-labelledby="kosit-faq-heading">
           <h2 id="kosit-faq-heading">Häufige Fragen zum KoSIT Validator</h2>
           {page.faq.map((item: PublicPageFaq) => (
-            <section key={item.question} className="legal-section">
-              <h3>{item.question}</h3>
+            <details key={item.question} className="faq-item">
+              <summary>{item.question}</summary>
               <p>{item.answer}</p>
-            </section>
+            </details>
           ))}
         </section>
       ) : null}

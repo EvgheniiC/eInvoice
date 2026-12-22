@@ -99,7 +99,7 @@ function pageFaqHtml(page) {
   const sections = items
     .map(
       (item) =>
-        `<section><h3>${escapeHtml(item.question)}</h3><p>${escapeHtml(item.answer)}</p></section>`,
+        `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`,
     )
     .join('')
   return `<section><h2>Häufige Fragen zum KoSIT Validator</h2>${sections}</section>`

@@ -43,6 +43,11 @@ describe('KositValidationPage', (): void => {
       screen.getByRole('heading', { name: 'Häufige Fragen zum KoSIT Validator' }),
     ).toBeInTheDocument()
     expect(screen.getByText('Was ist der KoSIT Validator?')).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Der KoSIT Validator ist das Prüfprogramm der Koordinierungsstelle für IT-Standards. Er prüft XML-Rechnungen gegen Schema und Schematron. Die fachlichen Regeln für XRechnung kommen aus der zugehörigen Prüfkonfiguration.',
+      ),
+    ).not.toBeVisible()
     const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
     const file: File = new File(['<Invoice/>'], 'sample.xml', { type: 'text/xml' })
     await user.upload(input, file)
@@ -126,5 +131,28 @@ describe('KositValidationPage', (): void => {
     expect(await screen.findByText('KoSIT prüft nur E-Rechnungen.')).toBeInTheDocument()
     expect(screen.getByText('Nicht geprüft')).toBeInTheDocument()
     expect(screen.getByText(invoice.message)).toBeInTheDocument()
+  })
+
+  it('keeps FAQ answers closed until the question is opened', async (): Promise<void> => {
+    const user: UserEvent = userEvent.setup()
+    render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+
+    const firstAnswer: HTMLElement = screen.getByText(
+      'Der KoSIT Validator ist das Prüfprogramm der Koordinierungsstelle für IT-Standards. Er prüft XML-Rechnungen gegen Schema und Schematron. Die fachlichen Regeln für XRechnung kommen aus der zugehörigen Prüfkonfiguration.',
+    )
+    const secondAnswer: HTMLElement = screen.getByText(
+      'Ja. Auf dieser Seite laden Sie die Datei im Browser hoch. Sie müssen Java und den Validator nicht selbst installieren. eInvoice führt die Prüfung auf dem Server aus und zeigt das Ergebnis an.',
+    )
+
+    expect(firstAnswer).not.toBeVisible()
+    expect(secondAnswer).not.toBeVisible()
+
+    await user.click(screen.getByText('Was ist der KoSIT Validator?'))
+    expect(firstAnswer).toBeVisible()
+    expect(secondAnswer).not.toBeVisible()
+
+    await user.click(screen.getByText('Kann ich den KoSIT Validator online nutzen?'))
+    expect(firstAnswer).toBeVisible()
+    expect(secondAnswer).toBeVisible()
   })
 })
