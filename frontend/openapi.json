@@ -3133,6 +3133,28 @@
             ],
             "title": "Due Date"
           },
+          "vin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vin"
+          },
+          "license_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License Number"
+          },
           "seller": {
             "anyOf": [
               {
@@ -3316,6 +3338,28 @@
             ],
             "title": "Due Date"
           },
+          "vin": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Vin"
+          },
+          "license_number": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License Number"
+          },
           "seller": {
             "anyOf": [
               {
@@ -3427,6 +3471,8 @@
           "invoice_number",
           "issue_date",
           "due_date",
+          "vin",
+          "license_number",
           "seller",
           "buyer",
           "totals",

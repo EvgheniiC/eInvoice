@@ -32,6 +32,7 @@ from .party_extract import (
 from .pdf_utils import is_zugpferd_pdf
 from .tags_config import get_tags_from_json
 from .tax import HeaderTaxSubtotal, find_header_tax_subtotals, find_tax_data
+from .vehicle_extract import extract_license_number, extract_vin
 from .xml_query import (
     _xml_root_local_name,
     delete_all_prefills,
@@ -84,4 +85,6 @@ __all__ = [
     "extract_seller_vat_id_zugferd",
     "extract_invoicee_or_buyer_vat_id",
     "is_zugpferd_pdf",
+    "extract_vin",
+    "extract_license_number",
 ]

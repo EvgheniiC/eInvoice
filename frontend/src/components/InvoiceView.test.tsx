@@ -29,6 +29,19 @@ describe('InvoiceView', (): void => {
     expect(screen.getByRole('button', { name: 'Lesbare PDF herunterladen' })).toBeEnabled()
   })
 
+  it('shows licence plate and VIN when the parser found them', (): void => {
+    const invoice: InvoiceParseResponse = buildInvoice({
+      license_number: 'SI-WP1067',
+      vin: 'WVWZZZCJ6VD002082',
+    })
+    render(<InvoiceView invoice={invoice} />)
+
+    expect(screen.getByText('Kennzeichen', { selector: 'dt' })).toBeInTheDocument()
+    expect(screen.getByText('SI-WP1067')).toBeInTheDocument()
+    expect(screen.getByText('FIN', { selector: 'dt' })).toBeInTheDocument()
+    expect(screen.getByText('WVWZZZCJ6VD002082')).toBeInTheDocument()
+  })
+
   it('locks export until the user confirms errors on an invalid invoice', async (): Promise<void> => {
     const user: UserEvent = userEvent.setup()
     const invoice: InvoiceParseResponse = buildInvalidInvoice()

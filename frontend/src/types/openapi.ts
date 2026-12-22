@@ -238,6 +238,8 @@ export interface components {
       invoice_number?: string | null;
       issue_date?: string | null;
       due_date?: string | null;
+      vin?: string | null;
+      license_number?: string | null;
       seller?: components["schemas"]["PartyInfo-Input"] | null;
       buyer?: components["schemas"]["PartyInfo-Input"] | null;
       totals?: components["schemas"]["InvoiceTotals-Input"] | null;
@@ -261,6 +263,8 @@ export interface components {
       invoice_number: string | null;
       issue_date: string | null;
       due_date: string | null;
+      vin: string | null;
+      license_number: string | null;
       seller: components["schemas"]["PartyInfo-Output"] | null;
       buyer: components["schemas"]["PartyInfo-Output"] | null;
       totals: components["schemas"]["InvoiceTotals-Output"] | null;

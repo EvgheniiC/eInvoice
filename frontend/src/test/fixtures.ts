@@ -72,6 +72,8 @@ export function buildInvoice(
     invoice_number: '2025/10294',
     issue_date: '2025-01-31',
     due_date: '2025-02-14',
+    vin: null,
+    license_number: null,
     payment_reference: 'REF-1',
     validation_status: 'valid',
     mismatch_warnings: [],

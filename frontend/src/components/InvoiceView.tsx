@@ -882,6 +882,18 @@ export function InvoiceView({
             <dd className="break-text">{invoice.payment_reference}</dd>
           </div>
         )}
+        {invoice.license_number && (
+          <div>
+            <dt>Kennzeichen</dt>
+            <dd className="break-text">{invoice.license_number}</dd>
+          </div>
+        )}
+        {invoice.vin && (
+          <div>
+            <dt>FIN</dt>
+            <dd className="break-text">{invoice.vin}</dd>
+          </div>
+        )}
       </dl>
 
       <div className="invoice__parties">

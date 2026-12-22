@@ -62,6 +62,8 @@ class TestXmlParserHeader(unittest.TestCase):
         keys: set[str] = set(data.to_dict().keys())
         self.assertIn("invoice_number", keys)
         self.assertIn("buyer_vat_id", keys)
+        self.assertIn("vin", keys)
+        self.assertIn("license_number", keys)
         legacy_buyer_vat: str = "s" + "ixt" + "_vat_id"
         self.assertNotIn(legacy_buyer_vat, keys)
         for prefix in ("M_" + "IV_", "M_" + "CN_"):

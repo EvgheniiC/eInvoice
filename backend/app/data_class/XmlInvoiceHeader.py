@@ -49,6 +49,8 @@ class XmlInvoiceHeader:
     contract_start: Optional[datetime] = None
     contract_end: Optional[datetime] = None
     buyer_vat_id: Optional[str] = None
+    vin: Optional[str] = None
+    license_number: Optional[str] = None
     discount: Optional[Decimal] = None
     charge_total: Optional[Decimal] = None
     _positions: List[XmlInvoicePosition] = field(

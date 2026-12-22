@@ -42,6 +42,7 @@ from .party_extract import (
 from .pdf_utils import is_zugpferd_pdf
 from .tags_config import get_tags_from_json, load_config, load_mappings
 from .tax import find_tax_data
+from .vehicle_extract import extract_license_number, extract_vin
 from .xml_query import (
     _text_or_none,
     _xml_root_local_name,
@@ -100,4 +101,6 @@ __all__ = [
     "get_xml_tree",
     "join_all_texts_for_tags",
     "parse_xml_date",
+    "extract_vin",
+    "extract_license_number",
 ]

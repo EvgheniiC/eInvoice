@@ -78,6 +78,8 @@ def map_to_parse_response(
         invoice_number=header.invoice_number,
         issue_date=_format_date(header.invoice_date),
         due_date=_format_date(header.due_date),
+        vin=header.vin,
+        license_number=header.license_number,
         seller=seller,
         buyer=buyer,
         totals=totals,

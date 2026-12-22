@@ -24,6 +24,8 @@ from ..helper_functions import (
     parse_xml_date,
     get_document_level_charges,
     HeaderTradeAdjustment,
+    extract_license_number,
+    extract_vin,
 )
 from ..services.logger_adapter import InvoiceLogger
 
@@ -121,6 +123,7 @@ def get_xml_header(
     _parse_parties(xml_invoice_data, roots, tags)
     _parse_iban(xml_invoice_data, roots, tags, logger)
     _parse_document_meta(xml_invoice_data, roots, tags)
+    _parse_vehicle_ids(xml_invoice_data, roots.tree)
 
     xml_invoice_data.correct_data()
 
@@ -388,3 +391,9 @@ def _parse_document_meta(
     header.cost_center = find_data_within_element(roots.exchanged_document, tags.cost_center)
     if not header.cost_center:
         header.cost_center = get_field_value(roots.tree, "cost_center")
+
+
+def _parse_vehicle_ids(header: XmlInvoiceHeader, xml_tree: Element) -> None:
+    """Fill VIN and licence plate from standard fields, then from notes."""
+    header.vin = extract_vin(xml_tree)
+    header.license_number = extract_license_number(xml_tree)

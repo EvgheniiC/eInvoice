@@ -167,6 +167,8 @@ class InvoiceParseResponse(ApiModel):
     invoice_number: Optional[str] = None
     issue_date: Optional[str] = None
     due_date: Optional[str] = None
+    vin: Optional[str] = None
+    license_number: Optional[str] = None
     seller: Optional[PartyInfo] = None
     buyer: Optional[PartyInfo] = None
     totals: Optional[InvoiceTotals] = None
