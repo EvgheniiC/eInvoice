@@ -4,7 +4,7 @@ set -euo pipefail
 
 readonly INSTALL_ROOT="${INSTALL_ROOT:-/opt/kosit}"
 readonly VALIDATOR_VERSION="1.6.3"
-readonly CONFIG_VERSION="2026-01-31"
+readonly CONFIG_VERSION="2026-08-31"
 readonly RELEASE_NAME="validator-${VALIDATOR_VERSION}_xrechnung-${CONFIG_VERSION}"
 readonly RELEASE_DIR="${INSTALL_ROOT}/releases/${RELEASE_NAME}"
 readonly VALIDATOR_ARCHIVE="validator-${VALIDATOR_VERSION}-standalone.jar"
@@ -12,7 +12,7 @@ readonly CONFIG_ARCHIVE="xrechnung-3.0.2-validator-configuration-${CONFIG_VERSIO
 readonly VALIDATOR_URL="https://github.com/itplr-kosit/validator/releases/download/v${VALIDATOR_VERSION}/${VALIDATOR_ARCHIVE}"
 readonly CONFIG_URL="https://github.com/itplr-kosit/validator-configuration-xrechnung/releases/download/v${CONFIG_VERSION}/${CONFIG_ARCHIVE}"
 readonly VALIDATOR_SHA256="799e64befca97d4080e03608c80b85dd5a5ecc5f4ae4f35d1116ec2855b9a7c9"
-readonly CONFIG_SHA256="6a5a5911a421b25fbc423f62f93f894df7b236f5d73ca4f84bb222a945082704"
+readonly CONFIG_SHA256="2530cd107c414511c5d0462ec10f886910395abfca820db82e83d70bf01221a8"
 
 if [[ "$(id -u)" -ne 0 ]]; then
   echo "Run as root to install KoSIT under ${INSTALL_ROOT}." >&2

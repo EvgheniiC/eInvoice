@@ -31,7 +31,7 @@ consistency, ZUGFeRD PDF↔XML) still run.
 The repository pins checksummed official artifacts:
 
 - KoSIT Validator `1.6.3` (includes the fix for GHSA-hg2c-p2m3-q29m)
-- XRechnung `3.0.2` validator configuration `2026-01-31`
+- XRechnung `3.0.2` validator configuration `2026-08-31`
 
 On Debian/Ubuntu, install the runtime dependencies and run the installer:
 
@@ -84,7 +84,7 @@ publishes a new XRechnung configuration.
    [validator-configuration-xrechnung](https://github.com/itplr-kosit/validator-configuration-xrechnung/releases).
 3. Point `KOSIT_VALIDATOR_JAR` and `KOSIT_SCENARIOS_XML` at the new files.
 4. Update `backend/app/services/validation_scenarios_meta.json`
-   (`xrechnung_version`, `pinned_at`).
+   (`xrechnung_version`, `configuration_release`, `pinned_at`).
 5. Run `pytest` in `backend/` and a manual upload of a known-valid and a
    known-invalid XRechnung.
 6. Confirm `/api/health` shows `kosit_ready: true` and the UI shows the new

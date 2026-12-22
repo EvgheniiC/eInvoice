@@ -33,6 +33,11 @@ describe('KositValidationPage', (): void => {
     render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
     expect(screen.getByRole('heading', { name: 'KoSIT Validator online' })).toBeInTheDocument()
+    expect(
+      screen.getByText(
+        'Aktuell läuft die Prüfung mit dem KoSIT-Validator 1.6.3 und der XRechnung-Konfiguration 3.0.2 vom 31.08.2026. Die verwendete Version steht nach der Prüfung unter Prüfengine.',
+      ),
+    ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Was der KoSIT Validator prüft' })).toBeInTheDocument()
     expect(
       screen.getByRole('heading', { name: 'Häufige Fragen zum KoSIT Validator' }),
