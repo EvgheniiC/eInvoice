@@ -312,7 +312,7 @@ function KositFaqItem({ item, index }: KositFaqItemProps): JSX.Element {
           }}
         >
           <span>{item.question}</span>
-          <span className="faq-item__chevron" aria-hidden="true" />
+          <span className="faq-item__icon" aria-hidden="true" />
         </button>
       </h3>
       <div
