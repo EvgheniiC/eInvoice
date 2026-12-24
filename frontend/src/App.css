@@ -632,9 +632,17 @@
 }
 
 .landing-section {
-  max-width: 42rem;
+  max-width: 72rem;
   margin: 0 auto;
-  padding: 4rem 1.25rem 2rem;
+  padding: 3.25rem 1.25rem 1.5rem;
+}
+
+.landing-section--band {
+  max-width: none;
+  margin-top: 1.5rem;
+  padding-left: max(1.25rem, calc((100% - 72rem) / 2));
+  padding-right: max(1.25rem, calc((100% - 72rem) / 2));
+  background: rgba(255, 255, 255, 0.48);
 }
 
 .landing-section__title {
@@ -646,7 +654,8 @@
 }
 
 .landing-section__lead {
-  margin: 0 0 2rem;
+  margin: 0 0 1.5rem;
+  max-width: 42rem;
   color: var(--color-muted);
 }
 
@@ -658,7 +667,7 @@
 }
 
 .landing-limitations {
-  margin: -0.75rem 0 0;
+  margin: 1.25rem 0 0;
   padding: 0.9rem 1rem;
   border-left: 3px solid #b58432;
   background: #f7f0df;
@@ -674,7 +683,7 @@
   padding: 0;
   list-style: none;
   display: grid;
-  gap: 1.35rem;
+  gap: 1rem;
 }
 
 .landing-steps li {
@@ -682,6 +691,10 @@
   grid-template-columns: 2.25rem 1fr;
   gap: 0.85rem;
   align-items: start;
+  padding: 1.15rem 1.2rem;
+  border: 1px solid #d5dcd7;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
 }
 
 .landing-steps__num {
@@ -707,7 +720,72 @@
 }
 
 .landing-section__cta {
-  margin-top: 2.25rem;
+  margin-top: 1.75rem;
+}
+
+.landing-pricing {
+  margin-top: 0;
+}
+
+.landing .pricing-card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.landing .pricing-card .btn {
+  margin-top: 1rem;
+}
+
+.landing-benefit-cards,
+.landing-topic-grid {
+  display: grid;
+  gap: 0.9rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.landing-benefit-cards li {
+  padding: 1.05rem 1.15rem;
+  border: 1px solid #d5dcd7;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.landing-info-grid {
+  display: grid;
+  gap: 2rem;
+}
+
+.landing-info-grid .landing-section__lead {
+  max-width: none;
+}
+
+.landing-topic-card {
+  display: grid;
+  gap: 0.4rem;
+  min-height: 100%;
+  padding: 1.1rem 1.15rem;
+  border: 1px solid #d5dcd7;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.9);
+  color: inherit;
+  text-decoration: none;
+}
+
+.landing-topic-card:hover {
+  border-color: var(--color-brand);
+  box-shadow: 0 10px 24px rgba(47, 107, 79, 0.1);
+}
+
+.landing-topic-card strong {
+  color: var(--color-brand-dark);
+  font-size: 1.05rem;
+}
+
+.landing-topic-card span {
+  color: var(--color-muted);
+  font-size: 0.95rem;
 }
 
 .landing-footer {
@@ -730,6 +808,10 @@
   border-top: 1px solid #d5dcd7;
   font-size: 0.85rem;
   color: var(--color-muted);
+}
+
+.landing .site-footer {
+  max-width: 72rem;
 }
 
 .page .site-footer {
@@ -1173,11 +1255,36 @@
   }
 }
 
+@media (min-width: 720px) {
+  .landing-steps,
+  .landing-benefit-cards,
+  .landing-topic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .landing-benefit-cards--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-info-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+  }
+}
+
 @media (min-width: 960px) {
   .landing-hero {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
     gap: 1.5rem 2.5rem;
     padding: 4.5rem clamp(1.5rem, 5vw, 4.5rem) 3.5rem;
+  }
+
+  .landing-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .landing-topic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .landing-hero__copy {

@@ -74,4 +74,22 @@ describe('LandingPage', (): void => {
       kositLinks.some((link: HTMLElement): boolean => link.classList.contains('site-footer__link')),
     ).toBe(true)
   })
+
+  it('shows plan cards and topic cards on the homepage', (): void => {
+    render(<LandingPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+
+    expect(screen.getByRole('heading', { name: 'Free' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Plus' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Team' })).toBeInTheDocument()
+    expect(screen.getByText('4,99 €')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Kostenlos prüfen' })).toHaveAttribute('href', '/upload')
+
+    const topicCard: HTMLElement = screen.getByRole('link', { name: /XRechnung öffnen/ })
+    expect(topicCard).toHaveClass('landing-topic-card')
+    expect(topicCard).toHaveAttribute('href', '/xrechnung-oeffnen')
+    expect(screen.getByRole('link', { name: /ZUGFeRD öffnen/ })).toHaveAttribute(
+      'href',
+      '/zugferd-oeffnen',
+    )
+  })
 })
