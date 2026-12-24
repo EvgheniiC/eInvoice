@@ -43,6 +43,13 @@ describe('KositValidationPage', (): void => {
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Was der KoSIT Validator prüft' })).toBeInTheDocument()
     expect(screen.getByText(/XML-Schema/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was mit Ihrer Datei passiert' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Server in Deutschland' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nach der Anfrage gelöscht' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Zur Datenschutzerklärung' })).toHaveAttribute(
+      'href',
+      '/datenschutz',
+    )
     expect(
       screen.queryByText(
         'Mit dem KoSIT Validator online prüfen Sie eine XRechnung oder ZUGFeRD-PDF im Browser. eInvoice startet das offizielle Prüfprogramm der KoSIT gegen Schema und Schematron. Eine Rechnung gilt hier nur als gültig, wenn diese Prüfung abgeschlossen ist und KoSIT sie akzeptiert.',

@@ -96,6 +96,8 @@ export function KositValidationPage({
 
       {page !== null ? <KositInfoCards page={page} /> : null}
 
+      {page !== null ? <KositTrustSection page={page} /> : null}
+
       <FileUpload
         onFileSelected={(file: File) => {
           void handleFile(file)
@@ -153,6 +155,61 @@ export function KositValidationPage({
   )
 }
 
+const KOSIT_PAGE_ITEM_PREFIXES: readonly string[] = [
+  'Nur KoSIT:',
+  'Dateien:',
+  'Ergebnis:',
+  'Stand:',
+]
+
+const KOSIT_TRUST_ITEM_PREFIXES: readonly string[] = [
+  'Server in Deutschland:',
+  'Nach der Anfrage gelöscht:',
+  'Offizieller KoSIT Validator:',
+]
+
+function paragraphStartsWith(item: string, prefixes: readonly string[]): boolean {
+  return prefixes.some((prefix: string): boolean => item.startsWith(prefix))
+}
+
+type KositTrustSectionProps = {
+  page: PublicPage
+}
+
+function KositTrustSection({ page }: KositTrustSectionProps): JSX.Element | null {
+  const items: readonly string[] = page.paragraphs.filter((item: string): boolean =>
+    paragraphStartsWith(item, KOSIT_TRUST_ITEM_PREFIXES),
+  )
+  const notes: readonly string[] = page.paragraphs.filter(
+    (item: string): boolean => !item.includes(': '),
+  )
+  if (items.length === 0) {
+    return null
+  }
+
+  return (
+    <section className="kosit-trust" aria-labelledby="kosit-trust-heading">
+      <h2 id="kosit-trust-heading">Was mit Ihrer Datei passiert</h2>
+      <div className="kosit-trust__grid">
+        {items.map((item: string) => {
+          const copy: KositCheckCopy = kositCheckCopy(item)
+          return (
+            <article key={item} className="kosit-trust-card">
+              <h3>{copy.title}</h3>
+              <p>{copy.detail}</p>
+            </article>
+          )
+        })}
+      </div>
+      {notes.map((note: string) => (
+        <p key={note} className="kosit-trust__note">
+          {note} <AppLink href="/datenschutz">Zur Datenschutzerklärung</AppLink>
+        </p>
+      ))}
+    </section>
+  )
+}
+
 type KositCheckCopy = {
   title: string
   detail: string
@@ -163,11 +220,8 @@ type KositInfoCardsProps = {
 }
 
 function KositInfoCards({ page }: KositInfoCardsProps): JSX.Element | null {
-  const pageItems: readonly string[] = (page.paragraphs ?? []).filter((item: string): boolean =>
-    item.includes(': '),
-  )
-  const notes: readonly string[] = (page.paragraphs ?? []).filter(
-    (item: string): boolean => !item.includes(': '),
+  const pageItems: readonly string[] = page.paragraphs.filter((item: string): boolean =>
+    paragraphStartsWith(item, KOSIT_PAGE_ITEM_PREFIXES),
   )
   const checkItems: readonly string[] = page.listItems ?? []
   if (pageItems.length === 0 && checkItems.length === 0) {
@@ -188,11 +242,6 @@ function KositInfoCards({ page }: KositInfoCardsProps): JSX.Element | null {
           />
         ) : null}
       </div>
-      {notes.map((note: string) => (
-        <p key={note} className="kosit-info__note">
-          {note}
-        </p>
-      ))}
     </div>
   )
 }

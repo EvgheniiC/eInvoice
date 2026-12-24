@@ -134,7 +134,10 @@
         "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
         "Ergebnis: Eine Rechnung gilt nur als gültig, wenn KoSIT sie akzeptiert.",
         "Stand: Validator 1.6.3 und XRechnung-Konfiguration 3.0.2 vom 31.08.2026.",
-        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Prüfung gelesen und danach gelöscht.",
+        "Offizieller KoSIT Validator: Jede Datei wird mit dem Validator der KoSIT geprüft. Fehler erscheinen mit Regelkennung.",
+        "Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
       ],
       "listItems": [
         "XML-Schema: Aufbau der Rechnungsdatei",
