@@ -128,11 +128,13 @@
       "kind": "topic",
       "h1": "KoSIT Validator online",
       "title": "KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice",
-      "description": "XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.",
+      "description": "Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.",
       "paragraphs": [
-        "eInvoice startet das offizielle Prüfprogramm der KoSIT. Eine Rechnung gilt hier nur als gültig, wenn KoSIT sie akzeptiert.",
-        "Aktuell läuft die Prüfung mit dem KoSIT-Validator 1.6.3 und der XRechnung-Konfiguration 3.0.2 vom 31.08.2026. Die verwendete Version steht nach der Prüfung unter Prüfengine.",
-        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung und bestätigt weder Zahlung noch Vorsteuerabzug."
+        "Nur KoSIT: Hier läuft ausschließlich das offizielle Prüfprogramm der KoSIT.",
+        "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
+        "Ergebnis: Eine Rechnung gilt nur als gültig, wenn KoSIT sie akzeptiert.",
+        "Stand: Validator 1.6.3 und XRechnung-Konfiguration 3.0.2 vom 31.08.2026.",
+        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
       ],
       "listItems": [
         "XML-Schema: Aufbau der Rechnungsdatei",

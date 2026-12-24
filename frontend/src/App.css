@@ -834,68 +834,63 @@
   font-size: 1.05rem;
 }
 
-.kosit-lead p,
-.kosit-copy p {
-  margin: 0 0 0.35rem;
+.kosit-info {
+  margin: 1.25rem 0 0;
 }
 
-.kosit-lead p:last-child,
-.kosit-copy p:last-child {
-  margin-bottom: 0;
+.kosit-info__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
 }
 
-.kosit-copy {
-  max-width: none;
-  margin: 1rem 0 0;
+.kosit-info-card {
+  margin: 0;
+  padding: 1.25rem 1.3rem 1.15rem;
+  border: 1px solid #d5dcd7;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
 }
 
-.kosit-copy p {
-  color: var(--color-muted);
-}
-
-.kosit-copy__note {
-  font-size: 0.92rem;
-}
-
-.kosit-checks-section {
-  margin: 1.35rem 0 0;
-}
-
-.page--kosit .kosit-checks-section h2,
+.page--kosit .kosit-info-card h2,
 .page--kosit .kosit-faq h2 {
-  margin: 0 0 0.85rem;
+  margin: 0 0 0.9rem;
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 600;
   letter-spacing: -0.02em;
 }
 
-.legal-section .kosit-checks {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
+.kosit-info-card ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.kosit-check {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin: 0;
-  padding: 0.95rem 1.05rem;
-  border: 1px solid #d5dcd7;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, 0.78);
+.kosit-info-card li {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  gap: 0.55rem;
+  margin: 0 0 0.7rem;
+  color: var(--color-ink);
 }
 
-.kosit-check strong {
+.kosit-info-card li:last-child {
+  margin-bottom: 0;
+}
+
+.kosit-info-card__mark {
+  color: var(--color-brand);
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.kosit-info-card strong {
   color: var(--color-brand-dark);
-  font-size: 0.98rem;
 }
 
-.kosit-check span {
+.kosit-info__note {
+  margin: 0.9rem 0 0;
   color: var(--color-muted);
   font-size: 0.92rem;
 }
@@ -946,7 +941,7 @@
 }
 
 @media (max-width: 639px) {
-  .legal-section .kosit-checks {
+  .kosit-info__grid {
     grid-template-columns: 1fr;
   }
 

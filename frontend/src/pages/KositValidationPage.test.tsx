@@ -33,20 +33,16 @@ describe('KositValidationPage', (): void => {
     render(<KositValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
     expect(screen.getByRole('heading', { name: 'KoSIT Validator online' })).toBeInTheDocument()
-    expect(screen.getByText('eInvoice startet das offizielle Prüfprogramm der KoSIT.')).toBeInTheDocument()
     expect(
-      screen.getByText('Eine Rechnung gilt hier nur als gültig, wenn KoSIT sie akzeptiert.'),
+      screen.getByText('Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.'),
     ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Diese Seite' })).toBeInTheDocument()
+    expect(screen.getByText(/Nur KoSIT/)).toBeInTheDocument()
     expect(
-      screen.getByText(
-        'Aktuell läuft die Prüfung mit dem KoSIT-Validator 1.6.3 und der XRechnung-Konfiguration 3.0.2 vom 31.08.2026.',
-      ),
-    ).toBeInTheDocument()
-    expect(
-      screen.getByText('Die verwendete Version steht nach der Prüfung unter Prüfengine.'),
+      screen.getByText(/Hier läuft ausschließlich das offizielle Prüfprogramm der KoSIT/),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Was der KoSIT Validator prüft' })).toBeInTheDocument()
-    expect(screen.getByText('XML-Schema')).toBeInTheDocument()
+    expect(screen.getByText(/XML-Schema/)).toBeInTheDocument()
     expect(
       screen.queryByText(
         'Mit dem KoSIT Validator online prüfen Sie eine XRechnung oder ZUGFeRD-PDF im Browser. eInvoice startet das offizielle Prüfprogramm der KoSIT gegen Schema und Schematron. Eine Rechnung gilt hier nur als gültig, wenn diese Prüfung abgeschlossen ist und KoSIT sie akzeptiert.',

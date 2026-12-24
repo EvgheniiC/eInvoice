@@ -89,47 +89,12 @@ export function KositValidationPage({
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
         <h1 tabIndex={-1}>{page?.h1 ?? 'KoSIT Validator online'}</h1>
-        <div className="page__lead kosit-lead">
-          {splitSentences(
-            page?.description ??
-              'XRechnung und ZUGFeRD online mit dem KoSIT Validator prüfen: Schema, EN 16931 und Schematron. Ohne Installation.',
-          ).map((sentence: string, index: number) => (
-            <p key={`${PAGE_PATH}-lead-${index}`}>{sentence}</p>
-          ))}
-        </div>
+        <p className="page__lead">
+          {page?.description ?? 'Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.'}
+        </p>
       </header>
 
-      {page?.paragraphs && page.paragraphs.length > 0 ? (
-        <div className="kosit-copy">
-          {page.paragraphs.flatMap((paragraph: string, paragraphIndex: number) =>
-            splitSentences(paragraph).map((sentence: string, sentenceIndex: number) => (
-              <p
-                key={`${PAGE_PATH}-p-${paragraphIndex}-${sentenceIndex}`}
-                className={paragraphIndex === 0 ? undefined : 'kosit-copy__note'}
-              >
-                {sentence}
-              </p>
-            )),
-          )}
-        </div>
-      ) : null}
-
-      {page?.listItems && page.listItems.length > 0 ? (
-        <section className="legal-section kosit-checks-section" aria-labelledby="kosit-checks-heading">
-          <h2 id="kosit-checks-heading">Was der KoSIT Validator prüft</h2>
-          <ul className="kosit-checks">
-            {page.listItems.map((item: string) => {
-              const copy: KositCheckCopy = kositCheckCopy(item)
-              return (
-                <li key={item} className="kosit-check">
-                  <strong>{copy.title}</strong>
-                  {copy.detail !== '' ? <span>{copy.detail}</span> : null}
-                </li>
-              )
-            })}
-          </ul>
-        </section>
-      ) : null}
+      {page !== null ? <KositInfoCards page={page} /> : null}
 
       <FileUpload
         onFileSelected={(file: File) => {
@@ -188,16 +153,78 @@ export function KositValidationPage({
   )
 }
 
-function splitSentences(text: string): string[] {
-  return text
-    .split(/(?<=\.)\s+/)
-    .map((part: string): string => part.trim())
-    .filter((part: string): boolean => part.length > 0)
-}
-
 type KositCheckCopy = {
   title: string
   detail: string
+}
+
+type KositInfoCardsProps = {
+  page: PublicPage
+}
+
+function KositInfoCards({ page }: KositInfoCardsProps): JSX.Element | null {
+  const pageItems: readonly string[] = (page.paragraphs ?? []).filter((item: string): boolean =>
+    item.includes(': '),
+  )
+  const notes: readonly string[] = (page.paragraphs ?? []).filter(
+    (item: string): boolean => !item.includes(': '),
+  )
+  const checkItems: readonly string[] = page.listItems ?? []
+  if (pageItems.length === 0 && checkItems.length === 0) {
+    return null
+  }
+
+  return (
+    <div className="kosit-info">
+      <div className="kosit-info__grid">
+        {pageItems.length > 0 ? (
+          <KositInfoCard heading="Diese Seite" headingId="kosit-page-heading" items={pageItems} />
+        ) : null}
+        {checkItems.length > 0 ? (
+          <KositInfoCard
+            heading="Was der KoSIT Validator prüft"
+            headingId="kosit-checks-heading"
+            items={checkItems}
+          />
+        ) : null}
+      </div>
+      {notes.map((note: string) => (
+        <p key={note} className="kosit-info__note">
+          {note}
+        </p>
+      ))}
+    </div>
+  )
+}
+
+type KositInfoCardProps = {
+  heading: string
+  headingId: string
+  items: readonly string[]
+}
+
+function KositInfoCard({ heading, headingId, items }: KositInfoCardProps): JSX.Element {
+  return (
+    <section className="kosit-info-card" aria-labelledby={headingId}>
+      <h2 id={headingId}>{heading}</h2>
+      <ul>
+        {items.map((item: string) => {
+          const copy: KositCheckCopy = kositCheckCopy(item)
+          return (
+            <li key={item}>
+              <span className="kosit-info-card__mark" aria-hidden="true">
+                ✓
+              </span>
+              <span>
+                <strong>{copy.title}</strong>
+                {copy.detail !== '' ? `: ${copy.detail}` : null}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
+  )
 }
 
 function kositCheckCopy(item: string): KositCheckCopy {
