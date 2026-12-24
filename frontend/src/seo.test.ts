@@ -6,12 +6,11 @@ import { PUBLIC_PAGES } from './content/publicPages'
 import { applySeo, LANDING_DESCRIPTION, LANDING_HEADLINE, seoForPath, SITE_ORIGIN, type SeoPage } from './seo'
 
 describe('seoForPath', (): void => {
-  it('uses the homepage as canonical for unknown paths', (): void => {
+  it('keeps unknown paths out of the index', (): void => {
     const page: SeoPage = seoForPath('/unknown')
-    expect(page.canonicalPath).toBe('/')
-    expect(page.robots).toBe('index,follow')
-    expect(page.title).toBe('XRechnung und ZUGFeRD öffnen, prüfen und exportieren | eInvoice')
-    expect(page.description).toBe(LANDING_DESCRIPTION)
+    expect(page.canonicalPath).toBe('/unknown')
+    expect(page.robots).toBe('noindex,nofollow')
+    expect(page.title).toBe('Seite nicht gefunden | eInvoice')
     expect(indexHtml).toContain(LANDING_HEADLINE)
     expect(indexHtml).toContain(LANDING_DESCRIPTION)
   })
@@ -46,7 +45,8 @@ describe('seoForPath', (): void => {
     })
     expect(seoForPath('/kosit-validierung')).toEqual({
       title: 'KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice',
-      description: 'Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.',
+      description:
+        'XRechnung und ZUGFeRD online mit dem offiziellen KoSIT Validator prüfen, ohne Java zu installieren.',
       canonicalPath: '/kosit-validierung',
       robots: 'index,follow',
     })

@@ -43,6 +43,13 @@ export function TopicPage({
       {page.paragraphs.map((paragraph: string, index: number) => (
         <p key={`${page.path}-p-${index}`}>{paragraph}</p>
       ))}
+      {page.listItems && page.listItems.length > 0 ? (
+        <ul>
+          {page.listItems.map((item: string, index: number) => (
+            <li key={`${page.path}-li-${index}`}>{item}</li>
+          ))}
+        </ul>
+      ) : null}
       <p>
         <AppLink href="/upload" className="btn btn--primary">
           Rechnung hochladen

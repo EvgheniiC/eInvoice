@@ -19,13 +19,6 @@ export const LANDING_DESCRIPTION: string = HOME_PAGE.description
 
 const DEFAULT_DESCRIPTION: string = LANDING_DESCRIPTION
 
-const LANDING: SeoPage = {
-  title: HOME_PAGE.title,
-  description: HOME_PAGE.description,
-  canonicalPath: '/',
-  robots: 'index,follow',
-}
-
 function normalizePath(pathname: string): string {
   const trimmed: string = pathname.replace(/\/+$/, '')
   return trimmed === '' ? '/' : trimmed
@@ -87,7 +80,7 @@ export function seoForPath(pathname: string): SeoPage {
     return noIndexPage('Statistik | eInvoice', '/statistik')
   }
 
-  return LANDING
+  return noIndexPage('Seite nicht gefunden | eInvoice', path)
 }
 
 export function applySeo(pathname: string): void {

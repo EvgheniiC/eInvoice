@@ -11,6 +11,8 @@ describe('pathToRoute', (): void => {
     expect(pathToRoute('/impressum')).toBe('legal')
     expect(pathToRoute('/datenschutz')).toBe('legal')
     expect(pathToRoute('/impressum/')).toBe('legal')
+    expect(pathToRoute('/datenschutz')).toBe('legal')
+    expect(pathToRoute('/hilfe/was-ist-xml')).toBe('help')
     expect(pathToRoute('/anmelden')).toBe('login')
     expect(pathToRoute('/registrieren')).toBe('register')
     expect(pathToRoute('/passwort-vergessen')).toBe('forgot')
@@ -26,9 +28,11 @@ describe('pathToRoute', (): void => {
     expect(pathToRoute('/kosit-validierung')).toBe('kosit')
   })
 
-  it('maps unknown paths to landing', (): void => {
+  it('maps unknown paths to notfound', (): void => {
     expect(pathToRoute('/')).toBe('landing')
-    expect(pathToRoute('/unknown')).toBe('landing')
+    expect(pathToRoute('/unknown')).toBe('notfound')
+    expect(pathToRoute('/hilfe/unbekannt')).toBe('notfound')
+    expect(pathToRoute('/upload/extra')).toBe('notfound')
   })
 })
 

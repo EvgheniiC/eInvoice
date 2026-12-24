@@ -94,7 +94,8 @@ export function KositValidationPage({
         </div>
         <h1 tabIndex={-1}>{page?.h1 ?? 'KoSIT Validator online'}</h1>
         <p className="page__lead">
-          {page?.description ?? 'Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.'}
+          {page?.description ??
+            'XRechnung und ZUGFeRD online mit dem offiziellen KoSIT Validator prüfen, ohne Java zu installieren.'}
         </p>
       </header>
 

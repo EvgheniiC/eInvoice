@@ -19,7 +19,9 @@ describe('App', (): void => {
     })
     await user.click(startLinks[0])
 
-    expect(screen.getByRole('heading', { name: 'Rechnung empfangen' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'XRechnung oder ZUGFeRD hochladen' }),
+    ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/upload')
     expect(document.title).toBe('XRechnung oder ZUGFeRD hochladen | eInvoice')
   })

@@ -34,7 +34,9 @@ describe('KositValidationPage', (): void => {
 
     expect(screen.getByRole('heading', { name: 'KoSIT Validator online' })).toBeInTheDocument()
     expect(
-      screen.getByText('Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.'),
+      screen.getByText(
+        'XRechnung und ZUGFeRD online mit dem offiziellen KoSIT Validator prüfen, ohne Java zu installieren.',
+      ),
     ).toBeInTheDocument()
     expect(screen.getByRole('heading', { name: 'Diese Seite' })).toBeInTheDocument()
     expect(screen.getByText(/Nur KoSIT/)).toBeInTheDocument()

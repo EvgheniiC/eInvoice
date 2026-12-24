@@ -171,9 +171,8 @@ See [docs/EXPORT_MAPPING.md](docs/EXPORT_MAPPING.md). DATEV export is a Buchungs
 
 ## Privacy and legal pages
 
-The SPA serves `/impressum` (Impressum and Datenschutzerklärung on one page;
-`/datenschutz` opens the same view). Operator identity is intentionally
-left blank until the public launch. Files are processed in memory and short-lived
+The SPA serves `/impressum` and `/datenschutz` as separate pages.
+Files are processed in memory and short-lived
 temp directories, then deleted; application logs never contain invoice XML/PDF.
 
 See [docs/THREAT_MODEL.md](docs/THREAT_MODEL.md) and [docs/AVV_DPA.md](docs/AVV_DPA.md).

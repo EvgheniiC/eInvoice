@@ -1,79 +1,75 @@
-import { useEffect, type JSX } from 'react'
+import type { JSX } from 'react'
 import { PageNav } from '../components/PageNav'
 import { SiteFooter } from '../components/SiteFooter'
-import type { LegalDocument, LegalSection } from '../content/legal'
+import { legalDocumentByPath, type LegalDocument, type LegalSection } from '../content/legal'
+import { publicPageByPath, type PublicPage } from '../content/publicPages'
+import { AppLink } from '../navigation'
 import type { AppRoute } from '../routing'
 import type { MeResponse } from '../types/invoice'
 
 type LegalPageProps = {
-  documents: LegalDocument[]
+  pathname: string
   onNavigate: (route: AppRoute) => void
   session: MeResponse | null
   onLogout: () => void
 }
 
 export function LegalPage({
-  documents,
+  pathname,
   onNavigate,
   session,
   onLogout,
 }: LegalPageProps): JSX.Element {
-  useEffect(() => {
-    const hash: string = window.location.hash.replace('#', '')
-    const fromPath: string = window.location.pathname.includes('datenschutz')
-      ? 'datenschutz'
-      : ''
-    const targetId: string = hash || fromPath
-    if (!targetId) {
-      return
-    }
-    document.getElementById(targetId)?.scrollIntoView({ block: 'start' })
-  }, [])
+  const page: PublicPage | null = publicPageByPath(pathname)
+  const document: LegalDocument | null = legalDocumentByPath(pathname)
+  const otherPath: string = pathname.includes('datenschutz') ? '/impressum' : '/datenschutz'
+  const otherLabel: string = otherPath === '/impressum' ? 'Impressum' : 'Datenschutzerklärung'
+
+  if (page === null || document === null) {
+    return (
+      <main id="main-content" className="page" tabIndex={-1}>
+        <h1 tabIndex={-1}>Seite nicht gefunden</h1>
+        <AppLink href="/">Zur Startseite</AppLink>
+      </main>
+    )
+  }
 
   return (
     <main id="main-content" className="page page--legal" tabIndex={-1}>
       <header className="page__header">
         <div className="page__header-row">
-          <button type="button" className="page__home" onClick={() => onNavigate('landing')}>
+          <AppLink href="/" className="page__home">
             Startseite
-          </button>
+          </AppLink>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>Impressum &amp; Datenschutz</h1>
-        <p className="page__lead">
-          Angaben zum Diensteanbieter und zur Verarbeitung hochgeladener Rechnungsdateien.
-        </p>
-        <nav className="legal-toc" aria-label="Abschnitte">
-          {documents.map((document: LegalDocument) => (
-            <a key={document.id} href={`#${document.id}`}>
-              {document.title}
-            </a>
-          ))}
-        </nav>
+        <h1 tabIndex={-1}>{page.h1}</h1>
+        <p className="page__lead">{page.description}</p>
       </header>
 
-      {documents.map((document: LegalDocument) => (
-        <article key={document.id} id={document.id} className="legal-document">
-          <h2 className="legal-document__title">{document.title}</h2>
-          <p className="page__lead">{document.intro}</p>
-          <p className="page__limits">{document.updatedLabel}</p>
-          {document.sections.map((section: LegalSection) => (
-            <section key={`${document.id}-${section.heading}`} className="legal-section">
-              <h3>{section.heading}</h3>
-              {section.paragraphs.map((paragraph: string, index: number) => (
-                <p key={`${section.heading}-p-${index}`}>{paragraph}</p>
-              ))}
-              {section.listItems ? (
-                <ul>
-                  {section.listItems.map((item: string, index: number) => (
-                    <li key={`${section.heading}-li-${index}`}>{item}</li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          ))}
-        </article>
-      ))}
+      <article id={document.id} className="legal-document">
+        <p className="page__lead">{document.intro}</p>
+        <p className="page__limits">{document.updatedLabel}</p>
+        {document.sections.map((section: LegalSection) => (
+          <section key={`${document.id}-${section.heading}`} className="legal-section">
+            <h2>{section.heading}</h2>
+            {section.paragraphs.map((paragraph: string, index: number) => (
+              <p key={`${section.heading}-p-${index}`}>{paragraph}</p>
+            ))}
+            {section.listItems ? (
+              <ul>
+                {section.listItems.map((item: string, index: number) => (
+                  <li key={`${section.heading}-li-${index}`}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+          </section>
+        ))}
+      </article>
+
+      <p>
+        <AppLink href={otherPath}>{otherLabel}</AppLink>
+      </p>
 
       <SiteFooter />
     </main>

@@ -41,7 +41,7 @@ test('happy path: landing, upload, result, Steuerberater package', async ({
   await page.goto('/')
   await page.getByRole('button', { name: 'Rechnung hochladen' }).first().click()
   await expect(page).toHaveURL(/\/upload$/)
-  await expect(page.getByRole('heading', { name: 'Rechnung empfangen' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'XRechnung oder ZUGFeRD hochladen' })).toBeVisible()
 
   await page.locator('#invoice-file-input').setInputFiles({
     name: 'sample.xml',

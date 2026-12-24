@@ -81,7 +81,9 @@ describe('UploadPage', (): void => {
 
     render(<UploadPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
-    expect(screen.getByRole('heading', { name: 'Rechnung empfangen' })).toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'XRechnung oder ZUGFeRD hochladen' }),
+    ).toBeInTheDocument()
     expect(
       screen.getByText('XRechnung-XML oder ZUGFeRD-PDF hochladen und als lesbare Rechnung öffnen.'),
     ).toBeInTheDocument()

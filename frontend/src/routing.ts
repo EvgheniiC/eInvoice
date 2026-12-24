@@ -19,6 +19,7 @@ export type AppRoute =
   | 'pricing'
   | 'stats'
   | 'issue'
+  | 'notfound'
 
 function normalizePath(pathname: string): string {
   const trimmed: string = pathname.replace(/\/+$/, '')
@@ -26,68 +27,62 @@ function normalizePath(pathname: string): string {
 }
 
 export function pathToRoute(pathname: string): AppRoute {
-  if (pathname === '/erechnung-validation' || pathname.startsWith('/erechnung-validation/')) {
+  const path: string = normalizePath(pathname)
+  if (path === '/') {
+    return 'landing'
+  }
+  if (path === '/erechnung-validation') {
     return 'validate'
   }
-  if (pathname === '/kosit-validierung' || pathname.startsWith('/kosit-validierung/')) {
+  if (path === '/kosit-validierung') {
     return 'kosit'
   }
-  if (publicPageByPath(normalizePath(pathname))?.kind === 'topic') {
+  if (publicPageByPath(path)?.kind === 'topic') {
     return 'topic'
   }
-  if (pathname === '/upload' || pathname.startsWith('/upload/')) {
+  if (path === '/upload') {
     return 'upload'
   }
-  if (
-    pathname === '/impressum' ||
-    pathname.startsWith('/impressum/') ||
-    pathname === '/datenschutz' ||
-    pathname.startsWith('/datenschutz/')
-  ) {
+  if (path === '/impressum' || path === '/datenschutz') {
     return 'legal'
   }
-  if (
-    pathname === '/hilfe' ||
-    pathname.startsWith('/hilfe/') ||
-    pathname === '/faq' ||
-    pathname.startsWith('/faq/')
-  ) {
+  if (path === '/hilfe' || path === '/faq' || publicPageByPath(path)?.kind === 'faq') {
     return 'help'
   }
-  if (pathname === '/anmelden' || pathname.startsWith('/anmelden/')) {
+  if (path === '/anmelden') {
     return 'login'
   }
-  if (pathname === '/registrieren' || pathname.startsWith('/registrieren/')) {
+  if (path === '/registrieren') {
     return 'register'
   }
-  if (pathname === '/passwort-vergessen' || pathname.startsWith('/passwort-vergessen/')) {
+  if (path === '/passwort-vergessen') {
     return 'forgot'
   }
-  if (pathname === '/passwort-zuruecksetzen' || pathname.startsWith('/passwort-zuruecksetzen/')) {
+  if (path === '/passwort-zuruecksetzen') {
     return 'reset'
   }
-  if (pathname === '/bestaetigen' || pathname.startsWith('/bestaetigen/')) {
+  if (path === '/bestaetigen') {
     return 'verify'
   }
-  if (pathname === '/konto' || pathname.startsWith('/konto/')) {
+  if (path === '/konto') {
     return 'account'
   }
-  if (pathname === '/organisation' || pathname.startsWith('/organisation/')) {
+  if (path === '/organisation') {
     return 'org'
   }
-  if (pathname === '/verlauf' || pathname.startsWith('/verlauf/')) {
+  if (path === '/verlauf') {
     return 'history'
   }
-  if (pathname === '/tarife' || pathname.startsWith('/tarife/')) {
+  if (path === '/tarife') {
     return 'pricing'
   }
-  if (pathname === '/statistik' || pathname.startsWith('/statistik/')) {
+  if (path === '/statistik') {
     return 'stats'
   }
-  if (pathname === '/erstellen' || pathname.startsWith('/erstellen/')) {
+  if (path === '/erstellen') {
     return 'issue'
   }
-  return 'landing'
+  return 'notfound'
 }
 
 export function routeToPath(route: AppRoute): string {

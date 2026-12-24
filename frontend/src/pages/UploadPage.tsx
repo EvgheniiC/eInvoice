@@ -456,7 +456,7 @@ export function UploadPage({
           </AppLink>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>{page?.h1 ?? 'Rechnung empfangen'}</h1>
+        <h1 tabIndex={-1}>{page?.h1 ?? 'XRechnung oder ZUGFeRD hochladen'}</h1>
         <p className="page__lead">
           {page?.description ??
             'XRechnung-XML oder ZUGFeRD-PDF hochladen und als lesbare Rechnung öffnen.'}

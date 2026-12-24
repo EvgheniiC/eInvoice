@@ -9,6 +9,7 @@ import {
 import { PageNav } from '../components/PageNav'
 import { SiteFooter } from '../components/SiteFooter'
 import { PLAN_RANK, PUBLIC_PLANS, type PublicPlan, type PublicPlanCode } from '../content/plans'
+import { publicPageByPath, type PublicPage } from '../content/publicPages'
 import type { AppRoute } from '../routing'
 import type {
   BillingCheckoutResponse,
@@ -40,6 +41,7 @@ export function PricingPage({
   const [info, setInfo] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
   const completingRef: RefObject<string | null> = useRef<string | null>(null)
+  const page: PublicPage | null = publicPageByPath('/tarife')
   const currentPlan: PublicPlanCode | null = toPublicPlanCode(session?.plan.code)
   const canManageSubscription: boolean =
     billingProvider === 'stripe' &&
@@ -157,11 +159,10 @@ export function PricingPage({
           </button>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>Tarife</h1>
+        <h1 tabIndex={-1}>{page?.h1 ?? 'Tarife für XRechnung und ZUGFeRD'}</h1>
         <p className="page__lead">
-          Free prüft bis zu 10 Rechnungen pro Tag und erstellt bis zu 10 E-Rechnungen aus PDF, eine
-          Datei nach der anderen. Plus hebt das auf 100 Prüfungen, 100 E-Rechnungen und 20 Dateien,
-          Team auf 500 Prüfungen, 500 E-Rechnungen und 50 Dateien.
+          {page?.paragraphs[0] ??
+            'Free prüft bis zu 10 Rechnungen pro Tag und erstellt bis zu 10 E-Rechnungen aus PDF, eine Datei nach der anderen. Plus hebt das auf 100 Prüfungen, 100 E-Rechnungen und 20 Dateien, Team auf 500 Prüfungen, 500 E-Rechnungen und 50 Dateien.'}
         </p>
       </header>
 

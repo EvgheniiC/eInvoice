@@ -7,7 +7,10 @@ import { REGISTRATION_BENEFITS } from '../content/accountBenefits'
 import { DEFAULT_CAPABILITIES } from '../content/capabilities'
 import { pagesByKind, type PublicPage } from '../content/publicPages'
 import { AppLink } from '../navigation'
-import { LANDING_DESCRIPTION, LANDING_HEADLINE } from '../seo'
+import { LANDING_HEADLINE } from '../seo'
+
+const LANDING_LEAD: string =
+  'Lesbare Rechnung in Sekunden, Prüfung und Export für die Buchhaltung.'
 import type { AppRoute } from '../routing'
 import type { CapabilitiesResponse, MeResponse, SupportedFormat } from '../types/invoice'
 
@@ -44,7 +47,7 @@ export function LandingPage({
             {LANDING_HEADLINE}
           </h1>
           <p className="landing-hero__lead">
-            {LANDING_DESCRIPTION}{' '}
+            {LANDING_LEAD}{' '}
             <AppLink href="/upload">prüfen</AppLink>
             {' · '}
             <AppLink href="/hilfe">exportieren</AppLink>

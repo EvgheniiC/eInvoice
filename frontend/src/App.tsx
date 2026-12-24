@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState, type JSX, type RefObject } from 'react'
 import { fetchMe, logoutAccount } from './api/client'
-import { LEGAL_PAGES } from './content/legal'
 import { HelpPage } from './pages/HelpPage'
 import { ForgotPasswordPage } from './pages/ForgotPasswordPage'
 import { LandingPage } from './pages/LandingPage'
@@ -18,6 +17,7 @@ import { UploadPage } from './pages/UploadPage'
 import { KositValidationPage } from './pages/KositValidationPage'
 import { ValidationPage } from './pages/ValidationPage'
 import { IssuePage } from './pages/IssuePage'
+import { NotFoundPage } from './pages/NotFoundPage'
 import { FollowPathProvider } from './navigation'
 import { VerifyPage } from './pages/VerifyPage'
 import { pathToRoute, routeToPath, type AppRoute } from './routing'
@@ -185,7 +185,7 @@ function App(): JSX.Element {
         />
       ) : route === 'legal' ? (
         <LegalPage
-          documents={LEGAL_PAGES}
+          pathname={pathname}
           onNavigate={navigate}
           session={session}
           onLogout={() => {
@@ -305,8 +305,16 @@ function App(): JSX.Element {
             void handleLogout()
           }}
         />
-      ) : (
+      ) : route === 'landing' ? (
         <LandingPage
+          onNavigate={navigate}
+          session={session}
+          onLogout={() => {
+            void handleLogout()
+          }}
+        />
+      ) : (
+        <NotFoundPage
           onNavigate={navigate}
           session={session}
           onLogout={() => {

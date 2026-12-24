@@ -5,16 +5,16 @@
       "kind": "home",
       "h1": "XRechnung und ZUGFeRD öffnen, prüfen und exportieren",
       "title": "XRechnung und ZUGFeRD öffnen, prüfen und exportieren | eInvoice",
-      "description": "Lesbare Rechnung in Sekunden, Prüfung und Export für die Buchhaltung.",
+      "description": "XRechnung-XML oder ZUGFeRD-PDF hochladen, als lesbare Rechnung öffnen, prüfen und für die Buchhaltung exportieren.",
       "paragraphs": [
-        "Lesbare Rechnung in Sekunden, Prüfung und Export für die Buchhaltung.",
+        "XRechnung-XML oder ZUGFeRD-PDF hochladen, als lesbare Rechnung öffnen, prüfen und für die Buchhaltung exportieren.",
         "Ohne Registrierung. Die Datei wird nur für diese Anfrage verarbeitet und danach gelöscht."
       ]
     },
     {
       "path": "/upload",
       "kind": "shell",
-      "h1": "Rechnung empfangen",
+      "h1": "XRechnung oder ZUGFeRD hochladen",
       "title": "XRechnung oder ZUGFeRD hochladen | eInvoice",
       "description": "XRechnung-XML oder ZUGFeRD-PDF hochladen und als lesbare Rechnung öffnen.",
       "paragraphs": [
@@ -72,11 +72,11 @@
     {
       "path": "/tarife",
       "kind": "shell",
-      "h1": "Tarife",
+      "h1": "Tarife für XRechnung und ZUGFeRD",
       "title": "Tarife für XRechnung und ZUGFeRD | eInvoice",
       "description": "Free, Plus und Team für XRechnung und ZUGFeRD: einzelne Rechnungen kostenlos oder Batch, Verlauf und höhere Kontingente.",
       "paragraphs": [
-        "Free prüft bis zu 10 Rechnungen pro Tag, eine Datei nach der anderen. Plus hebt das auf 100 Prüfungen und 20 Dateien, Team auf 500 Prüfungen und 50 Dateien."
+        "Free prüft bis zu 10 Rechnungen pro Tag und erstellt bis zu 10 E-Rechnungen aus PDF, eine Datei nach der anderen. Plus hebt das auf 100 Prüfungen, 100 E-Rechnungen und 20 Dateien, Team auf 500 Prüfungen, 500 E-Rechnungen und 50 Dateien."
       ]
     },
     {
@@ -92,21 +92,21 @@
     {
       "path": "/impressum",
       "kind": "shell",
-      "h1": "Impressum & Datenschutz",
+      "h1": "Impressum",
       "title": "Impressum | eInvoice",
       "description": "Impressum und Angaben zum Diensteanbieter von eInvoice.",
       "paragraphs": [
-        "Angaben zum Diensteanbieter und zur Verarbeitung hochgeladener Rechnungsdateien."
+        "Angaben zum Diensteanbieter von eInvoice."
       ]
     },
     {
       "path": "/datenschutz",
       "kind": "shell",
-      "h1": "Impressum & Datenschutz",
+      "h1": "Datenschutzerklärung",
       "title": "Datenschutzerklärung | eInvoice",
       "description": "Datenschutzerklärung: wie eInvoice hochgeladene Rechnungsdateien verarbeitet und wieder löscht.",
       "paragraphs": [
-        "Angaben zum Diensteanbieter und zur Verarbeitung hochgeladener Rechnungsdateien."
+        "Wie eInvoice hochgeladene Rechnungsdateien verarbeitet und wieder löscht."
       ]
     },
     {
@@ -174,9 +174,21 @@
       "title": "XRechnung öffnen | eInvoice",
       "description": "XRechnung-XML hochladen und als lesbare Rechnung öffnen: Nummer, Betrag, Fälligkeit und IBAN.",
       "paragraphs": [
-        "Eine XRechnung ist eine XML-Datei (UBL Invoice, UBL CreditNote oder UN/CEFACT CII), kein normales PDF.",
-        "eInvoice öffnet die Datei im Browser und zeigt die Rechnungsdaten in einer lesbaren Ansicht.",
-        "Danach können Sie die Rechnung prüfen und als Excel, DATEV-CSV oder Steuerberater-Paket exportieren."
+        "Eine XRechnung ist eine XML-Datei (UBL Invoice, UBL CreditNote oder UN/CEFACT CII), kein normales PDF. Viele Programme zeigen die Datei nur als Text.",
+        "Laden Sie die XML-Datei bei eInvoice hoch. Die Seite liest Nummer, Datum, Lieferant, Empfänger, Positionen, Steuer, Betrag, Fälligkeit und IBAN und zeigt sie als lesbare Rechnung.",
+        "Danach können Sie Format und KoSIT-Ergebnis prüfen und die Daten als Excel, DATEV-CSV oder Steuerberater-Paket exportieren.",
+        "Ein Scan, ein Foto oder ein PDF ohne eingebettetes XML ist keine XRechnung und wird hier nicht geöffnet."
+      ],
+      "listItems": [
+        "Datei: XRechnung als XML in UBL oder CII",
+        "Ansicht: Nummer, Beträge, Parteien, Positionen und IBAN",
+        "Prüfung: Format und Ergebnis des KoSIT Validators",
+        "Export: Excel, DATEV-CSV oder Steuerberater-Paket"
+      ],
+      "links": [
+        { "href": "/upload", "label": "Rechnung hochladen" },
+        { "href": "/e-rechnung-lesen", "label": "E-Rechnung lesen" },
+        { "href": "/erechnung-validation", "label": "E-Rechnung validieren" }
       ]
     },
     {
@@ -186,9 +198,21 @@
       "title": "ZUGFeRD öffnen | eInvoice",
       "description": "ZUGFeRD- und Factur-X-PDF öffnen: das eingebettete XML wird gelesen und als Rechnung angezeigt.",
       "paragraphs": [
-        "ZUGFeRD und Factur-X sind PDF-Dateien mit einer XML-Rechnung im Inneren.",
-        "eInvoice liest dieses XML und zeigt Nummer, Beträge, Steuer und Zahlungsdaten.",
-        "Ein normales PDF ohne eingebettetes XML kann dieser Dienst nicht öffnen."
+        "ZUGFeRD und Factur-X sind PDF-Dateien mit einer XML-Rechnung im Inneren. Maßgeblich ist das eingebettete XML, nicht nur das sichtbare PDF.",
+        "eInvoice liest dieses XML und zeigt Nummer, Beträge, Steuer, Positionen und Zahlungsdaten. Die sichtbare PDF können Sie daneben prüfen.",
+        "Wenn PDF und XML bei Nummer, Summe, Steuer oder IBAN abweichen, erscheint eine Warnung. Überweisen Sie dann nicht einfach den PDF-Betrag.",
+        "Ein normales PDF ohne eingebettetes XML, ein Scan oder ein Foto lässt sich hier nicht als ZUGFeRD öffnen."
+      ],
+      "listItems": [
+        "Datei: ZUGFeRD- oder Factur-X-PDF mit eingebettetem XML",
+        "Ansicht: Nummer, Beträge, Steuer und Zahlungsdaten aus dem XML",
+        "Abgleich: Warnung, wenn PDF und XML voneinander abweichen",
+        "Nicht unterstützt: Scan, Foto oder PDF ohne XML"
+      ],
+      "links": [
+        { "href": "/upload", "label": "Rechnung hochladen" },
+        { "href": "/xrechnung-zugferd-pruefen", "label": "XRechnung und ZUGFeRD prüfen" },
+        { "href": "/hilfe/mismatch", "label": "PDF und XML weichen ab" }
       ]
     },
     {
@@ -198,9 +222,21 @@
       "title": "E-Rechnung lesen | eInvoice",
       "description": "E-Rechnung lesen statt XML-Text: XRechnung und ZUGFeRD als verständliche Rechnung anzeigen.",
       "paragraphs": [
-        "Viele Programme zeigen eine E-Rechnung als unlesbaren XML-Text.",
-        "eInvoice liest XRechnung und ZUGFeRD und zeigt Lieferant, Empfänger, Positionen, Steuer und IBAN.",
-        "Eine lesbare PDF ist eine Arbeitskopie, keine Originalrechnung und kein steuerlicher Beleg."
+        "Viele Programme zeigen eine E-Rechnung als unlesbaren XML-Text. Für die Prüfung im Alltag brauchen Sie Nummer, Parteien, Positionen, Steuer und IBAN in einer normalen Ansicht.",
+        "eInvoice liest XRechnung und ZUGFeRD und zeigt diese Angaben als verständliche Rechnung. Die Ansicht hilft beim Lesen, Prüfen und Weitergeben an die Buchhaltung.",
+        "Eine lesbare PDF ist eine Arbeitskopie, keine Originalrechnung und kein steuerlicher Beleg. Maßgeblich bleibt die XML-Datei beziehungsweise das eingebettete XML."
+      ],
+      "listItems": [
+        "XRechnung: XML als lesbare Rechnung öffnen",
+        "ZUGFeRD: eingebettetes XML lesen und anzeigen",
+        "Inhalt: Lieferant, Empfänger, Positionen, Steuer und IBAN",
+        "PDF: Arbeitskopie, kein Originalbeleg"
+      ],
+      "links": [
+        { "href": "/upload", "label": "Rechnung hochladen" },
+        { "href": "/xrechnung-oeffnen", "label": "XRechnung öffnen" },
+        { "href": "/zugferd-oeffnen", "label": "ZUGFeRD öffnen" },
+        { "href": "/hilfe/lesbare-pdf", "label": "Lesbare PDF herunterladen" }
       ]
     },
     {
@@ -266,7 +302,7 @@
       "kind": "topic",
       "h1": "KoSIT Validator online",
       "title": "KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice",
-      "description": "Diese Seite prüft die Datei nur mit dem offiziellen KoSIT Validator.",
+      "description": "XRechnung und ZUGFeRD online mit dem offiziellen KoSIT Validator prüfen, ohne Java zu installieren.",
       "paragraphs": [
         "Nur KoSIT: Hier läuft ausschließlich das offizielle Prüfprogramm der KoSIT.",
         "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
@@ -326,9 +362,16 @@
       "title": "XRechnung und ZUGFeRD prüfen | eInvoice",
       "description": "XRechnung und ZUGFeRD prüfen: Validierung und Warnung, wenn PDF und XML voneinander abweichen.",
       "paragraphs": [
-        "eInvoice prüft die hochgeladene Datei und zeigt den Status der Rechnung.",
+        "eInvoice prüft die hochgeladene Datei und zeigt, ob sie als XRechnung oder ZUGFeRD gelesen wurde und welchen Status die Rechnung hat.",
+        "Die Prüfung umfasst das Format und das Ergebnis des KoSIT Validators. Fehler erscheinen mit Regelkennung, soweit der Validator sie liefert.",
         "Wenn bei ZUGFeRD das sichtbare PDF und das eingebettete XML bei Nummer, Summe, Steuer oder IBAN abweichen, erscheint eine Warnung.",
-        "Die Entscheidung über Zahlung und Vorsteuer bleibt bei Ihnen bzw. Ihrem Steuerberater."
+        "Die Entscheidung über Zahlung und Vorsteuer bleibt bei Ihnen bzw. Ihrem Steuerberater. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
+      ],
+      "listItems": [
+        "Format: XRechnung, ZUGFeRD oder Factur-X",
+        "KoSIT: offizielles Prüfergebnis mit Regelkennung",
+        "Abgleich: Warnung bei abweichendem PDF und XML",
+        "Grenze: keine Entscheidung über Zahlung oder Vorsteuer"
       ],
       "links": [
         { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
@@ -344,8 +387,20 @@
       "description": "E-Rechnung für den Steuerberater exportieren: Originaldatei, Prüfbericht, Excel und DATEV-CSV als ZIP.",
       "paragraphs": [
         "Nach dem Lesen erzeugen Sie ein Paket mit Originaldatei, Kurzfassung, Prüfbericht, Excel und DATEV-CSV.",
-        "Das ZIP senden Sie selbst an die Kanzlei. eInvoice verschickt es nicht.",
-        "Im Gastmodus wird die Rechnung nicht gespeichert."
+        "Das ZIP senden Sie selbst an die Kanzlei. eInvoice verschickt es nicht und speichert im Gastmodus kein Rechnungsarchiv.",
+        "Mit Plus können Sie mehrere Rechnungen hochladen und ein gemeinsames ZIP für die Buchhaltung laden. Unter Organisation lassen sich Steuernummer, USt-IdNr., IBAN und die E-Mail der Kanzlei hinterlegen.",
+        "Der DATEV-Export ist eine Buchungsstapel-CSV, kein DATEVconnect."
+      ],
+      "listItems": [
+        "Paket: Originaldatei, Kurzfassung, Prüfbericht, Excel und DATEV-CSV",
+        "Versand: Sie senden das ZIP selbst an die Kanzlei",
+        "Gastmodus: keine Speicherung der Rechnung",
+        "Plus: mehrere Dateien und ein ZIP für die Buchhaltung"
+      ],
+      "links": [
+        { "href": "/upload", "label": "Rechnung hochladen" },
+        { "href": "/hilfe/steuerberater", "label": "Was übergebe ich dem Steuerberater?" },
+        { "href": "/tarife", "label": "Tarife" }
       ]
     },
     {

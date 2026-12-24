@@ -5,12 +5,14 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const distDir = path.join(root, 'dist')
 const pagesPath = path.join(root, 'src', 'content', 'publicPages.json')
+const legalPath = path.join(root, 'src', 'content', 'legal.json')
 const origin = 'https://erechnung-smart.de'
 
 /** @typedef {{ question: string, answer: string }} FaqItem */
 /** @typedef {{ path: string, kind: string, h1: string, title: string, description: string, paragraphs: string[], listItems?: string[], faq?: FaqItem[], links?: { href: string, label: string }[] }} Page */
 
 const pages = /** @type {Page[]} */ (JSON.parse(fs.readFileSync(pagesPath, 'utf8')).pages)
+const legalDocuments = JSON.parse(fs.readFileSync(legalPath, 'utf8')).documents
 
 function escapeHtml(value) {
   return value
@@ -81,6 +83,33 @@ function paragraphHtml(page) {
     .join('')
   const relatedList = related === '' ? '' : `<ul>${related}</ul>`
   return `${paragraphs}${list}${relatedList}`
+}
+
+function legalDocumentByPath(pagePath) {
+  const id = pagePath === '/datenschutz' ? 'datenschutz' : 'impressum'
+  return legalDocuments.find((document) => document.id === id) ?? null
+}
+
+function legalHtml(page) {
+  const document = legalDocumentByPath(page.path)
+  if (document === null) {
+    throw new Error(`Prerender missed legal document for ${page.path}`)
+  }
+  const sections = document.sections
+    .map((section) => {
+      const paragraphs = section.paragraphs
+        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+        .join('')
+      const items = (section.listItems ?? [])
+        .map((item) => `<li>${escapeHtml(item)}</li>`)
+        .join('')
+      const list = items === '' ? '' : `<ul>${items}</ul>`
+      return `<section><h2>${escapeHtml(section.heading)}</h2>${paragraphs}${list}</section>`
+    })
+    .join('')
+  const otherPath = page.path === '/datenschutz' ? '/impressum' : '/datenschutz'
+  const otherLabel = otherPath === '/impressum' ? 'Impressum' : 'Datenschutzerklärung'
+  return `<article><p>${escapeHtml(document.intro)}</p><p>${escapeHtml(document.updatedLabel)}</p>${sections}</article><p><a href="${otherPath}">${escapeHtml(otherLabel)}</a></p>`
 }
 
 function extraHtml(page) {
@@ -238,7 +267,9 @@ function renderPage(template, page) {
     '<main id="main-content">',
     navHtml(),
     `<h1>${escapeHtml(page.h1)}</h1>`,
-    paragraphHtml(page),
+    page.path === '/impressum' || page.path === '/datenschutz'
+      ? `<p>${escapeHtml(page.description)}</p>${legalHtml(page)}`
+      : paragraphHtml(page),
     page.path === '/hilfe' ? faqIndexHtml() : '',
     pageFaqHtml(page),
     extraHtml(page),
@@ -262,6 +293,26 @@ function writePage(template, page) {
   const directory = path.join(distDir, page.path.slice(1))
   fs.mkdirSync(directory, { recursive: true })
   fs.writeFileSync(path.join(directory, 'index.html'), html)
+}
+
+function writeNotFoundPage() {
+  const html = `<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Seite nicht gefunden | eInvoice</title>
+  </head>
+  <body>
+    <main>
+      <h1>Seite nicht gefunden</h1>
+      <p>Diese Adresse gibt es nicht. Öffnen Sie die Startseite oder laden Sie eine Rechnung hoch.</p>
+      <p><a href="/">Zur Startseite</a></p>
+    </main>
+  </body>
+</html>
+`
+  fs.writeFileSync(path.join(distDir, '404.html'), html)
 }
 
 function writeFaqRedirect() {
@@ -289,4 +340,5 @@ for (const page of pages) {
   writePage(template, page)
 }
 writeFaqRedirect()
+writeNotFoundPage()
 console.log(`Prerendered ${pages.length} public pages`)
