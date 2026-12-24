@@ -1,5 +1,10 @@
 import { useEffect, useRef, useState, type JSX, type RefObject } from 'react'
 import { parseInvoice } from '../api/client'
+import {
+  CheckPageFaq,
+  CheckPageInfoCards,
+  CheckPageTrustSection,
+} from '../components/CheckPageLayout'
 import { FileUpload } from '../components/FileUpload'
 import { PageNav } from '../components/PageNav'
 import { SiteFooter } from '../components/SiteFooter'
@@ -7,7 +12,6 @@ import {
   publicPageByPath,
   publicPageFaqJsonLd,
   type PublicPage,
-  type PublicPageFaq,
   type PublicPageLink,
 } from '../content/publicPages'
 import {
@@ -77,7 +81,7 @@ export function KositValidationPage({
   }
 
   return (
-    <main id="main-content" className="page page--kosit" tabIndex={-1} aria-busy={loading}>
+    <main id="main-content" className="page page--check" tabIndex={-1} aria-busy={loading}>
       {faqJsonLd !== null ? (
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
       ) : null}
@@ -94,9 +98,24 @@ export function KositValidationPage({
         </p>
       </header>
 
-      {page !== null ? <KositInfoCards page={page} /> : null}
+      {page !== null ? (
+        <CheckPageInfoCards
+          page={page}
+          pageItemPrefixes={KOSIT_PAGE_ITEM_PREFIXES}
+          pageHeading="Diese Seite"
+          pageHeadingId="kosit-page-heading"
+          checksHeading="Was der KoSIT Validator prüft"
+          checksHeadingId="kosit-checks-heading"
+        />
+      ) : null}
 
-      {page !== null ? <KositTrustSection page={page} /> : null}
+      {page !== null ? (
+        <CheckPageTrustSection
+          page={page}
+          trustItemPrefixes={KOSIT_TRUST_ITEM_PREFIXES}
+          headingId="kosit-trust-heading"
+        />
+      ) : null}
 
       <FileUpload
         onFileSelected={(file: File) => {
@@ -132,12 +151,12 @@ export function KositValidationPage({
       {result !== null ? <KositResult invoice={result} feedbackRef={feedbackRef} /> : null}
 
       {page?.faq && page.faq.length > 0 ? (
-        <section className="legal-section kosit-faq" aria-labelledby="kosit-faq-heading">
-          <h2 id="kosit-faq-heading">Häufige Fragen zum KoSIT Validator</h2>
-          {page.faq.map((item: PublicPageFaq, index: number) => (
-            <KositFaqItem key={item.question} item={item} index={index} />
-          ))}
-        </section>
+        <CheckPageFaq
+          items={page.faq}
+          heading="Häufige Fragen zum KoSIT Validator"
+          headingId="kosit-faq-heading"
+          idPrefix="kosit-faq"
+        />
       ) : null}
 
       {page?.links && page.links.length > 0 ? (
@@ -167,168 +186,6 @@ const KOSIT_TRUST_ITEM_PREFIXES: readonly string[] = [
   'Nach der Anfrage gelöscht:',
   'Offizieller KoSIT Validator:',
 ]
-
-function paragraphStartsWith(item: string, prefixes: readonly string[]): boolean {
-  return prefixes.some((prefix: string): boolean => item.startsWith(prefix))
-}
-
-type KositTrustSectionProps = {
-  page: PublicPage
-}
-
-function KositTrustSection({ page }: KositTrustSectionProps): JSX.Element | null {
-  const items: readonly string[] = page.paragraphs.filter((item: string): boolean =>
-    paragraphStartsWith(item, KOSIT_TRUST_ITEM_PREFIXES),
-  )
-  const notes: readonly string[] = page.paragraphs.filter(
-    (item: string): boolean => !item.includes(': '),
-  )
-  if (items.length === 0) {
-    return null
-  }
-
-  return (
-    <section className="kosit-trust" aria-labelledby="kosit-trust-heading">
-      <h2 id="kosit-trust-heading">Was mit Ihrer Datei passiert</h2>
-      <div className="kosit-trust__grid">
-        {items.map((item: string) => {
-          const copy: KositCheckCopy = kositCheckCopy(item)
-          return (
-            <article key={item} className="kosit-trust-card">
-              <h3>{copy.title}</h3>
-              <p>{copy.detail}</p>
-            </article>
-          )
-        })}
-      </div>
-      {notes.map((note: string) => (
-        <p key={note} className="kosit-trust__note">
-          {note} <AppLink href="/datenschutz">Zur Datenschutzerklärung</AppLink>
-        </p>
-      ))}
-    </section>
-  )
-}
-
-type KositCheckCopy = {
-  title: string
-  detail: string
-}
-
-type KositInfoCardsProps = {
-  page: PublicPage
-}
-
-function KositInfoCards({ page }: KositInfoCardsProps): JSX.Element | null {
-  const pageItems: readonly string[] = page.paragraphs.filter((item: string): boolean =>
-    paragraphStartsWith(item, KOSIT_PAGE_ITEM_PREFIXES),
-  )
-  const checkItems: readonly string[] = page.listItems ?? []
-  if (pageItems.length === 0 && checkItems.length === 0) {
-    return null
-  }
-
-  return (
-    <div className="kosit-info">
-      <div className="kosit-info__grid">
-        {pageItems.length > 0 ? (
-          <KositInfoCard heading="Diese Seite" headingId="kosit-page-heading" items={pageItems} />
-        ) : null}
-        {checkItems.length > 0 ? (
-          <KositInfoCard
-            heading="Was der KoSIT Validator prüft"
-            headingId="kosit-checks-heading"
-            items={checkItems}
-          />
-        ) : null}
-      </div>
-    </div>
-  )
-}
-
-type KositInfoCardProps = {
-  heading: string
-  headingId: string
-  items: readonly string[]
-}
-
-function KositInfoCard({ heading, headingId, items }: KositInfoCardProps): JSX.Element {
-  return (
-    <section className="kosit-info-card" aria-labelledby={headingId}>
-      <h2 id={headingId}>{heading}</h2>
-      <ul>
-        {items.map((item: string) => {
-          const copy: KositCheckCopy = kositCheckCopy(item)
-          return (
-            <li key={item}>
-              <span className="kosit-info-card__mark" aria-hidden="true">
-                ✓
-              </span>
-              <span>
-                <strong>{copy.title}</strong>
-                {copy.detail !== '' ? `: ${copy.detail}` : null}
-              </span>
-            </li>
-          )
-        })}
-      </ul>
-    </section>
-  )
-}
-
-function kositCheckCopy(item: string): KositCheckCopy {
-  const separator: string = ': '
-  const separatorIndex: number = item.indexOf(separator)
-  if (separatorIndex === -1) {
-    return { title: item, detail: '' }
-  }
-  return {
-    title: item.slice(0, separatorIndex),
-    detail: item.slice(separatorIndex + separator.length),
-  }
-}
-
-type KositFaqItemProps = {
-  item: PublicPageFaq
-  index: number
-}
-
-function KositFaqItem({ item, index }: KositFaqItemProps): JSX.Element {
-  const [open, setOpen] = useState<boolean>(false)
-  const buttonId: string = `kosit-faq-question-${index}`
-  const panelId: string = `kosit-faq-answer-${index}`
-
-  return (
-    <div className={open ? 'faq-item faq-item--open' : 'faq-item'}>
-      <h3 className="faq-item__heading">
-        <button
-          type="button"
-          id={buttonId}
-          className="faq-item__question"
-          aria-expanded={open}
-          aria-controls={panelId}
-          onClick={() => {
-            setOpen((current: boolean): boolean => !current)
-          }}
-        >
-          <span>{item.question}</span>
-          <span className="faq-item__icon" aria-hidden="true" />
-        </button>
-      </h3>
-      <div
-        id={panelId}
-        className="faq-item__panel"
-        role="region"
-        aria-labelledby={buttonId}
-        aria-hidden={!open}
-      >
-        <div className="faq-item__panel-inner">
-          <p>{item.answer}</p>
-        </div>
-      </div>
-    </div>
-  )
-}
 
 type KositResultProps = {
   invoice: InvoiceParseResponse

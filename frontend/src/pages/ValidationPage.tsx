@@ -1,9 +1,19 @@
 import { useEffect, useRef, useState, type JSX, type RefObject } from 'react'
 import { parseInvoice } from '../api/client'
+import {
+  CheckPageFaq,
+  CheckPageInfoCards,
+  CheckPageTrustSection,
+} from '../components/CheckPageLayout'
 import { FileUpload } from '../components/FileUpload'
 import { PageNav } from '../components/PageNav'
 import { SiteFooter } from '../components/SiteFooter'
-import { publicPageByPath, type PublicPage, type PublicPageLink } from '../content/publicPages'
+import {
+  publicPageByPath,
+  publicPageFaqJsonLd,
+  type PublicPage,
+  type PublicPageLink,
+} from '../content/publicPages'
 import {
   classifyEInvoice,
   classifyKosit,
@@ -13,12 +23,26 @@ import {
 } from '../einvoiceCheck'
 import { AppLink } from '../navigation'
 import type { AppRoute } from '../routing'
+import { SITE_ORIGIN } from '../seo'
 import type { InvoiceParseResponse, MeResponse, ValidationIssue } from '../types/invoice'
 
 const NETWORK_ERROR_MESSAGE: string =
   'Der Dienst ist momentan nicht erreichbar. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'
 
 const PAGE_PATH: string = '/erechnung-validation'
+
+const VALIDATION_PAGE_ITEM_PREFIXES: readonly string[] = [
+  'Zwei Prüfungen:',
+  'Dateien:',
+  'Ergebnis:',
+  'Stand:',
+]
+
+const VALIDATION_TRUST_ITEM_PREFIXES: readonly string[] = [
+  'Server in Deutschland:',
+  'Nach der Anfrage gelöscht:',
+  'Format und KoSIT:',
+]
 
 type ValidationPageProps = {
   onNavigate: (route: AppRoute) => void
@@ -32,6 +56,8 @@ export function ValidationPage({
   onLogout,
 }: ValidationPageProps): JSX.Element {
   const page: PublicPage | null = publicPageByPath(PAGE_PATH)
+  const faqJsonLd: string | null =
+    page === null ? null : publicPageFaqJsonLd(page, `${SITE_ORIGIN}${PAGE_PATH}`)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
   const [result, setResult] = useState<InvoiceParseResponse | null>(null)
@@ -66,7 +92,10 @@ export function ValidationPage({
   }
 
   return (
-    <main id="main-content" className="page" tabIndex={-1} aria-busy={loading}>
+    <main id="main-content" className="page page--check" tabIndex={-1} aria-busy={loading}>
+      {faqJsonLd !== null ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
+      ) : null}
       <header className="page__header">
         <div className="page__header-row">
           <AppLink href="/" className="page__home">
@@ -74,23 +103,38 @@ export function ValidationPage({
           </AppLink>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>{page?.h1 ?? 'eRechnung validation'}</h1>
+        <h1 tabIndex={-1}>{page?.h1 ?? 'E-Rechnung validieren'}</h1>
         <p className="page__lead">
           {page?.description ??
             'Prüfen, ob eine Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert.'}
         </p>
       </header>
 
-      {page?.paragraphs.map((paragraph: string, index: number) => (
-        <p key={`${PAGE_PATH}-p-${index}`}>{paragraph}</p>
-      ))}
+      {page !== null ? (
+        <CheckPageInfoCards
+          page={page}
+          pageItemPrefixes={VALIDATION_PAGE_ITEM_PREFIXES}
+          pageHeading="Diese Seite"
+          pageHeadingId="validation-page-heading"
+          checksHeading="Was die Validierung prüft"
+          checksHeadingId="validation-checks-heading"
+        />
+      ) : null}
+
+      {page !== null ? (
+        <CheckPageTrustSection
+          page={page}
+          trustItemPrefixes={VALIDATION_TRUST_ITEM_PREFIXES}
+          headingId="validation-trust-heading"
+        />
+      ) : null}
 
       <FileUpload
         onFileSelected={(file: File) => {
           void handleFile(file)
         }}
         disabled={loading}
-        title="Eine Rechnung hier ablegen"
+        title="Rechnung zur Validierung hier ablegen"
         hint="oder Datei auswählen (.xml / .pdf) — genau eine Datei"
       />
 
@@ -117,6 +161,15 @@ export function ValidationPage({
       ) : null}
 
       {result !== null ? <CheckResult invoice={result} feedbackRef={feedbackRef} /> : null}
+
+      {page?.faq && page.faq.length > 0 ? (
+        <CheckPageFaq
+          items={page.faq}
+          heading="Häufige Fragen zur E-Rechnung Validierung"
+          headingId="validation-faq-heading"
+          idPrefix="validation-faq"
+        />
+      ) : null}
 
       {page?.links && page.links.length > 0 ? (
         <ul>

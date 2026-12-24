@@ -32,7 +32,35 @@ describe('ValidationPage', (): void => {
 
     render(<ValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
-    expect(screen.getByRole('heading', { name: 'eRechnung validation' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'E-Rechnung validieren' })).toBeInTheDocument()
+    expect(
+      screen.getByText('Prüfen, ob eine Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Diese Seite' })).toBeInTheDocument()
+    expect(screen.getByText(/Zwei Prüfungen/)).toBeInTheDocument()
+    expect(
+      screen.getByText(/Zuerst das Format, danach das Ergebnis des KoSIT Validators/),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was die Validierung prüft' })).toBeInTheDocument()
+    expect(screen.getByText(/Ja, Nein oder Unklar/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was mit Ihrer Datei passiert' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Server in Deutschland' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nach der Anfrage gelöscht' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Zur Datenschutzerklärung' })).toHaveAttribute(
+      'href',
+      '/datenschutz',
+    )
+    expect(
+      screen.queryByText(
+        'XRechnung als XML und ZUGFeRD/Factur-X als PDF mit eingebettetem XML gelten als E-Rechnung. Ein PDF ohne dieses XML nicht.',
+      ),
+    ).not.toBeInTheDocument()
+    expect(
+      screen.getByRole('heading', { name: 'Häufige Fragen zur E-Rechnung Validierung' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Was prüft die E-Rechnung Validierung?' }),
+    ).toHaveAttribute('aria-expanded', 'false')
     const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
     const file: File = new File(['<Invoice/>'], 'sample.xml', { type: 'text/xml' })
     await user.upload(input, file)
@@ -112,5 +140,38 @@ describe('ValidationPage', (): void => {
     expect(
       screen.queryByText('Rechnung gelesen, aber Validierung meldet Fehler.'),
     ).not.toBeInTheDocument()
+  })
+
+  it('keeps FAQ answers closed until the question is opened', async (): Promise<void> => {
+    const user: UserEvent = userEvent.setup()
+    render(<ValidationPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+
+    const firstQuestion: HTMLElement = screen.getByRole('button', {
+      name: 'Was prüft die E-Rechnung Validierung?',
+    })
+    const secondQuestion: HTMLElement = screen.getByRole('button', {
+      name: 'Wann gilt eine Datei als E-Rechnung?',
+    })
+
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'false')
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'false')
+
+    await user.click(firstQuestion)
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'true')
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'false')
+    expect(
+      screen.getByText(
+        'Die Seite prüft zwei Dinge: ob die Datei eine E-Rechnung ist und ob der KoSIT Validator sie akzeptiert. Zuerst erscheint das Format, danach das Prüfergebnis.',
+      ),
+    ).toBeVisible()
+
+    await user.click(secondQuestion)
+    expect(firstQuestion).toHaveAttribute('aria-expanded', 'true')
+    expect(secondQuestion).toHaveAttribute('aria-expanded', 'true')
+    expect(
+      screen.getByText(
+        'XRechnung als XML sowie ZUGFeRD und Factur-X als PDF mit eingebettetem Rechnungs-XML gelten als E-Rechnung. Ein Scan, ein Foto oder ein normales PDF ohne dieses XML gilt nicht als E-Rechnung.',
+      ),
+    ).toBeVisible()
   })
 })

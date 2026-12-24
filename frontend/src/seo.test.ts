@@ -38,7 +38,7 @@ describe('seoForPath', (): void => {
     expect(seoForPath('/hilfe/was-ist-xml').canonicalPath).toBe('/hilfe/was-ist-xml')
     expect(seoForPath('/steuerberater-export').canonicalPath).toBe('/steuerberater-export')
     expect(seoForPath('/erechnung-validation')).toEqual({
-      title: 'eRechnung validation | eInvoice',
+      title: 'E-Rechnung validieren – XRechnung und ZUGFeRD prüfen | eInvoice',
       description:
         'Prüfen, ob eine Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert.',
       canonicalPath: '/erechnung-validation',

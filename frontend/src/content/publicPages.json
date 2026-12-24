@@ -110,12 +110,54 @@
     {
       "path": "/erechnung-validation",
       "kind": "topic",
-      "h1": "eRechnung validation",
-      "title": "eRechnung validation | eInvoice",
+      "h1": "E-Rechnung validieren",
+      "title": "E-Rechnung validieren – XRechnung und ZUGFeRD prüfen | eInvoice",
       "description": "Prüfen, ob eine Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert.",
       "paragraphs": [
-        "XRechnung als XML und ZUGFeRD/Factur-X als PDF mit eingebettetem XML gelten als E-Rechnung. Ein PDF ohne dieses XML nicht.",
-        "Die Datei wird nur für diese Anfrage gelesen und danach gelöscht."
+        "Zwei Prüfungen: Zuerst das Format, danach das Ergebnis des KoSIT Validators.",
+        "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
+        "Ergebnis: Die Seite zeigt, ob die Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert.",
+        "Stand: Validator 1.6.3 und XRechnung-Konfiguration 3.0.2 vom 31.08.2026.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Prüfung gelesen und danach gelöscht.",
+        "Format und KoSIT: Die Seite erkennt das E-Rechnungsformat und zeigt das offizielle Prüfergebnis.",
+        "Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
+      ],
+      "listItems": [
+        "Format: XRechnung, ZUGFeRD oder Factur-X",
+        "E-Rechnung: Ja, Nein oder Unklar",
+        "KoSIT: Entspricht oder Entspricht nicht",
+        "PDF: eingebettetes XML, kein Scan"
+      ],
+      "faq": [
+        {
+          "question": "Was prüft die E-Rechnung Validierung?",
+          "answer": "Die Seite prüft zwei Dinge: ob die Datei eine E-Rechnung ist und ob der KoSIT Validator sie akzeptiert. Zuerst erscheint das Format, danach das Prüfergebnis."
+        },
+        {
+          "question": "Wann gilt eine Datei als E-Rechnung?",
+          "answer": "XRechnung als XML sowie ZUGFeRD und Factur-X als PDF mit eingebettetem Rechnungs-XML gelten als E-Rechnung. Ein Scan, ein Foto oder ein normales PDF ohne dieses XML gilt nicht als E-Rechnung."
+        },
+        {
+          "question": "Was ist der Unterschied zu KoSIT Validator online?",
+          "answer": "Diese Seite beantwortet zuerst, ob die Datei überhaupt eine E-Rechnung ist. KoSIT Validator online prüft die Datei nur mit dem offiziellen Prüfprogramm der KoSIT und wertet sie nur dann als gültig, wenn KoSIT sie akzeptiert."
+        },
+        {
+          "question": "Welche Dateien kann ich prüfen?",
+          "answer": "XRechnung als XML in UBL oder CII sowie ZUGFeRD- und Factur-X-PDFs mit eingebettetem Rechnungs-XML. Ein Scan, ein Foto oder ein normales PDF ohne XML ist keine E-Rechnung."
+        },
+        {
+          "question": "Was bedeuten die Ergebnisse Ja, Nein und Unklar?",
+          "answer": "Ja bedeutet, dass die Datei als E-Rechnung gelesen wurde. Nein bedeutet, dass kein E-Rechnungsformat erkannt wurde. Unklar bedeutet, dass die Datei nicht als E-Rechnung gelesen werden konnte."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Ohne Registrierung bleibt die Prüfung auf einzelne Dateien begrenzt."
+        },
+        {
+          "question": "Ersetzt die Prüfung eine Steuerberatung?",
+          "answer": "Nein. Die Validierung prüft Format und Regeln. Sie entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
       ],
       "links": [
         { "href": "/kosit-validierung", "label": "KoSIT Validator online" },

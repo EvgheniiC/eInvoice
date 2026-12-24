@@ -68,7 +68,9 @@ function paragraphHtml(page) {
   const listHeading =
     page.path === '/kosit-validierung' && items !== ''
       ? '<h2>Was der KoSIT Validator prüft</h2>'
-      : ''
+      : page.path === '/erechnung-validation' && items !== ''
+        ? '<h2>Was die Validierung prüft</h2>'
+        : ''
   const list = items === '' ? '' : `${listHeading}<ul>${items}</ul>`
   const related = (page.links ?? [])
     .map((link) => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`)
@@ -91,6 +93,16 @@ function extraHtml(page) {
   return ''
 }
 
+function faqHeading(page) {
+  if (page.path === '/kosit-validierung') {
+    return 'Häufige Fragen zum KoSIT Validator'
+  }
+  if (page.path === '/erechnung-validation') {
+    return 'Häufige Fragen zur E-Rechnung Validierung'
+  }
+  return 'Häufige Fragen'
+}
+
 function pageFaqHtml(page) {
   const items = page.faq ?? []
   if (items.length === 0) {
@@ -102,7 +114,7 @@ function pageFaqHtml(page) {
         `<details><summary>${escapeHtml(item.question)}</summary><p>${escapeHtml(item.answer)}</p></details>`,
     )
     .join('')
-  return `<section><h2>Häufige Fragen zum KoSIT Validator</h2>${sections}</section>`
+  return `<section><h2>${escapeHtml(faqHeading(page))}</h2>${sections}</section>`
 }
 
 function faqIndexHtml() {

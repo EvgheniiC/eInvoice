@@ -817,34 +817,34 @@
   padding-left: 1.2rem;
 }
 
-.page.page--kosit {
+.page.page--check {
   padding-left: clamp(0.6rem, 1.2vw, 1rem);
   padding-right: clamp(0.6rem, 1.2vw, 1rem);
 }
 
-.page--kosit .page__header h1 {
+.page--check .page__header h1 {
   font-family: var(--font-display);
   font-size: clamp(1.7rem, 3vw, 2.15rem);
   font-weight: 600;
   letter-spacing: -0.03em;
 }
 
-.page--kosit .page__lead {
+.page--check .page__lead {
   max-width: none;
   font-size: 1.05rem;
 }
 
-.kosit-info {
+.check-info {
   margin: 1.25rem 0 0;
 }
 
-.kosit-info__grid {
+.check-info__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.kosit-info-card {
+.check-info-card {
   margin: 0;
   padding: 1.25rem 1.3rem 1.15rem;
   border: 1px solid #d5dcd7;
@@ -852,7 +852,7 @@
   background: rgba(255, 255, 255, 0.78);
 }
 
-.page--kosit .kosit-info-card h2 {
+.page--check .check-info-card h2 {
   margin: 0 0 0.9rem;
   font-family: var(--font-display);
   font-size: 1.2rem;
@@ -860,13 +860,13 @@
   letter-spacing: -0.02em;
 }
 
-.kosit-info-card ul {
+.check-info-card ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.kosit-info-card li {
+.check-info-card li {
   display: grid;
   grid-template-columns: 1.15rem minmax(0, 1fr);
   gap: 0.55rem;
@@ -874,25 +874,25 @@
   color: var(--color-ink);
 }
 
-.kosit-info-card li:last-child {
+.check-info-card li:last-child {
   margin-bottom: 0;
 }
 
-.kosit-info-card__mark {
+.check-info-card__mark {
   color: var(--color-brand);
   font-weight: 700;
   line-height: 1.45;
 }
 
-.kosit-info-card strong {
+.check-info-card strong {
   color: var(--color-brand-dark);
 }
 
-.kosit-trust {
+.check-trust {
   margin: 1.25rem 0 0;
 }
 
-.page--kosit .kosit-trust h2 {
+.page--check .check-trust h2 {
   margin: 0 0 0.85rem;
   color: var(--color-brand-dark);
   font-family: var(--font-display);
@@ -901,13 +901,13 @@
   letter-spacing: -0.02em;
 }
 
-.kosit-trust__grid {
+.check-trust__grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
 }
 
-.kosit-trust-card {
+.check-trust-card {
   margin: 0;
   padding: 1.15rem 1.2rem 1.05rem;
   border: 1px solid #d5dcd7;
@@ -915,31 +915,31 @@
   background: rgba(255, 255, 255, 0.78);
 }
 
-.page--kosit .kosit-trust-card h3 {
+.page--check .check-trust-card h3 {
   margin: 0 0 0.45rem;
   color: var(--color-brand-dark);
   font-size: 1rem;
   font-weight: 600;
 }
 
-.kosit-trust-card p {
+.check-trust-card p {
   margin: 0;
   color: var(--color-muted);
   font-size: 0.95rem;
 }
 
-.kosit-trust__note {
+.check-trust__note {
   margin: 0.9rem 0 0;
   color: var(--color-muted);
   font-size: 0.92rem;
 }
 
-.kosit-trust__note a {
+.check-trust__note a {
   color: var(--color-brand-dark);
   font-weight: 600;
 }
 
-.page--kosit .upload-zone {
+.page--check .upload-zone {
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -953,7 +953,7 @@
   border-radius: 22px;
 }
 
-.page--kosit > ul {
+.page--check > ul {
   display: flex;
   flex-wrap: wrap;
   gap: 0.55rem;
@@ -962,7 +962,7 @@
   list-style: none;
 }
 
-.page--kosit > ul a {
+.page--check > ul a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -975,17 +975,17 @@
   text-decoration: none;
 }
 
-.page--kosit > ul a:hover {
+.page--check > ul a:hover {
   border-color: var(--color-brand);
   color: var(--color-brand);
 }
 
-.kosit-faq {
+.check-faq {
   max-width: 46rem;
   margin: 3.25rem auto 0;
 }
 
-.page--kosit .kosit-faq h2 {
+.page--check .check-faq h2 {
   margin: 0 0 1.75rem;
   color: var(--color-ink);
   font-family: var(--font-display);
@@ -996,17 +996,17 @@
 }
 
 @media (max-width: 959px) {
-  .kosit-trust__grid {
+  .check-trust__grid {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 639px) {
-  .kosit-info__grid {
+  .check-info__grid {
     grid-template-columns: 1fr;
   }
 
-  .page--kosit .upload-zone {
+  .page--check .upload-zone {
     width: calc(100vw - 0.8rem);
     margin-left: calc(50% - 50vw + 0.4rem);
     margin-right: calc(50% - 50vw + 0.4rem);
@@ -2205,12 +2205,12 @@
     padding: 1.5rem 1rem 3rem;
   }
 
-  .page.page--kosit {
+  .page.page--check {
     padding-left: 0.6rem;
     padding-right: 0.6rem;
   }
 
-  .page--kosit .kosit-faq h2 {
+  .page--check .check-faq h2 {
     font-size: 1.55rem;
   }
 
@@ -2272,7 +2272,7 @@
     padding: 2.25rem 1.25rem 3.5rem;
   }
 
-  .page.page--kosit {
+  .page.page--check {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
