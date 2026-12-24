@@ -953,6 +953,10 @@
   border-radius: 22px;
 }
 
+.page--check .page__limits {
+  margin-top: 0.85rem;
+}
+
 .page--check > ul {
   display: flex;
   flex-wrap: wrap;

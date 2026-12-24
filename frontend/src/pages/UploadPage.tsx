@@ -1,13 +1,26 @@
 import { useEffect, useRef, useState, type JSX, type RefObject } from 'react'
 import { checkHealth, createInvoiceBatch, downloadBatchAccountantPackage, downloadBatchViewPdfs, fetchBatchEmbeddedDocument, fetchBatchJob, fetchCapabilities, fetchViewPdf, parseInvoice, recordFunnel } from '../api/client'
 import { BatchSummary } from '../components/BatchSummary'
+import {
+  CheckPageFaq,
+  CheckPageInfoCards,
+  CheckPageTrustSection,
+} from '../components/CheckPageLayout'
 import { FileUpload } from '../components/FileUpload'
 import { InvoiceView } from '../components/InvoiceView'
 import { PageNav } from '../components/PageNav'
 import { PdfPreview } from '../components/PdfPreview'
 import { SiteFooter } from '../components/SiteFooter'
 import { DEFAULT_CAPABILITIES, formatUploadLimitsLine } from '../content/capabilities'
+import {
+  publicPageByPath,
+  publicPageFaqJsonLd,
+  type PublicPage,
+  type PublicPageLink,
+} from '../content/publicPages'
+import { AppLink } from '../navigation'
 import type { AppRoute } from '../routing'
+import { SITE_ORIGIN } from '../seo'
 import type {
   BatchItemResponse,
   BatchJobResponse,
@@ -21,19 +34,35 @@ import type {
 const NETWORK_ERROR_MESSAGE: string =
   'Der Dienst ist momentan nicht erreichbar. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'
 
+const PAGE_PATH: string = '/upload'
+
+const UPLOAD_PAGE_ITEM_PREFIXES: readonly string[] = [
+  'Zwei Schritte:',
+  'Dateien:',
+  'Ergebnis:',
+  'Kontingent:',
+]
+
+const UPLOAD_TRUST_ITEM_PREFIXES: readonly string[] = [
+  'Server in Deutschland:',
+  'Nach der Anfrage gelöscht:',
+  'Lesbare Ansicht:',
+]
+
 type UploadPageProps = {
-  onNavigateHome: () => void
   onNavigate: (route: AppRoute) => void
   session: MeResponse | null
   onLogout: () => void
 }
 
 export function UploadPage({
-  onNavigateHome,
   onNavigate,
   session,
   onLogout,
 }: UploadPageProps): JSX.Element {
+  const page: PublicPage | null = publicPageByPath(PAGE_PATH)
+  const faqJsonLd: string | null =
+    page === null ? null : publicPageFaqJsonLd(page, `${SITE_ORIGIN}${PAGE_PATH}`)
   const [loading, setLoading] = useState<boolean>(false)
   const [error, setError] = useState<string | null>(null)
   const [selectedFilename, setSelectedFilename] = useState<string | null>(null)
@@ -336,10 +365,10 @@ export function UploadPage({
 
   const pageClassName: string =
     canShowPdfSideBySide && showPdf
-      ? 'page page--split'
+      ? 'page page--check page--split'
       : hasBatchWorkspace
-        ? 'page page--workspace'
-        : 'page'
+        ? 'page page--check page--workspace'
+        : 'page page--check'
 
   function loadEmbeddedDocument(index: number): Promise<Blob> {
     if (batchJob === null || selectedBatchItemId === null) {
@@ -414,24 +443,44 @@ export function UploadPage({
 
   return (
     <main id="main-content" className={pageClassName} tabIndex={-1} aria-busy={loading}>
+      {faqJsonLd !== null ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
+      ) : null}
       <div className="visually-hidden" aria-live="polite" aria-atomic="true">
         {announcement}
       </div>
       <header className="page__header">
         <div className="page__header-row">
-          <button type="button" className="page__home" onClick={onNavigateHome}>
+          <AppLink href="/" className="page__home">
             Startseite
-          </button>
+          </AppLink>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>Rechnung empfangen</h1>
+        <h1 tabIndex={-1}>{page?.h1 ?? 'Rechnung empfangen'}</h1>
         <p className="page__lead">
-          XRechnung-XML oder ZUGFeRD-PDF hochladen — lesbare Ansicht der Rechnungsdaten.
-        </p>
-        <p id="upload-limits" className="page__limits">
-          {formatUploadLimitsLine(capabilities, session?.plan ?? null)}
+          {page?.description ??
+            'XRechnung-XML oder ZUGFeRD-PDF hochladen und als lesbare Rechnung öffnen.'}
         </p>
       </header>
+
+      {page !== null ? (
+        <CheckPageInfoCards
+          page={page}
+          pageItemPrefixes={UPLOAD_PAGE_ITEM_PREFIXES}
+          pageHeading="Diese Seite"
+          pageHeadingId="upload-page-heading"
+          checksHeading="Was das Öffnen umfasst"
+          checksHeadingId="upload-checks-heading"
+        />
+      ) : null}
+
+      {page !== null ? (
+        <CheckPageTrustSection
+          page={page}
+          trustItemPrefixes={UPLOAD_TRUST_ITEM_PREFIXES}
+          headingId="upload-trust-heading"
+        />
+      ) : null}
 
       {kositDegraded ? (
         <section className="banner banner--warn" role="status">
@@ -458,9 +507,12 @@ export function UploadPage({
         hint={
           allowsBatch
             ? 'oder Dateien auswählen (.xml / .pdf / .zip)'
-            : 'oder Datei auswählen (.xml / .pdf)'
+            : 'oder Datei auswählen (.xml / .pdf) — genau eine Datei'
         }
       />
+      <p id="upload-limits" className="page__limits">
+        {formatUploadLimitsLine(capabilities, session?.plan ?? null)}
+      </p>
 
       {session !== null && !allowsBatch ? (
         <div className="paywall-hint">
@@ -583,6 +635,25 @@ export function UploadPage({
           {renderInvoicePanel()}
         </>
       )}
+
+      {page?.faq && page.faq.length > 0 ? (
+        <CheckPageFaq
+          items={page.faq}
+          heading="Häufige Fragen zum Rechnungseingang"
+          headingId="upload-faq-heading"
+          idPrefix="upload-faq"
+        />
+      ) : null}
+
+      {page?.links && page.links.length > 0 ? (
+        <ul>
+          {page.links.map((link: PublicPageLink) => (
+            <li key={link.href}>
+              <AppLink href={link.href}>{link.label}</AppLink>
+            </li>
+          ))}
+        </ul>
+      ) : null}
 
       <SiteFooter />
     </main>

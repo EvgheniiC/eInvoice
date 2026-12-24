@@ -152,7 +152,6 @@ function App(): JSX.Element {
       </a>
       {route === 'upload' ? (
         <UploadPage
-          onNavigateHome={() => navigate('landing')}
           onNavigate={navigate}
           session={session}
           onLogout={() => {

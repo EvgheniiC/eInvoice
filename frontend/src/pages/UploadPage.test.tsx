@@ -75,6 +75,41 @@ describe('UploadPage', (): void => {
     )
   })
 
+  it('shows the same check layout as the validation page', (): void => {
+    vi.mocked(fetchCapabilities).mockResolvedValue(DEFAULT_CAPABILITIES)
+    vi.mocked(checkHealth).mockResolvedValue(healthy)
+
+    render(<UploadPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+
+    expect(screen.getByRole('heading', { name: 'Rechnung empfangen' })).toBeInTheDocument()
+    expect(
+      screen.getByText('XRechnung-XML oder ZUGFeRD-PDF hochladen und als lesbare Rechnung öffnen.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Diese Seite' })).toBeInTheDocument()
+    expect(screen.getByText(/Zwei Schritte/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was das Öffnen umfasst' })).toBeInTheDocument()
+    expect(screen.getByText(/Nummer, Beträge, Parteien und Positionen/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was mit Ihrer Datei passiert' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Server in Deutschland' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nach der Anfrage gelöscht' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Zur Datenschutzerklärung' })).toHaveAttribute(
+      'href',
+      '/datenschutz',
+    )
+    expect(
+      screen.getByRole('heading', { name: 'Häufige Fragen zum Rechnungseingang' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Was macht die Seite Rechnung empfangen?' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+    const validationLinks: HTMLElement[] = screen.getAllByRole('link', { name: 'Validierung' })
+    expect(
+      validationLinks.some(
+        (link: HTMLElement): boolean => link.getAttribute('href') === '/erechnung-validation',
+      ),
+    ).toBe(true)
+  })
+
   it('shows the parsed invoice after a successful upload', async (): Promise<void> => {
     const user: UserEvent = userEvent.setup()
     const invoice: InvoiceParseResponse = buildInvoice()
@@ -82,7 +117,7 @@ describe('UploadPage', (): void => {
     vi.mocked(fetchCapabilities).mockResolvedValue(DEFAULT_CAPABILITIES)
     vi.mocked(checkHealth).mockResolvedValue(healthy)
 
-    render(<UploadPage onNavigateHome={vi.fn()} onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+    render(<UploadPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
     const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
     const file: File = new File(['<Invoice/>'], 'sample.xml', { type: 'text/xml' })
@@ -99,7 +134,7 @@ describe('UploadPage', (): void => {
     vi.mocked(fetchCapabilities).mockResolvedValue(DEFAULT_CAPABILITIES)
     vi.mocked(checkHealth).mockResolvedValue(healthy)
 
-    render(<UploadPage onNavigateHome={vi.fn()} onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
+    render(<UploadPage onNavigate={vi.fn()} session={null} onLogout={vi.fn()} />)
 
     const input: HTMLInputElement = document.querySelector('#invoice-file-input') as HTMLInputElement
     const file: File = new File(['<Invoice/>'], 'sample.xml', { type: 'text/xml' })
@@ -151,7 +186,6 @@ describe('UploadPage', (): void => {
 
     render(
       <UploadPage
-        onNavigateHome={vi.fn()}
         onNavigate={vi.fn()}
         session={plusSession()}
         onLogout={vi.fn()}
@@ -225,7 +259,6 @@ describe('UploadPage', (): void => {
 
     render(
       <UploadPage
-        onNavigateHome={vi.fn()}
         onNavigate={vi.fn()}
         session={plusSession()}
         onLogout={vi.fn()}
@@ -296,7 +329,6 @@ describe('UploadPage', (): void => {
 
     render(
       <UploadPage
-        onNavigateHome={vi.fn()}
         onNavigate={vi.fn()}
         session={plusSession()}
         onLogout={vi.fn()}
@@ -327,7 +359,6 @@ describe('UploadPage', (): void => {
 
     render(
       <UploadPage
-        onNavigateHome={vi.fn()}
         onNavigate={vi.fn()}
         session={buildSession()}
         onLogout={vi.fn()}

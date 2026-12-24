@@ -16,9 +16,57 @@
       "kind": "shell",
       "h1": "Rechnung empfangen",
       "title": "XRechnung oder ZUGFeRD hochladen | eInvoice",
-      "description": "XRechnung-XML oder ZUGFeRD-PDF hochladen, prüfen und als Excel, DATEV-CSV oder Steuerberater-Paket exportieren.",
+      "description": "XRechnung-XML oder ZUGFeRD-PDF hochladen und als lesbare Rechnung öffnen.",
       "paragraphs": [
-        "XRechnung-XML oder ZUGFeRD-PDF hochladen — lesbare Ansicht der Rechnungsdaten."
+        "Zwei Schritte: Zuerst die Datei lesen, danach die Rechnungsdaten in lesbarer Ansicht öffnen.",
+        "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
+        "Ergebnis: Die Seite zeigt Nummer, Beträge, Parteien, Positionen und Zahlungsdaten.",
+        "Kontingent: Ohne Tarif eine Datei und 10 Prüfungen pro Tag. Plus und Team erlauben mehrere Dateien.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Anfrage gelesen und danach gelöscht.",
+        "Lesbare Ansicht: Die Seite zeigt die Rechnungsdaten aus dem XML, nicht nur den Dateitext.",
+        "Die Ansicht ersetzt keine Steuer- oder Rechtsberatung."
+      ],
+      "listItems": [
+        "Ansicht: Nummer, Beträge, Parteien und Positionen",
+        "Prüfung: Format und Ergebnis des KoSIT Validators",
+        "Export: Excel, DATEV-CSV oder Steuerberater-Paket",
+        "PDF: eingebettetes XML, kein Scan"
+      ],
+      "faq": [
+        {
+          "question": "Was macht die Seite Rechnung empfangen?",
+          "answer": "Die Seite liest eine XRechnung oder ZUGFeRD-PDF und zeigt die Rechnungsdaten in einer lesbaren Ansicht. Danach können Sie die Rechnung prüfen und als Excel, DATEV-CSV oder Steuerberater-Paket exportieren."
+        },
+        {
+          "question": "Welche Dateien kann ich hochladen?",
+          "answer": "XRechnung als XML in UBL oder CII sowie ZUGFeRD- und Factur-X-PDFs mit eingebettetem Rechnungs-XML. Ein Scan, ein Foto oder ein normales PDF ohne dieses XML wird nicht als E-Rechnung geöffnet."
+        },
+        {
+          "question": "Was sehe ich nach dem Hochladen?",
+          "answer": "Nummer, Datum, Lieferant, Empfänger, Positionen, Steuer, Beträge und Zahlungsdaten. Bei ZUGFeRD können Sie die sichtbare PDF neben den aus dem XML gelesenen Daten anzeigen."
+        },
+        {
+          "question": "Was ist der Unterschied zur Validierung?",
+          "answer": "Die Validierung beantwortet, ob die Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert. Diese Seite öffnet die Rechnung vollständig und zeigt die Daten für die weitere Prüfung und den Export."
+        },
+        {
+          "question": "Kann ich mehrere Dateien auf einmal prüfen?",
+          "answer": "Ohne Tarif prüft die Seite eine Datei pro Vorgang. Mit Plus oder Team können Sie mehrere Dateien oder ein ZIP hochladen und die Ergebnisse nacheinander öffnen."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Mit Konto kann der Verlauf je nach Tarif gespeichert werden."
+        },
+        {
+          "question": "Ersetzt die Ansicht eine Steuerberatung?",
+          "answer": "Nein. Die Ansicht zeigt die gelesenen Rechnungsdaten und das Prüfergebnis. Sie entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
+      ],
+      "links": [
+        { "href": "/erechnung-validation", "label": "Validierung" },
+        { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
+        { "href": "/tarife", "label": "Tarife" }
       ]
     },
     {
