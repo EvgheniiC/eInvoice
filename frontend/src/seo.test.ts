@@ -51,9 +51,8 @@ describe('seoForPath', (): void => {
       robots: 'index,follow',
     })
     expect(seoForPath('/erstellen')).toEqual({
-      title: 'E-Rechnung erstellen | eInvoice',
-      description:
-        'E-Rechnung erstellen aus einer normalen PDF: Entwurf für XRechnung oder ZUGFeRD. Eingehende Rechnungen bleiben getrennt.',
+      title: 'E-Rechnung erstellen – XRechnung und ZUGFeRD aus PDF | eInvoice',
+      description: 'Aus einer normalen PDF einen Entwurf für XRechnung oder ZUGFeRD erzeugen.',
       canonicalPath: '/erstellen',
       robots: 'index,follow',
     })

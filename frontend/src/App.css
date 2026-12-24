@@ -2589,16 +2589,24 @@ html.has-consent-banner body {
   }
 }
 
-.issue-note,
 .issue-warnings,
 .issue-hints {
   max-width: 46rem;
+}
+
+.page--check .issue-warnings,
+.page--check .issue-hints {
+  max-width: none;
 }
 
 .issue-form {
   display: grid;
   gap: 0.45rem;
   margin: 0 0 1.5rem;
+}
+
+.page--check .issue-form {
+  margin-top: 1.5rem;
 }
 
 .issue-form label,
@@ -2647,6 +2655,12 @@ html.has-consent-banner body {
   padding: 0.75rem 1rem 1rem;
   border: 1px solid #d5dcd7;
   border-radius: 10px;
+}
+
+.page--check .issue-form fieldset {
+  padding: 1.15rem 1.2rem 1.2rem;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
 }
 
 .issue-columns {

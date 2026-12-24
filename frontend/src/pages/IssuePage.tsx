@@ -1,9 +1,30 @@
-import { useState, type ChangeEvent, type FormEvent, type JSX } from 'react'
+import {
+  useEffect,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FormEvent,
+  type JSX,
+  type RefObject,
+} from 'react'
 import { buildIssue, createIssueDraft } from '../api/client'
+import {
+  CheckPageFaq,
+  CheckPageInfoCards,
+  CheckPageTrustSection,
+} from '../components/CheckPageLayout'
+import { FileUpload } from '../components/FileUpload'
 import { PageNav } from '../components/PageNav'
 import { SiteFooter } from '../components/SiteFooter'
+import {
+  publicPageByPath,
+  publicPageFaqJsonLd,
+  type PublicPage,
+  type PublicPageLink,
+} from '../content/publicPages'
 import { AppLink } from '../navigation'
 import type { AppRoute } from '../routing'
+import { SITE_ORIGIN } from '../seo'
 import type {
   IssueAddress,
   IssueArtifact,
@@ -15,6 +36,24 @@ import type {
   IssueParty,
 } from '../types/issue'
 import type { MeResponse, ValidationIssue } from '../types/invoice'
+
+const NETWORK_ERROR_MESSAGE: string =
+  'Der Dienst ist momentan nicht erreichbar. Bitte prüfen Sie Ihre Verbindung und versuchen Sie es erneut.'
+
+const PAGE_PATH: string = '/erstellen'
+
+const ISSUE_PAGE_ITEM_PREFIXES: readonly string[] = [
+  'Zwei Schritte:',
+  'Dateien:',
+  'Ergebnis:',
+  'Kontingent:',
+]
+
+const ISSUE_TRUST_ITEM_PREFIXES: readonly string[] = [
+  'Server in Deutschland:',
+  'Nach der Anfrage gelöscht:',
+  'Maßgeblich ist die XML:',
+]
 
 type IssuePageProps = {
   onNavigate: (route: AppRoute) => void
@@ -79,6 +118,9 @@ export function IssuePage({
   sessionReady,
   onLogout,
 }: IssuePageProps): JSX.Element {
+  const page: PublicPage | null = publicPageByPath(PAGE_PATH)
+  const faqJsonLd: string | null =
+    page === null ? null : publicPageFaqJsonLd(page, `${SITE_ORIGIN}${PAGE_PATH}`)
   const [pdf, setPdf] = useState<File | null>(null)
   const [draft, setDraft] = useState<IssueDraft | null>(null)
   const [hints, setHints] = useState<string[]>([])
@@ -90,6 +132,15 @@ export function IssuePage({
   const [result, setResult] = useState<IssueBuildResponse | null>(null)
   const [dismissedFields, setDismissedFields] = useState<ReadonlySet<string>>(new Set())
   const invalidFields: ReadonlySet<string> = highlightedFields(draft, result, dismissedFields)
+  const inFlightRef: RefObject<boolean> = useRef<boolean>(false)
+  const feedbackRef: RefObject<HTMLElement | null> = useRef<HTMLElement | null>(null)
+
+  useEffect(() => {
+    if (loading || (error === null && result === null)) {
+      return
+    }
+    feedbackRef.current?.focus()
+  }, [loading, error, result])
 
   function dismissField(field: string): void {
     setDismissedFields((current: ReadonlySet<string>): ReadonlySet<string> => {
@@ -102,24 +153,40 @@ export function IssuePage({
     })
   }
 
-  async function onReadPdf(event: FormEvent<HTMLFormElement>): Promise<void> {
-    event.preventDefault()
-    if (pdf === null || loading) {
+  async function handleFile(file: File): Promise<void> {
+    if (inFlightRef.current || loading) {
       return
     }
+    if (!isPdfFile(file)) {
+      setPdf(null)
+      setDraft(null)
+      setHints([])
+      setWarnings([])
+      setConfirmed(false)
+      setResult(null)
+      setError('Bitte eine PDF-Datei hochladen.')
+      return
+    }
+    inFlightRef.current = true
+    setPdf(file)
     setPending('read')
     setError(null)
+    setDraft(null)
+    setHints([])
+    setWarnings([])
+    setConfirmed(false)
     setResult(null)
     setDismissedFields(new Set())
     try {
-      const response: IssueDraftResponse = await createIssueDraft(pdf)
+      const response: IssueDraftResponse = await createIssueDraft(file)
       setDraft(response.draft)
       setHints(response.hints.map((hint) => hint.message))
       setWarnings(response.warnings)
-      setConfirmed(false)
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'PDF konnte nicht gelesen werden.')
+      const message: string = err instanceof Error ? err.message : NETWORK_ERROR_MESSAGE
+      setError(message === 'Failed to fetch' ? NETWORK_ERROR_MESSAGE : message)
     } finally {
+      inFlightRef.current = false
       setPending(null)
     }
   }
@@ -151,7 +218,10 @@ export function IssuePage({
   }
 
   return (
-    <main id="main-content" className="page page--legal" tabIndex={-1}>
+    <main id="main-content" className="page page--check" tabIndex={-1} aria-busy={loading}>
+      {faqJsonLd !== null ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJsonLd }} />
+      ) : null}
       <header className="page__header">
         <div className="page__header-row">
           <AppLink href="/" className="page__home">
@@ -159,285 +229,332 @@ export function IssuePage({
           </AppLink>
           <PageNav onNavigate={onNavigate} session={session} onLogout={onLogout} />
         </div>
-        <h1 tabIndex={-1}>E-Rechnung erstellen</h1>
+        <h1 tabIndex={-1}>{page?.h1 ?? 'E-Rechnung erstellen'}</h1>
         <p className="page__lead">
-          Für Rechnungsaussteller, deren Kunde eine normale PDF nicht mehr annimmt.
-          Der Empfang eingehender XRechnungen bleibt getrennt.
+          {page?.description ??
+            'Aus einer normalen PDF einen Entwurf für XRechnung oder ZUGFeRD erzeugen.'}
         </p>
       </header>
 
+      {page !== null ? (
+        <CheckPageInfoCards
+          page={page}
+          pageItemPrefixes={ISSUE_PAGE_ITEM_PREFIXES}
+          pageHeading="Diese Seite"
+          pageHeadingId="issue-page-heading"
+          checksHeading="Was das Erstellen umfasst"
+          checksHeadingId="issue-checks-heading"
+        />
+      ) : null}
+
+      {page !== null ? (
+        <CheckPageTrustSection
+          page={page}
+          trustItemPrefixes={ISSUE_TRUST_ITEM_PREFIXES}
+          headingId="issue-trust-heading"
+        />
+      ) : null}
+
       {sessionReady ? (
         <>
-      <section className="issue-note" aria-label="Hinweis">
-        <p>
-          Nur der Rechnungsaussteller darf die erzeugte Datei versenden. Das Auslesen füllt einen
-          Entwurf; es garantiert keine steuerliche oder rechtliche Konformität. Maßgeblich ist die
-          XML, nicht das sichtbare PDF. Ein Download gibt es erst, wenn KoSIT die Datei als gültig
-          abgeschlossen hat. Die PDF wird danach nicht gespeichert. Ohne Tarif sind 10 E-Rechnungen
-          pro Tag möglich, mit Plus 100 und mit Team 500. Jede gelesene PDF zählt einmal; der
-          Download derselben Rechnung zählt nicht erneut. Leere Felder füllt der Aussteller selbst.
-          Ohne Konto bleiben die eigenen Angaben leer.
-        </p>
-      </section>
+          <FileUpload
+            onFileSelected={(file: File) => {
+              void handleFile(file)
+            }}
+            disabled={loading}
+            accept="application/pdf,.pdf"
+            title="Eigene PDF-Rechnung hier ablegen"
+            hint="oder Datei auswählen (.pdf) — genau eine Datei"
+          />
 
-      <form className="issue-form" onSubmit={(event) => void onReadPdf(event)}>
-        <label htmlFor="issue-pdf">Eigene PDF-Rechnung</label>
-        <input
-          id="issue-pdf"
-          type="file"
-          accept="application/pdf,.pdf"
-          onChange={(event: ChangeEvent<HTMLInputElement>) => {
-            setPdf(event.target.files?.[0] ?? null)
-          }}
-        />
-        <div className="auth-form__actions">
-          <button className="btn btn--secondary" type="submit" disabled={pdf === null || loading}>
-            {pending === 'read' ? 'Wird gelesen…' : 'Entwurf lesen'}
-          </button>
-        </div>
-      </form>
-
-      {error ? (
-        <p className="status status--error" role="alert">
-          {error}
-        </p>
-      ) : null}
-
-      {draft ? (
-        <form
-          className="issue-form"
-          onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
-        >
-          {warnings.length > 0 ? (
-            <ul className="issue-warnings">
-              {warnings.map((warning: string) => (
-                <li key={warning}>{warning}</li>
-              ))}
-            </ul>
-          ) : null}
-          {hints.length > 0 ? (
-            <ul className="issue-hints">
-              {hints.map((hint: string) => (
-                <li key={hint}>{hint}</li>
-              ))}
-            </ul>
-          ) : null}
-
-          <div className="issue-columns">
-            <fieldset>
-              <legend>Rechnung</legend>
-              <TextField
-                id="invoice-number"
-                label="Rechnungsnummer"
-                maxLength={FIELD_LIMITS.invoiceNumber}
-                value={draft.invoice_number}
-                invalid={invalidFields.has('invoice_number')}
-                onChange={(value: string) => {
-                  dismissField('invoice_number')
-                  setDraft({ ...draft, invoice_number: emptyToNull(value) })
-                }}
-              />
-              <TextField
-                id="issue-date"
-                label="Rechnungsdatum"
-                type="date"
-                value={draft.issue_date}
-                invalid={invalidFields.has('issue_date')}
-                onChange={(value: string) => {
-                  dismissField('issue_date')
-                  setDraft({ ...draft, issue_date: emptyToNull(value) })
-                }}
-              />
-              <TextField
-                id="due-date"
-                label="Fälligkeitsdatum"
-                type="date"
-                value={draft.due_date ?? null}
-                invalid={invalidFields.has('due_date')}
-                onChange={(value: string) => {
-                  dismissField('due_date')
-                  setDraft({ ...draft, due_date: emptyToNull(value) })
-                }}
-              />
-              <TextField
-                id="delivery-date"
-                label="Liefer-/Leistungsdatum"
-                type="date"
-                value={draft.delivery_date ?? null}
-                invalid={invalidFields.has('delivery_date')}
-                onChange={(value: string) => {
-                  dismissField('delivery_date')
-                  setDraft({ ...draft, delivery_date: emptyToNull(value) })
-                }}
-              />
-              <p className="issue-form__hint">Leer gelassen gilt das Rechnungsdatum.</p>
-              <TextField
-                id="buyer-reference"
-                label="Käuferreferenz / Leitweg-ID"
-                maxLength={FIELD_LIMITS.buyerReference}
-                value={draft.buyer_reference}
-                invalid={invalidFields.has('buyer_reference')}
-                onChange={(value: string) => {
-                  dismissField('buyer_reference')
-                  setDraft({ ...draft, buyer_reference: emptyToNull(value) })
-                }}
-              />
-            </fieldset>
-            <PartyFields
-              title="Verkäufer"
-              idPrefix="seller"
-              party={draft.seller}
-              showPayment
-              invalidFields={invalidFields}
-              onEdit={dismissField}
-              onChange={(party: IssueParty) => setDraft({ ...draft, seller: party })}
-            />
-            <PartyFields
-              title="Käufer"
-              idPrefix="buyer"
-              party={draft.buyer}
-              showPayment={false}
-              showEmail
-              invalidFields={invalidFields}
-              onEdit={dismissField}
-              onChange={(party: IssueParty) => setDraft({ ...draft, buyer: party })}
-            />
-          </div>
-
-          <fieldset>
-            <legend>Positionen</legend>
-            {draft.lines.map((line: IssueLineInput, index: number) => (
-              <div className="issue-line" key={`line-${index}`}>
-                <TextField
-                  id={`line-${index}-description`}
-                  label={`Position ${index + 1}`}
-                  maxLength={FIELD_LIMITS.lineDescription}
-                  value={line.description}
-                  invalid={invalidFields.has(lineField(index, 'description'))}
-                  onChange={(value: string) => {
-                    dismissField(lineField(index, 'description'))
-                    setDraft(updateLine(draft, index, 'description', value))
-                  }}
-                />
-                <TextField
-                  id={`line-${index}-quantity`}
-                  label="Menge"
-                  maxLength={FIELD_LIMITS.quantity}
-                  value={textValue(line.quantity)}
-                  invalid={invalidFields.has(lineField(index, 'quantity'))}
-                  onChange={(value: string) => {
-                    dismissField(lineField(index, 'quantity'))
-                    setDraft(updateLine(draft, index, 'quantity', value))
-                  }}
-                />
-                <label htmlFor={`line-${index}-unit`}>Einheit</label>
-                <select
-                  id={`line-${index}-unit`}
-                  value={line.unit_code ?? 'C62'}
-                  {...invalidInputProps(invalidFields.has(lineField(index, 'unit_code')))}
-                  onChange={(event: ChangeEvent<HTMLSelectElement>) => {
-                    dismissField(lineField(index, 'unit_code'))
-                    setDraft(updateLine(draft, index, 'unit_code', event.target.value))
-                  }}
-                >
-                  {UNIT_OPTIONS.map((option) => (
-                    <option key={option.code} value={option.code}>
-                      {option.label}
-                    </option>
-                  ))}
-                </select>
-                <TextField
-                  id={`line-${index}-price`}
-                  label="Einzelpreis netto"
-                  maxLength={FIELD_LIMITS.unitPrice}
-                  value={textValue(line.unit_price)}
-                  invalid={invalidFields.has(lineField(index, 'unit_price'))}
-                  onChange={(value: string) => {
-                    dismissField(lineField(index, 'unit_price'))
-                    setDraft(updateLine(draft, index, 'unit_price', value))
-                  }}
-                />
-                <label htmlFor={`line-${index}-tax`}>MwSt. %</label>
-                <select
-                  id={`line-${index}-tax`}
-                  value={normalizeRate(line.tax_rate)}
-                  {...invalidInputProps(invalidFields.has(lineField(index, 'tax_rate')))}
-                  onChange={(event: ChangeEvent<HTMLSelectElement>) => {
-                    dismissField(lineField(index, 'tax_rate'))
-                    setDraft(updateLine(draft, index, 'tax_rate', event.target.value))
-                  }}
-                >
-                  <option value="19">19</option>
-                  <option value="7">7</option>
-                </select>
+          {pending === 'read' ? (
+            <div className="progress" role="status" aria-live="polite" aria-busy="true">
+              <div className="progress__track" aria-hidden="true">
+                <div className="progress__bar" />
               </div>
-            ))}
-            <div className="auth-form__actions">
-              <button
-                className="btn btn--secondary"
-                type="button"
-                onClick={() => setDraft(addLine(draft))}
-              >
-                Position hinzufügen
-              </button>
-              {draft.lines.length > 1 ? (
-                <button
-                  className="btn btn--secondary"
-                  type="button"
-                  onClick={() => setDraft(removeLastLine(draft))}
-                >
-                  Letzte Position entfernen
-                </button>
-              ) : null}
+              <p className="progress__label">PDF wird gelesen… Bitte warten.</p>
             </div>
-          </fieldset>
+          ) : null}
 
-          <label
-            className={confirmed ? 'issue-confirm issue-confirm--done' : 'issue-confirm'}
-            htmlFor="issue-confirmed"
-          >
-            <input
-              id="issue-confirmed"
-              type="checkbox"
-              checked={confirmed}
-              aria-invalid={confirmed ? undefined : true}
-              onChange={(event: ChangeEvent<HTMLInputElement>) => {
-                dismissField('confirmed')
-                setConfirmed(event.target.checked)
+          {error !== null ? (
+            <section
+              className="status status--error"
+              role="alert"
+              tabIndex={-1}
+              ref={(node: HTMLElement | null) => {
+                feedbackRef.current = node
               }}
-            />
-            <span>Ich bin der Rechnungsaussteller und bestätige, dass diese Angaben stimmen.</span>
-          </label>
-          <div className="issue-downloads">
-            {pending === 'xrechnung' || pending === 'zugferd_pdf' ? (
-              <p className="status status--info" role="status">
-                Die Rechnung wird geprüft. Das kann einen Moment dauern.
-              </p>
-            ) : null}
-            {DOWNLOADS.map((item) => (
-              <button
-                key={item.format}
-                className="btn btn--primary"
-                type="button"
-                disabled={loading || !confirmed || missingRequiredFields(draft).size > 0}
-                aria-busy={pending === item.format}
-                onClick={() => void onDownload(item.format)}
-              >
-                <DownloadIcon />
-                {pending === item.format ? 'Wird geprüft…' : item.label}
-              </button>
-            ))}
-          </div>
-        </form>
-      ) : null}
+            >
+              <p>{error}</p>
+            </section>
+          ) : null}
 
-      {result ? <BuildResult result={result} /> : null}
+          {draft ? (
+            <form
+              className="issue-form"
+              onSubmit={(event: FormEvent<HTMLFormElement>) => event.preventDefault()}
+            >
+              {warnings.length > 0 ? (
+                <ul className="issue-warnings">
+                  {warnings.map((warning: string) => (
+                    <li key={warning}>{warning}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {hints.length > 0 ? (
+                <ul className="issue-hints">
+                  {hints.map((hint: string) => (
+                    <li key={hint}>{hint}</li>
+                  ))}
+                </ul>
+              ) : null}
+
+              <div className="issue-columns">
+                <fieldset>
+                  <legend>Rechnung</legend>
+                  <TextField
+                    id="invoice-number"
+                    label="Rechnungsnummer"
+                    maxLength={FIELD_LIMITS.invoiceNumber}
+                    value={draft.invoice_number}
+                    invalid={invalidFields.has('invoice_number')}
+                    onChange={(value: string) => {
+                      dismissField('invoice_number')
+                      setDraft({ ...draft, invoice_number: emptyToNull(value) })
+                    }}
+                  />
+                  <TextField
+                    id="issue-date"
+                    label="Rechnungsdatum"
+                    type="date"
+                    value={draft.issue_date}
+                    invalid={invalidFields.has('issue_date')}
+                    onChange={(value: string) => {
+                      dismissField('issue_date')
+                      setDraft({ ...draft, issue_date: emptyToNull(value) })
+                    }}
+                  />
+                  <TextField
+                    id="due-date"
+                    label="Fälligkeitsdatum"
+                    type="date"
+                    value={draft.due_date ?? null}
+                    invalid={invalidFields.has('due_date')}
+                    onChange={(value: string) => {
+                      dismissField('due_date')
+                      setDraft({ ...draft, due_date: emptyToNull(value) })
+                    }}
+                  />
+                  <TextField
+                    id="delivery-date"
+                    label="Liefer-/Leistungsdatum"
+                    type="date"
+                    value={draft.delivery_date ?? null}
+                    invalid={invalidFields.has('delivery_date')}
+                    onChange={(value: string) => {
+                      dismissField('delivery_date')
+                      setDraft({ ...draft, delivery_date: emptyToNull(value) })
+                    }}
+                  />
+                  <p className="issue-form__hint">Leer gelassen gilt das Rechnungsdatum.</p>
+                  <TextField
+                    id="buyer-reference"
+                    label="Käuferreferenz / Leitweg-ID"
+                    maxLength={FIELD_LIMITS.buyerReference}
+                    value={draft.buyer_reference}
+                    invalid={invalidFields.has('buyer_reference')}
+                    onChange={(value: string) => {
+                      dismissField('buyer_reference')
+                      setDraft({ ...draft, buyer_reference: emptyToNull(value) })
+                    }}
+                  />
+                </fieldset>
+                <PartyFields
+                  title="Verkäufer"
+                  idPrefix="seller"
+                  party={draft.seller}
+                  showPayment
+                  invalidFields={invalidFields}
+                  onEdit={dismissField}
+                  onChange={(party: IssueParty) => setDraft({ ...draft, seller: party })}
+                />
+                <PartyFields
+                  title="Käufer"
+                  idPrefix="buyer"
+                  party={draft.buyer}
+                  showPayment={false}
+                  showEmail
+                  invalidFields={invalidFields}
+                  onEdit={dismissField}
+                  onChange={(party: IssueParty) => setDraft({ ...draft, buyer: party })}
+                />
+              </div>
+
+              <fieldset>
+                <legend>Positionen</legend>
+                {draft.lines.map((line: IssueLineInput, index: number) => (
+                  <div className="issue-line" key={`line-${index}`}>
+                    <TextField
+                      id={`line-${index}-description`}
+                      label={`Position ${index + 1}`}
+                      maxLength={FIELD_LIMITS.lineDescription}
+                      value={line.description}
+                      invalid={invalidFields.has(lineField(index, 'description'))}
+                      onChange={(value: string) => {
+                        dismissField(lineField(index, 'description'))
+                        setDraft(updateLine(draft, index, 'description', value))
+                      }}
+                    />
+                    <TextField
+                      id={`line-${index}-quantity`}
+                      label="Menge"
+                      maxLength={FIELD_LIMITS.quantity}
+                      value={textValue(line.quantity)}
+                      invalid={invalidFields.has(lineField(index, 'quantity'))}
+                      onChange={(value: string) => {
+                        dismissField(lineField(index, 'quantity'))
+                        setDraft(updateLine(draft, index, 'quantity', value))
+                      }}
+                    />
+                    <label htmlFor={`line-${index}-unit`}>Einheit</label>
+                    <select
+                      id={`line-${index}-unit`}
+                      value={line.unit_code ?? 'C62'}
+                      {...invalidInputProps(invalidFields.has(lineField(index, 'unit_code')))}
+                      onChange={(event: ChangeEvent<HTMLSelectElement>) => {
+                        dismissField(lineField(index, 'unit_code'))
+                        setDraft(updateLine(draft, index, 'unit_code', event.target.value))
+                      }}
+                    >
+                      {UNIT_OPTIONS.map((option) => (
+                        <option key={option.code} value={option.code}>
+                          {option.label}
+                        </option>
+                      ))}
+                    </select>
+                    <TextField
+                      id={`line-${index}-price`}
+                      label="Einzelpreis netto"
+                      maxLength={FIELD_LIMITS.unitPrice}
+                      value={textValue(line.unit_price)}
+                      invalid={invalidFields.has(lineField(index, 'unit_price'))}
+                      onChange={(value: string) => {
+                        dismissField(lineField(index, 'unit_price'))
+                        setDraft(updateLine(draft, index, 'unit_price', value))
+                      }}
+                    />
+                    <label htmlFor={`line-${index}-tax`}>MwSt. %</label>
+                    <select
+                      id={`line-${index}-tax`}
+                      value={normalizeRate(line.tax_rate)}
+                      {...invalidInputProps(invalidFields.has(lineField(index, 'tax_rate')))}
+                      onChange={(event: ChangeEvent<HTMLSelectElement>) => {
+                        dismissField(lineField(index, 'tax_rate'))
+                        setDraft(updateLine(draft, index, 'tax_rate', event.target.value))
+                      }}
+                    >
+                      <option value="19">19</option>
+                      <option value="7">7</option>
+                    </select>
+                  </div>
+                ))}
+                <div className="auth-form__actions">
+                  <button
+                    className="btn btn--secondary"
+                    type="button"
+                    onClick={() => setDraft(addLine(draft))}
+                  >
+                    Position hinzufügen
+                  </button>
+                  {draft.lines.length > 1 ? (
+                    <button
+                      className="btn btn--secondary"
+                      type="button"
+                      onClick={() => setDraft(removeLastLine(draft))}
+                    >
+                      Letzte Position entfernen
+                    </button>
+                  ) : null}
+                </div>
+              </fieldset>
+
+              <label
+                className={confirmed ? 'issue-confirm issue-confirm--done' : 'issue-confirm'}
+                htmlFor="issue-confirmed"
+              >
+                <input
+                  id="issue-confirmed"
+                  type="checkbox"
+                  checked={confirmed}
+                  aria-invalid={confirmed ? undefined : true}
+                  onChange={(event: ChangeEvent<HTMLInputElement>) => {
+                    dismissField('confirmed')
+                    setConfirmed(event.target.checked)
+                  }}
+                />
+                <span>Ich bin der Rechnungsaussteller und bestätige, dass diese Angaben stimmen.</span>
+              </label>
+              <div className="issue-downloads">
+                {pending === 'xrechnung' || pending === 'zugferd_pdf' ? (
+                  <p className="status status--info" role="status">
+                    Die Rechnung wird geprüft. Das kann einen Moment dauern.
+                  </p>
+                ) : null}
+                {DOWNLOADS.map((item) => (
+                  <button
+                    key={item.format}
+                    className="btn btn--primary"
+                    type="button"
+                    disabled={loading || !confirmed || missingRequiredFields(draft).size > 0}
+                    aria-busy={pending === item.format}
+                    onClick={() => void onDownload(item.format)}
+                  >
+                    <DownloadIcon />
+                    {pending === item.format ? 'Wird geprüft…' : item.label}
+                  </button>
+                ))}
+              </div>
+            </form>
+          ) : null}
+
+          {result ? (
+            <div
+              tabIndex={-1}
+              ref={(node: HTMLDivElement | null) => {
+                if (error === null) {
+                  feedbackRef.current = node
+                }
+              }}
+            >
+              <BuildResult result={result} />
+            </div>
+          ) : null}
         </>
       ) : (
         <p className="status status--info" role="status">
           Wird geladen…
         </p>
       )}
+
+      {page?.faq && page.faq.length > 0 ? (
+        <CheckPageFaq
+          items={page.faq}
+          heading="Häufige Fragen zur E-Rechnung Erstellung"
+          headingId="issue-faq-heading"
+          idPrefix="issue-faq"
+        />
+      ) : null}
+
+      {page?.links && page.links.length > 0 ? (
+        <ul>
+          {page.links.map((link: PublicPageLink) => (
+            <li key={link.href}>
+              <AppLink href={link.href}>{link.label}</AppLink>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
       <SiteFooter />
     </main>
   )
@@ -776,6 +893,13 @@ function collectErrorFields(issues: ValidationIssue[], fields: Set<string>): voi
       fields.add(issue.field)
     }
   }
+}
+
+function isPdfFile(file: File): boolean {
+  if (file.type === 'application/pdf') {
+    return true
+  }
+  return file.name.toLowerCase().endsWith('.pdf')
 }
 
 function emptyToNull(value: string): string | null {

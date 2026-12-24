@@ -154,12 +154,11 @@ describe('IssuePage', (): void => {
     )
 
     expect(screen.getByRole('heading', { name: 'E-Rechnung erstellen' })).toBeInTheDocument()
-    expect(screen.getByText(/Maßgeblich ist die XML/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Maßgeblich ist die XML' })).toBeInTheDocument()
     expect(screen.queryByRole('button', { name: 'Download als ZUGFeRD PDF' })).not.toBeInTheDocument()
 
     const file: File = new File(['%PDF'], 'rechnung.pdf', { type: 'application/pdf' })
-    await user.upload(screen.getByLabelText('Eigene PDF-Rechnung'), file)
-    await user.click(screen.getByRole('button', { name: 'Entwurf lesen' }))
+    await user.upload(issueFileInput(), file)
     expect(await screen.findByDisplayValue('RE-1')).toBeInTheDocument()
     await user.type(screen.getByLabelText('Ansprechpartner'), 'Anna Schmidt')
     expect(screen.getByLabelText('Ansprechpartner')).toHaveValue('Anna Schmidt')
@@ -203,8 +202,7 @@ describe('IssuePage', (): void => {
     )
 
     const file: File = new File(['%PDF'], 'rechnung.pdf', { type: 'application/pdf' })
-    await user.upload(screen.getByLabelText('Eigene PDF-Rechnung'), file)
-    await user.click(screen.getByRole('button', { name: 'Entwurf lesen' }))
+    await user.upload(issueFileInput(), file)
     await screen.findByDisplayValue('RE-1')
     await fillRequired(user)
     await user.click(screen.getByLabelText(/Ich bin der Rechnungsaussteller/))
@@ -237,8 +235,7 @@ describe('IssuePage', (): void => {
     )
 
     const file: File = new File(['%PDF'], 'rechnung.pdf', { type: 'application/pdf' })
-    await user.upload(screen.getByLabelText('Eigene PDF-Rechnung'), file)
-    await user.click(screen.getByRole('button', { name: 'Entwurf lesen' }))
+    await user.upload(issueFileInput(), file)
     await screen.findByDisplayValue('RE-1')
     await fillRequired(user)
     await user.click(screen.getByLabelText(/Ich bin der Rechnungsaussteller/))
@@ -261,7 +258,7 @@ describe('IssuePage', (): void => {
         onLogout={() => undefined}
       />,
     )
-    expect(screen.getByLabelText('Eigene PDF-Rechnung')).toBeInTheDocument()
+    expect(screen.getByLabelText('Eigene PDF-Rechnung hier ablegen')).toBeInTheDocument()
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
 
@@ -274,8 +271,50 @@ describe('IssuePage', (): void => {
         onLogout={() => undefined}
       />,
     )
-    expect(screen.getByLabelText('Eigene PDF-Rechnung')).toBeInTheDocument()
-    expect(screen.getByText(/Ohne Tarif sind 10 E-Rechnungen pro Tag/)).toBeInTheDocument()
+    expect(screen.getByLabelText('Eigene PDF-Rechnung hier ablegen')).toBeInTheDocument()
+    expect(screen.getAllByText(/Ohne Tarif sind 10 E-Rechnungen pro Tag/).length).toBeGreaterThan(0)
     expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   })
+
+  it('shows the same check layout as the validation page', (): void => {
+    render(
+      <IssuePage
+        onNavigate={() => undefined}
+        session={null}
+        sessionReady
+        onLogout={() => undefined}
+      />,
+    )
+
+    expect(
+      screen.getByText('Aus einer normalen PDF einen Entwurf für XRechnung oder ZUGFeRD erzeugen.'),
+    ).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Diese Seite' })).toBeInTheDocument()
+    expect(screen.getByText(/Zwei Schritte/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was das Erstellen umfasst' })).toBeInTheDocument()
+    expect(screen.getByText(/ZUGFeRD PDF oder XRechnung XML/)).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Was mit Ihrer Datei passiert' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Server in Deutschland' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Nach der Anfrage gelöscht' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Zur Datenschutzerklärung' })).toHaveAttribute(
+      'href',
+      '/datenschutz',
+    )
+    expect(
+      screen.getByRole('heading', { name: 'Häufige Fragen zur E-Rechnung Erstellung' }),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Was macht die Seite E-Rechnung erstellen?' }),
+    ).toHaveAttribute('aria-expanded', 'false')
+    const validationLinks: HTMLElement[] = screen.getAllByRole('link', { name: 'Validierung' })
+    expect(
+      validationLinks.some(
+        (link: HTMLElement): boolean => link.getAttribute('href') === '/erechnung-validation',
+      ),
+    ).toBe(true)
+  })
 })
+
+function issueFileInput(): HTMLInputElement {
+  return document.querySelector('#invoice-file-input') as HTMLInputElement
+}

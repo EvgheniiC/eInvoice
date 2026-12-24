@@ -65,10 +65,58 @@
       "path": "/erstellen",
       "kind": "shell",
       "h1": "E-Rechnung erstellen",
-      "title": "E-Rechnung erstellen | eInvoice",
-      "description": "E-Rechnung erstellen aus einer normalen PDF: Entwurf für XRechnung oder ZUGFeRD. Eingehende Rechnungen bleiben getrennt.",
+      "title": "E-Rechnung erstellen – XRechnung und ZUGFeRD aus PDF | eInvoice",
+      "description": "Aus einer normalen PDF einen Entwurf für XRechnung oder ZUGFeRD erzeugen.",
       "paragraphs": [
-        "Für Rechnungsaussteller, deren Kunde eine normale PDF nicht mehr annimmt. Der Empfang eingehender XRechnungen bleibt getrennt."
+        "Zwei Schritte: Zuerst die PDF lesen, danach den Entwurf prüfen und die Datei erzeugen.",
+        "Dateien: Eine normale PDF-Rechnung mit lesbarem Text. Scan und Foto werden nicht gelesen.",
+        "Ergebnis: Download als ZUGFeRD-PDF oder XRechnung-XML, wenn KoSIT die Datei akzeptiert.",
+        "Kontingent: Ohne Tarif sind 10 E-Rechnungen pro Tag möglich, mit Plus 100 und mit Team 500.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Die PDF wird nur für diesen Entwurf gelesen und danach nicht gespeichert.",
+        "Maßgeblich ist die XML: Die sichtbare PDF ist die Vorlage. Verbindlich ist die erzeugte XML.",
+        "Das Auslesen ersetzt keine Steuer- oder Rechtsberatung."
+      ],
+      "listItems": [
+        "Entwurf: Nummer, Datum, Parteien und Positionen",
+        "Prüfung: Pflichtfelder und KoSIT vor dem Download",
+        "Formate: ZUGFeRD PDF oder XRechnung XML",
+        "Versand: Nur der Rechnungsaussteller darf die Datei senden"
+      ],
+      "faq": [
+        {
+          "question": "Was macht die Seite E-Rechnung erstellen?",
+          "answer": "Die Seite liest eine normale PDF-Rechnung und füllt daraus einen Entwurf. Nach der Prüfung der Angaben erzeugt eInvoice eine XRechnung als XML oder eine ZUGFeRD-PDF."
+        },
+        {
+          "question": "Welche PDF kann ich verwenden?",
+          "answer": "Eine eigene PDF-Rechnung mit lesbarem Text. Ein Scan, ein Foto oder eine PDF ohne lesbaren Text füllt den Entwurf nicht zuverlässig. Positionen werden nicht automatisch übernommen."
+        },
+        {
+          "question": "Warum muss ich den Entwurf bestätigen?",
+          "answer": "Das Auslesen füllt nur einen Entwurf. Leere Felder ergänzt der Rechnungsaussteller selbst. Ohne Konto bleiben die eigenen Angaben leer. Die Datei darf nur der Rechnungsaussteller versenden."
+        },
+        {
+          "question": "Wann kann ich die Datei herunterladen?",
+          "answer": "Erst wenn die Pflichtfelder gefüllt sind, die Bestätigung gesetzt ist und KoSIT die Datei als gültig abgeschlossen hat. Maßgeblich ist die XML, nicht das sichtbare PDF."
+        },
+        {
+          "question": "Wie viele E-Rechnungen kann ich erzeugen?",
+          "answer": "Ohne Tarif sind 10 E-Rechnungen pro Tag möglich, mit Plus 100 und mit Team 500. Jede gelesene PDF zählt einmal. Der Download derselben Rechnung zählt nicht erneut."
+        },
+        {
+          "question": "Wird die PDF gespeichert?",
+          "answer": "Nein. Die PDF wird nur für diesen Entwurf gelesen und danach nicht gespeichert. Der Empfang eingehender XRechnungen bleibt davon getrennt."
+        },
+        {
+          "question": "Ersetzt das Auslesen eine Steuerberatung?",
+          "answer": "Nein. Das Auslesen füllt einen Entwurf und prüft Format und Regeln. Es entscheidet nicht, ob die Rechnung inhaltlich richtig ist oder ob der Vorsteuerabzug möglich ist."
+        }
+      ],
+      "links": [
+        { "href": "/erechnung-validation", "label": "Validierung" },
+        { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
+        { "href": "/tarife", "label": "Tarife" }
       ]
     },
     {

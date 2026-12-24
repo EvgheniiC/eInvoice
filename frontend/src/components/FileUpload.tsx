@@ -8,6 +8,7 @@ interface FileUploadProps {
   describedBy?: string
   title?: string
   hint?: string
+  accept?: string
 }
 
 const ACCEPTED_SINGLE: string = '.xml,.pdf,application/xml,text/xml,application/pdf'
@@ -27,6 +28,7 @@ export function FileUpload({
   describedBy,
   title = DEFAULT_TITLE,
   hint = DEFAULT_HINT,
+  accept,
 }: FileUploadProps): JSX.Element {
   const [isDragging, setIsDragging] = useState<boolean>(false)
 
@@ -87,7 +89,7 @@ export function FileUpload({
         id={INPUT_ID}
         className="visually-hidden"
         type="file"
-        accept={multiple ? ACCEPTED_BATCH : ACCEPTED_SINGLE}
+        accept={accept ?? (multiple ? ACCEPTED_BATCH : ACCEPTED_SINGLE)}
         multiple={multiple}
         disabled={disabled}
         aria-labelledby={TITLE_ID}

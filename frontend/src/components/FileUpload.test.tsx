@@ -54,4 +54,18 @@ describe('FileUpload', (): void => {
     const received: File[] = vi.mocked(onFilesSelected).mock.calls[0][0]
     expect(received.map((file: File): string => file.name)).toEqual(['one.xml', 'two.xml'])
   })
+
+  it('uses a custom accept list when one is given', (): void => {
+    render(
+      <FileUpload
+        onFileSelected={vi.fn()}
+        accept="application/pdf,.pdf"
+        title="Eigene PDF-Rechnung hier ablegen"
+        hint="oder Datei auswählen (.pdf) — genau eine Datei"
+      />,
+    )
+
+    const input: HTMLInputElement = screen.getByLabelText(/Eigene PDF-Rechnung hier ablegen/i)
+    expect(input).toHaveAttribute('accept', 'application/pdf,.pdf')
+  })
 })

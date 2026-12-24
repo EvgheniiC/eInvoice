@@ -70,7 +70,9 @@ function paragraphHtml(page) {
       ? '<h2>Was der KoSIT Validator prüft</h2>'
       : page.path === '/erechnung-validation' && items !== ''
         ? '<h2>Was die Validierung prüft</h2>'
-        : ''
+        : page.path === '/erstellen' && items !== ''
+          ? '<h2>Was das Erstellen umfasst</h2>'
+          : ''
   const list = items === '' ? '' : `${listHeading}<ul>${items}</ul>`
   const related = (page.links ?? [])
     .map((link) => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`)
@@ -99,6 +101,9 @@ function faqHeading(page) {
   }
   if (page.path === '/erechnung-validation') {
     return 'Häufige Fragen zur E-Rechnung Validierung'
+  }
+  if (page.path === '/erstellen') {
+    return 'Häufige Fragen zur E-Rechnung Erstellung'
   }
   return 'Häufige Fragen'
 }
