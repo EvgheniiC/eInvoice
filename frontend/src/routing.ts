@@ -5,6 +5,7 @@ export type AppRoute =
   | 'upload'
   | 'validate'
   | 'kosit'
+  | 'xrechnungZugferdCheck'
   | 'read'
   | 'xrechnungOpen'
   | 'readablePdf'
@@ -39,6 +40,9 @@ export function pathToRoute(pathname: string): AppRoute {
   }
   if (path === '/kosit-validierung') {
     return 'kosit'
+  }
+  if (path === '/xrechnung-zugferd-pruefen') {
+    return 'xrechnungZugferdCheck'
   }
   if (path === '/e-rechnung-lesen') {
     return 'read'
@@ -106,6 +110,9 @@ export function routeToPath(route: AppRoute): string {
   }
   if (route === 'kosit') {
     return '/kosit-validierung'
+  }
+  if (route === 'xrechnungZugferdCheck') {
+    return '/xrechnung-zugferd-pruefen'
   }
   if (route === 'read') {
     return '/e-rechnung-lesen'

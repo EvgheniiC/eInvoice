@@ -55,6 +55,13 @@ describe('seoForPath', (): void => {
       canonicalPath: '/hilfe/lesbare-pdf',
       robots: 'index,follow',
     })
+    expect(seoForPath('/xrechnung-zugferd-pruefen')).toEqual({
+      title: 'XRechnung und ZUGFeRD prüfen | eInvoice',
+      description:
+        'XRechnung und ZUGFeRD prüfen: Format, KoSIT und Warnung, wenn PDF und XML voneinander abweichen.',
+      canonicalPath: '/xrechnung-zugferd-pruefen',
+      robots: 'index,follow',
+    })
     expect(seoForPath('/kosit-validierung')).toEqual({
       title: 'KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice',
       description:

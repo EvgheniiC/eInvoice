@@ -430,12 +430,16 @@
       "kind": "topic",
       "h1": "XRechnung und ZUGFeRD prüfen",
       "title": "XRechnung und ZUGFeRD prüfen | eInvoice",
-      "description": "XRechnung und ZUGFeRD prüfen: Validierung und Warnung, wenn PDF und XML voneinander abweichen.",
+      "description": "XRechnung und ZUGFeRD prüfen: Format, KoSIT und Warnung, wenn PDF und XML voneinander abweichen.",
       "paragraphs": [
-        "eInvoice prüft die hochgeladene Datei und zeigt, ob sie als XRechnung oder ZUGFeRD gelesen wurde und welchen Status die Rechnung hat.",
-        "Die Prüfung umfasst das Format und das Ergebnis des KoSIT Validators. Fehler erscheinen mit Regelkennung, soweit der Validator sie liefert.",
-        "Wenn bei ZUGFeRD das sichtbare PDF und das eingebettete XML bei Nummer, Summe, Steuer oder IBAN abweichen, erscheint eine Warnung.",
-        "Die Entscheidung über Zahlung und Vorsteuer bleibt bei Ihnen bzw. Ihrem Steuerberater. Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
+        "Drei Prüfungen: Zuerst das Format, danach KoSIT, danach der Abgleich von PDF und XML.",
+        "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
+        "Ergebnis: Die Seite zeigt Format, KoSIT-Ergebnis mit Regelkennung und eine Warnung, wenn PDF und XML abweichen.",
+        "Stand: Validator 1.6.3 und XRechnung-Konfiguration 3.0.2 vom 31.08.2026.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Prüfung gelesen und danach gelöscht.",
+        "Format, KoSIT und Abgleich: Die Seite prüft XRechnung und ZUGFeRD und warnt, wenn PDF und XML voneinander abweichen.",
+        "Die Prüfung ersetzt keine Steuer- oder Rechtsberatung."
       ],
       "listItems": [
         "Format: XRechnung, ZUGFeRD oder Factur-X",
@@ -443,10 +447,41 @@
         "Abgleich: Warnung bei abweichendem PDF und XML",
         "Grenze: keine Entscheidung über Zahlung oder Vorsteuer"
       ],
+      "faq": [
+        {
+          "question": "Was prüft die Seite XRechnung und ZUGFeRD prüfen?",
+          "answer": "Die Seite prüft drei Dinge: ob die Datei eine XRechnung oder ZUGFeRD ist, ob der KoSIT Validator sie akzeptiert und ob bei ZUGFeRD das sichtbare PDF zum eingebetteten XML passt."
+        },
+        {
+          "question": "Welche Dateien kann ich prüfen?",
+          "answer": "XRechnung als XML in UBL oder CII sowie ZUGFeRD- und Factur-X-PDFs mit eingebettetem Rechnungs-XML. Ein Scan, ein Foto oder ein normales PDF ohne XML ist keine E-Rechnung."
+        },
+        {
+          "question": "Was ist der Unterschied zur E-Rechnung Validierung?",
+          "answer": "Die Validierung beantwortet, ob die Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert. Diese Seite prüft zusätzlich, ob bei ZUGFeRD Nummer, Summe, Steuer oder IBAN in PDF und XML übereinstimmen."
+        },
+        {
+          "question": "Was passiert, wenn PDF und XML abweichen?",
+          "answer": "Dann erscheint eine Warnung. Überweisen Sie nicht einfach den PDF-Betrag. Maßgeblich ist das eingebettete XML. Bitten Sie den Lieferanten um eine korrigierte E-Rechnung."
+        },
+        {
+          "question": "Was ist der Unterschied zu KoSIT Validator online?",
+          "answer": "KoSIT Validator online prüft die Datei nur mit dem offiziellen Prüfprogramm der KoSIT. Diese Seite zeigt zusätzlich das Format und den Abgleich von PDF und XML."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Ohne Registrierung bleibt die Prüfung auf einzelne Dateien begrenzt."
+        },
+        {
+          "question": "Ersetzt die Prüfung eine Steuerberatung?",
+          "answer": "Nein. Die Prüfung zeigt Format, KoSIT-Ergebnis und den Abgleich von PDF und XML. Sie entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
+      ],
       "links": [
-        { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
         { "href": "/erechnung-validation", "label": "Validierung" },
-        { "href": "/upload", "label": "Rechnung vollständig öffnen" }
+        { "href": "/kosit-validierung", "label": "KoSIT Validator online" },
+        { "href": "/upload", "label": "Rechnung vollständig öffnen" },
+        { "href": "/hilfe/mismatch", "label": "PDF und XML weichen ab" }
       ]
     },
     {

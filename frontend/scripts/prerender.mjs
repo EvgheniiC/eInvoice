@@ -72,17 +72,19 @@ function paragraphHtml(page) {
       ? '<h2>Was der KoSIT Validator prüft</h2>'
       : page.path === '/erechnung-validation' && items !== ''
         ? '<h2>Was die Validierung prüft</h2>'
-        : page.path === '/e-rechnung-lesen' && items !== ''
-          ? '<h2>Was das Lesen umfasst</h2>'
-          : page.path === '/xrechnung-oeffnen' && items !== ''
-            ? '<h2>Was das Öffnen umfasst</h2>'
-            : page.path === '/hilfe/lesbare-pdf' && items !== ''
-              ? '<h2>Was die lesbare PDF umfasst</h2>'
-              : page.path === '/erstellen' && items !== ''
-                ? '<h2>Was das Erstellen umfasst</h2>'
-                : page.path === '/upload' && items !== ''
-                  ? '<h2>Was das Öffnen umfasst</h2>'
-                  : ''
+        : page.path === '/xrechnung-zugferd-pruefen' && items !== ''
+          ? '<h2>Was die Prüfung umfasst</h2>'
+          : page.path === '/e-rechnung-lesen' && items !== ''
+            ? '<h2>Was das Lesen umfasst</h2>'
+            : page.path === '/xrechnung-oeffnen' && items !== ''
+              ? '<h2>Was das Öffnen umfasst</h2>'
+              : page.path === '/hilfe/lesbare-pdf' && items !== ''
+                ? '<h2>Was die lesbare PDF umfasst</h2>'
+                : page.path === '/erstellen' && items !== ''
+                  ? '<h2>Was das Erstellen umfasst</h2>'
+                  : page.path === '/upload' && items !== ''
+                    ? '<h2>Was das Öffnen umfasst</h2>'
+                    : ''
   const list = items === '' ? '' : `${listHeading}<ul>${items}</ul>`
   const related = (page.links ?? [])
     .map((link) => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`)
@@ -138,6 +140,9 @@ function faqHeading(page) {
   }
   if (page.path === '/erechnung-validation') {
     return 'Häufige Fragen zur E-Rechnung Validierung'
+  }
+  if (page.path === '/xrechnung-zugferd-pruefen') {
+    return 'Häufige Fragen zur Prüfung von XRechnung und ZUGFeRD'
   }
   if (page.path === '/e-rechnung-lesen') {
     return 'Häufige Fragen zum Lesen einer E-Rechnung'

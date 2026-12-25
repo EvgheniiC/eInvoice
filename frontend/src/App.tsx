@@ -19,6 +19,7 @@ import { ReadInvoicePage } from './pages/ReadInvoicePage'
 import { XrechnungOpenPage } from './pages/XrechnungOpenPage'
 import { ReadablePdfPage } from './pages/ReadablePdfPage'
 import { ValidationPage } from './pages/ValidationPage'
+import { XrechnungZugferdCheckPage } from './pages/XrechnungZugferdCheckPage'
 import { IssuePage } from './pages/IssuePage'
 import { NotFoundPage } from './pages/NotFoundPage'
 import { FollowPathProvider } from './navigation'
@@ -171,6 +172,14 @@ function App(): JSX.Element {
         />
       ) : route === 'kosit' ? (
         <KositValidationPage
+          onNavigate={navigate}
+          session={session}
+          onLogout={() => {
+            void handleLogout()
+          }}
+        />
+      ) : route === 'xrechnungZugferdCheck' ? (
+        <XrechnungZugferdCheckPage
           onNavigate={navigate}
           session={session}
           onLogout={() => {
