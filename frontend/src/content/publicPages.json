@@ -174,16 +174,50 @@
       "title": "XRechnung öffnen | eInvoice",
       "description": "XRechnung-XML hochladen und als lesbare Rechnung öffnen: Nummer, Betrag, Fälligkeit und IBAN.",
       "paragraphs": [
-        "Eine XRechnung ist eine XML-Datei (UBL Invoice, UBL CreditNote oder UN/CEFACT CII), kein normales PDF. Viele Programme zeigen die Datei nur als Text.",
-        "Laden Sie die XML-Datei bei eInvoice hoch. Die Seite liest Nummer, Datum, Lieferant, Empfänger, Positionen, Steuer, Betrag, Fälligkeit und IBAN und zeigt sie als lesbare Rechnung.",
-        "Danach können Sie Format und KoSIT-Ergebnis prüfen und die Daten als Excel, DATEV-CSV oder Steuerberater-Paket exportieren.",
-        "Ein Scan, ein Foto oder ein PDF ohne eingebettetes XML ist keine XRechnung und wird hier nicht geöffnet."
+        "Zwei Schritte: Zuerst die XRechnung lesen, danach Nummer, Parteien, Positionen, Steuer und IBAN anzeigen.",
+        "Dateien: XRechnung als XML in UBL Invoice, UBL CreditNote oder UN/CEFACT CII.",
+        "Ergebnis: Die Seite zeigt die Rechnungsdaten als lesbare Rechnung, nicht als XML-Text.",
+        "Ansicht: Viele Programme zeigen die Datei nur als Text. Hier erscheinen Nummer, Betrag, Fälligkeit und IBAN.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Anfrage gelesen und danach gelöscht.",
+        "Lesbare Ansicht: Die Seite zeigt die Rechnungsdaten aus dem XML, nicht nur den Dateitext.",
+        "Die Ansicht ersetzt keine Steuer- oder Rechtsberatung."
       ],
       "listItems": [
         "Datei: XRechnung als XML in UBL oder CII",
         "Ansicht: Nummer, Beträge, Parteien, Positionen und IBAN",
         "Prüfung: Format und Ergebnis des KoSIT Validators",
         "Export: Excel, DATEV-CSV oder Steuerberater-Paket"
+      ],
+      "faq": [
+        {
+          "question": "Was macht die Seite XRechnung öffnen?",
+          "answer": "Die Seite liest eine XRechnung als XML und zeigt Nummer, Parteien, Positionen, Steuer und IBAN als verständliche Rechnung. Viele Programme zeigen dieselbe Datei nur als XML-Text."
+        },
+        {
+          "question": "Welche Dateien kann ich öffnen?",
+          "answer": "XRechnung als XML in UBL Invoice, UBL CreditNote oder UN/CEFACT CII. Ein Scan, ein Foto oder ein PDF ohne eingebettetes XML ist keine XRechnung und wird hier nicht geöffnet."
+        },
+        {
+          "question": "Was sehe ich nach dem Hochladen?",
+          "answer": "Nummer, Datum, Lieferant, Empfänger, Positionen, Steuer, Beträge, Fälligkeit und IBAN. Danach können Sie Format und KoSIT-Ergebnis prüfen und die Daten als Excel, DATEV-CSV oder Steuerberater-Paket exportieren."
+        },
+        {
+          "question": "Was ist der Unterschied zu E-Rechnung lesen?",
+          "answer": "E-Rechnung lesen öffnet XRechnung und ZUGFeRD. Diese Seite ist auf die XRechnung als XML ausgerichtet und zeigt dieselbe lesbare Ansicht."
+        },
+        {
+          "question": "Was ist der Unterschied zur Validierung?",
+          "answer": "Die Validierung beantwortet, ob die Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert. Diese Seite öffnet die gelesenen Angaben als Rechnung, damit Sie den Inhalt lesen können."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Ohne Registrierung bleibt das Öffnen auf einzelne Dateien begrenzt."
+        },
+        {
+          "question": "Ersetzt die Ansicht eine Steuerberatung?",
+          "answer": "Nein. Die Ansicht zeigt die gelesenen Rechnungsdaten. Sie entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
       ],
       "links": [
         { "href": "/upload", "label": "Rechnung hochladen" },

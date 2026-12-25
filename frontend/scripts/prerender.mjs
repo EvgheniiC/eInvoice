@@ -74,13 +74,15 @@ function paragraphHtml(page) {
         ? '<h2>Was die Validierung prüft</h2>'
         : page.path === '/e-rechnung-lesen' && items !== ''
           ? '<h2>Was das Lesen umfasst</h2>'
-          : page.path === '/hilfe/lesbare-pdf' && items !== ''
-            ? '<h2>Was die lesbare PDF umfasst</h2>'
-            : page.path === '/erstellen' && items !== ''
-              ? '<h2>Was das Erstellen umfasst</h2>'
-              : page.path === '/upload' && items !== ''
-                ? '<h2>Was das Öffnen umfasst</h2>'
-                : ''
+          : page.path === '/xrechnung-oeffnen' && items !== ''
+            ? '<h2>Was das Öffnen umfasst</h2>'
+            : page.path === '/hilfe/lesbare-pdf' && items !== ''
+              ? '<h2>Was die lesbare PDF umfasst</h2>'
+              : page.path === '/erstellen' && items !== ''
+                ? '<h2>Was das Erstellen umfasst</h2>'
+                : page.path === '/upload' && items !== ''
+                  ? '<h2>Was das Öffnen umfasst</h2>'
+                  : ''
   const list = items === '' ? '' : `${listHeading}<ul>${items}</ul>`
   const related = (page.links ?? [])
     .map((link) => `<li><a href="${link.href}">${escapeHtml(link.label)}</a></li>`)
@@ -139,6 +141,9 @@ function faqHeading(page) {
   }
   if (page.path === '/e-rechnung-lesen') {
     return 'Häufige Fragen zum Lesen einer E-Rechnung'
+  }
+  if (page.path === '/xrechnung-oeffnen') {
+    return 'Häufige Fragen zum Öffnen einer XRechnung'
   }
   if (page.path === '/hilfe/lesbare-pdf') {
     return 'Häufige Fragen zur lesbaren PDF'

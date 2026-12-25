@@ -27,6 +27,7 @@ describe('pathToRoute', (): void => {
     expect(pathToRoute('/erechnung-validation')).toBe('validate')
     expect(pathToRoute('/kosit-validierung')).toBe('kosit')
     expect(pathToRoute('/e-rechnung-lesen')).toBe('read')
+    expect(pathToRoute('/xrechnung-oeffnen')).toBe('xrechnungOpen')
     expect(pathToRoute('/hilfe/lesbare-pdf')).toBe('readablePdf')
   })
 
@@ -44,6 +45,7 @@ describe('routeToPath', (): void => {
     expect(routeToPath('validate')).toBe('/erechnung-validation')
     expect(routeToPath('kosit')).toBe('/kosit-validierung')
     expect(routeToPath('read')).toBe('/e-rechnung-lesen')
+    expect(routeToPath('xrechnungOpen')).toBe('/xrechnung-oeffnen')
     expect(routeToPath('readablePdf')).toBe('/hilfe/lesbare-pdf')
     expect(routeToPath('legal')).toBe('/impressum')
     expect(routeToPath('help')).toBe('/hilfe')
