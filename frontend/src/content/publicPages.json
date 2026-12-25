@@ -505,15 +505,62 @@
     },
     {
       "path": "/hilfe/lesbare-pdf",
-      "kind": "faq",
-      "h1": "Kann ich eine lesbare PDF herunterladen?",
-      "title": "Kann ich eine lesbare PDF herunterladen? | eInvoice",
-      "description": "eInvoice erzeugt eine lesbare PDF als Arbeitskopie, keine Originalrechnung.",
+      "kind": "topic",
+      "h1": "Lesbare PDF herunterladen",
+      "title": "Lesbare PDF herunterladen – XRechnung und ZUGFeRD | eInvoice",
+      "description": "XRechnung und ZUGFeRD lesen und als lesbare PDF herunterladen.",
       "paragraphs": [
-        "Ja. Nach dem Lesen zeigt eInvoice die Rechnungsdaten und kann daraus eine lesbare PDF erzeugen — eine Arbeitskopie, keine Originalrechnung und kein steuerlicher Beleg.",
-        "Eine Datei: Schaltfläche „Lesbare PDF herunterladen“. Mehrere Dateien mit Plus: „Alle als lesbare PDF“ als ZIP. Für die Buchhaltung bleibt das Steuerberater-Paket mit Excel und DATEV."
+        "Zwei Schritte: Zuerst die Datei lesen, danach die lesbare PDF erzeugen.",
+        "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
+        "Ergebnis: Die Seite zeigt die Rechnungsdaten und lädt eine lesbare PDF herunter.",
+        "Arbeitskopie: Die PDF ist keine Originalrechnung und kein steuerlicher Beleg.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Anfrage gelesen und danach gelöscht.",
+        "Lesbare PDF: Die Datei entsteht aus den gelesenen XML-Daten, nicht aus einem Scan.",
+        "Die PDF ersetzt keine Steuer- oder Rechtsberatung."
       ],
-      "links": [{ "href": "/e-rechnung-lesen", "label": "E-Rechnung lesen" }]
+      "listItems": [
+        "XRechnung: XML lesen und als PDF erzeugen",
+        "ZUGFeRD: eingebettetes XML lesen",
+        "Download: Lesbare PDF herunterladen",
+        "Grenze: Arbeitskopie, kein Originalbeleg"
+      ],
+      "faq": [
+        {
+          "question": "Was macht die Seite Lesbare PDF herunterladen?",
+          "answer": "Die Seite liest eine XRechnung oder ZUGFeRD-PDF und erzeugt daraus eine lesbare PDF. Das ist eine Arbeitskopie aus den XML-Daten, keine Originalrechnung und kein steuerlicher Beleg."
+        },
+        {
+          "question": "Welche Dateien kann ich verwenden?",
+          "answer": "XRechnung als XML in UBL oder CII sowie ZUGFeRD- und Factur-X-PDFs mit eingebettetem Rechnungs-XML. Ein Scan, ein Foto oder ein normales PDF ohne dieses XML wird nicht als E-Rechnung gelesen."
+        },
+        {
+          "question": "Ist die lesbare PDF ein steuerlicher Beleg?",
+          "answer": "Nein. Die lesbare PDF ist eine Arbeitskopie aus den gelesenen XML-Daten. Maßgeblich bleibt die XML-Datei beziehungsweise das eingebettete XML."
+        },
+        {
+          "question": "Was ist der Unterschied zu E-Rechnung lesen?",
+          "answer": "E-Rechnung lesen öffnet die Angaben als Rechnung auf dem Bildschirm. Diese Seite führt zum Download der lesbaren PDF. Beide Seiten lesen dieselbe Datei und zeigen dieselben Rechnungsdaten."
+        },
+        {
+          "question": "Kann ich mehrere Dateien als PDF laden?",
+          "answer": "Ohne Tarif erzeugt die Seite eine lesbare PDF für eine Datei. Mit Plus können Sie mehrere Dateien hochladen und „Alle als lesbare PDF“ als ZIP laden."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Ohne Registrierung bleibt der Download auf einzelne Dateien begrenzt."
+        },
+        {
+          "question": "Ersetzt die PDF eine Steuerberatung?",
+          "answer": "Nein. Die PDF zeigt die gelesenen Rechnungsdaten. Sie entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
+      ],
+      "links": [
+        { "href": "/e-rechnung-lesen", "label": "E-Rechnung lesen" },
+        { "href": "/upload", "label": "Rechnung vollständig öffnen" },
+        { "href": "/erechnung-validation", "label": "E-Rechnung validieren" },
+        { "href": "/hilfe/steuerberater", "label": "Was übergebe ich dem Steuerberater?" }
+      ]
     },
     {
       "path": "/hilfe/speicherung",

@@ -16,6 +16,7 @@ import { TopicPage } from './pages/TopicPage'
 import { UploadPage } from './pages/UploadPage'
 import { KositValidationPage } from './pages/KositValidationPage'
 import { ReadInvoicePage } from './pages/ReadInvoicePage'
+import { ReadablePdfPage } from './pages/ReadablePdfPage'
 import { ValidationPage } from './pages/ValidationPage'
 import { IssuePage } from './pages/IssuePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -177,6 +178,14 @@ function App(): JSX.Element {
         />
       ) : route === 'read' ? (
         <ReadInvoicePage
+          onNavigate={navigate}
+          session={session}
+          onLogout={() => {
+            void handleLogout()
+          }}
+        />
+      ) : route === 'readablePdf' ? (
+        <ReadablePdfPage
           onNavigate={navigate}
           session={session}
           onLogout={() => {

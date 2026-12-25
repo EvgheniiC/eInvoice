@@ -6,6 +6,7 @@ export type AppRoute =
   | 'validate'
   | 'kosit'
   | 'read'
+  | 'readablePdf'
   | 'legal'
   | 'help'
   | 'topic'
@@ -40,6 +41,9 @@ export function pathToRoute(pathname: string): AppRoute {
   }
   if (path === '/e-rechnung-lesen') {
     return 'read'
+  }
+  if (path === '/hilfe/lesbare-pdf') {
+    return 'readablePdf'
   }
   if (publicPageByPath(path)?.kind === 'topic') {
     return 'topic'
@@ -101,6 +105,9 @@ export function routeToPath(route: AppRoute): string {
   }
   if (route === 'read') {
     return '/e-rechnung-lesen'
+  }
+  if (route === 'readablePdf') {
+    return '/hilfe/lesbare-pdf'
   }
   if (route === 'legal') {
     return '/impressum'
