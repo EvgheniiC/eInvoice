@@ -15,6 +15,7 @@ import { ResetPasswordPage } from './pages/ResetPasswordPage'
 import { TopicPage } from './pages/TopicPage'
 import { UploadPage } from './pages/UploadPage'
 import { KositValidationPage } from './pages/KositValidationPage'
+import { ReadInvoicePage } from './pages/ReadInvoicePage'
 import { ValidationPage } from './pages/ValidationPage'
 import { IssuePage } from './pages/IssuePage'
 import { NotFoundPage } from './pages/NotFoundPage'
@@ -168,6 +169,14 @@ function App(): JSX.Element {
         />
       ) : route === 'kosit' ? (
         <KositValidationPage
+          onNavigate={navigate}
+          session={session}
+          onLogout={() => {
+            void handleLogout()
+          }}
+        />
+      ) : route === 'read' ? (
+        <ReadInvoicePage
           onNavigate={navigate}
           session={session}
           onLogout={() => {

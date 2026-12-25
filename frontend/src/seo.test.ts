@@ -43,6 +43,12 @@ describe('seoForPath', (): void => {
       canonicalPath: '/erechnung-validation',
       robots: 'index,follow',
     })
+    expect(seoForPath('/e-rechnung-lesen')).toEqual({
+      title: 'E-Rechnung lesen – XRechnung und ZUGFeRD anzeigen | eInvoice',
+      description: 'XRechnung und ZUGFeRD lesen und als verständliche Rechnung anzeigen.',
+      canonicalPath: '/e-rechnung-lesen',
+      robots: 'index,follow',
+    })
     expect(seoForPath('/kosit-validierung')).toEqual({
       title: 'KoSIT Validator online – XRechnung und ZUGFeRD prüfen | eInvoice',
       description:

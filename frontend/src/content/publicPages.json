@@ -219,12 +219,17 @@
       "path": "/e-rechnung-lesen",
       "kind": "topic",
       "h1": "E-Rechnung lesen",
-      "title": "E-Rechnung lesen | eInvoice",
-      "description": "E-Rechnung lesen statt XML-Text: XRechnung und ZUGFeRD als verständliche Rechnung anzeigen.",
+      "title": "E-Rechnung lesen – XRechnung und ZUGFeRD anzeigen | eInvoice",
+      "description": "XRechnung und ZUGFeRD lesen und als verständliche Rechnung anzeigen.",
       "paragraphs": [
-        "Viele Programme zeigen eine E-Rechnung als unlesbaren XML-Text. Für die Prüfung im Alltag brauchen Sie Nummer, Parteien, Positionen, Steuer und IBAN in einer normalen Ansicht.",
-        "eInvoice liest XRechnung und ZUGFeRD und zeigt diese Angaben als verständliche Rechnung. Die Ansicht hilft beim Lesen, Prüfen und Weitergeben an die Buchhaltung.",
-        "Eine lesbare PDF ist eine Arbeitskopie, keine Originalrechnung und kein steuerlicher Beleg. Maßgeblich bleibt die XML-Datei beziehungsweise das eingebettete XML."
+        "Zwei Schritte: Zuerst die Datei lesen, danach Nummer, Parteien, Positionen, Steuer und IBAN anzeigen.",
+        "Dateien: XRechnung als XML sowie ZUGFeRD und Factur-X mit eingebettetem XML.",
+        "Ergebnis: Die Seite zeigt die Rechnungsdaten als verständliche Rechnung, nicht als XML-Text.",
+        "Arbeitskopie: Eine lesbare PDF ist keine Originalrechnung und kein steuerlicher Beleg.",
+        "Server in Deutschland: Die Datei wird bei Hetzner in Nürnberg verarbeitet. Ihre Daten bleiben in der EU.",
+        "Nach der Anfrage gelöscht: Im Gastmodus wird die Datei nur für diese Anfrage gelesen und danach gelöscht.",
+        "Lesbare Ansicht: Die Seite zeigt die Rechnungsdaten aus dem XML, nicht nur den Dateitext.",
+        "Die Ansicht ersetzt keine Steuer- oder Rechtsberatung."
       ],
       "listItems": [
         "XRechnung: XML als lesbare Rechnung öffnen",
@@ -232,8 +237,39 @@
         "Inhalt: Lieferant, Empfänger, Positionen, Steuer und IBAN",
         "PDF: Arbeitskopie, kein Originalbeleg"
       ],
+      "faq": [
+        {
+          "question": "Was macht die Seite E-Rechnung lesen?",
+          "answer": "Die Seite liest eine XRechnung oder ZUGFeRD-PDF und zeigt Nummer, Parteien, Positionen, Steuer und IBAN als verständliche Rechnung. Viele Programme zeigen dieselbe Datei nur als XML-Text."
+        },
+        {
+          "question": "Welche Dateien kann ich lesen?",
+          "answer": "XRechnung als XML in UBL oder CII sowie ZUGFeRD- und Factur-X-PDFs mit eingebettetem Rechnungs-XML. Ein Scan, ein Foto oder ein normales PDF ohne dieses XML wird nicht als E-Rechnung gelesen."
+        },
+        {
+          "question": "Was sehe ich nach dem Hochladen?",
+          "answer": "Nummer, Datum, Lieferant, Empfänger, Positionen, Steuer, Beträge und Zahlungsdaten. Die Ansicht hilft beim Lesen, Prüfen und Weitergeben an die Buchhaltung."
+        },
+        {
+          "question": "Was ist der Unterschied zur Validierung?",
+          "answer": "Die Validierung beantwortet, ob die Datei eine E-Rechnung ist und ob KoSIT sie akzeptiert. Diese Seite öffnet die gelesenen Angaben als Rechnung, damit Sie den Inhalt lesen können."
+        },
+        {
+          "question": "Kann ich eine lesbare PDF herunterladen?",
+          "answer": "Ja. Nach dem Lesen kann eInvoice eine lesbare PDF erzeugen. Das ist eine Arbeitskopie, keine Originalrechnung und kein steuerlicher Beleg. Maßgeblich bleibt die XML-Datei beziehungsweise das eingebettete XML."
+        },
+        {
+          "question": "Wird die Rechnung gespeichert?",
+          "answer": "Im Gastmodus nein. Die Datei wird nur für diese Anfrage gelesen und danach gelöscht. Ohne Registrierung bleibt das Lesen auf einzelne Dateien begrenzt."
+        },
+        {
+          "question": "Ersetzt die Ansicht eine Steuerberatung?",
+          "answer": "Nein. Die Ansicht zeigt die gelesenen Rechnungsdaten. Sie entscheidet nicht, ob die Rechnung inhaltlich richtig ist, ob gezahlt werden soll oder ob der Vorsteuerabzug möglich ist."
+        }
+      ],
       "links": [
-        { "href": "/upload", "label": "Rechnung hochladen" },
+        { "href": "/upload", "label": "Rechnung vollständig öffnen" },
+        { "href": "/erechnung-validation", "label": "E-Rechnung validieren" },
         { "href": "/xrechnung-oeffnen", "label": "XRechnung öffnen" },
         { "href": "/zugferd-oeffnen", "label": "ZUGFeRD öffnen" },
         { "href": "/hilfe/lesbare-pdf", "label": "Lesbare PDF herunterladen" }

@@ -5,6 +5,7 @@ export type AppRoute =
   | 'upload'
   | 'validate'
   | 'kosit'
+  | 'read'
   | 'legal'
   | 'help'
   | 'topic'
@@ -36,6 +37,9 @@ export function pathToRoute(pathname: string): AppRoute {
   }
   if (path === '/kosit-validierung') {
     return 'kosit'
+  }
+  if (path === '/e-rechnung-lesen') {
+    return 'read'
   }
   if (publicPageByPath(path)?.kind === 'topic') {
     return 'topic'
@@ -94,6 +98,9 @@ export function routeToPath(route: AppRoute): string {
   }
   if (route === 'kosit') {
     return '/kosit-validierung'
+  }
+  if (route === 'read') {
+    return '/e-rechnung-lesen'
   }
   if (route === 'legal') {
     return '/impressum'

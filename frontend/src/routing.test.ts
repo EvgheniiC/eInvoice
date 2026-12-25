@@ -26,6 +26,7 @@ describe('pathToRoute', (): void => {
     expect(pathToRoute('/erstellen')).toBe('issue')
     expect(pathToRoute('/erechnung-validation')).toBe('validate')
     expect(pathToRoute('/kosit-validierung')).toBe('kosit')
+    expect(pathToRoute('/e-rechnung-lesen')).toBe('read')
   })
 
   it('maps unknown paths to notfound', (): void => {
@@ -41,6 +42,7 @@ describe('routeToPath', (): void => {
     expect(routeToPath('upload')).toBe('/upload')
     expect(routeToPath('validate')).toBe('/erechnung-validation')
     expect(routeToPath('kosit')).toBe('/kosit-validierung')
+    expect(routeToPath('read')).toBe('/e-rechnung-lesen')
     expect(routeToPath('legal')).toBe('/impressum')
     expect(routeToPath('help')).toBe('/hilfe')
     expect(routeToPath('login')).toBe('/anmelden')
